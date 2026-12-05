@@ -1,0 +1,1 @@
+{"name":"may-kalay","version":"1.0.0","private":true,"description":"May Kalay offline Myanmar maternal and infant health book","scripts":{"build":"echo Static offline book ready","android:sync":"npx cap sync android"},"dependencies":{"@capacitor/android":"^6.2.0","@capacitor/core":"^6.2.0"},"devDependencies":{"@capacitor/cli":"^6.2.0"}}

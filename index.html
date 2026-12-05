@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ec"><meta name="description" content="မေကလေး — မိခင်နှင့်ကလေး ကျန်းမာရေးလမ်းညွှန်။ အခမဲ့ Offline ဖတ်ရှုနိုင်သော မြန်မာစာအုပ်။">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<title>မေကလေး — မိခင်နှင့်ကလေး ကျန်းမာရေးလမ်းညွှန်</title>
+</head>
+<body>
+<header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="မာတိကာ">☰</button><a class="brand" href="#home">မေကလေး</a><button id="searchBtn" class="icon-btn" aria-label="ရှာဖွေရန်">⌕</button></header>
+<div class="app-shell">
+<aside id="sidebar" class="sidebar"><div class="side-brand"><img src="assets/mother-baby.svg" alt="မိခင်နှင့်ကလေး ပုံရိပ်"><h2>မေကလေး</h2><p>မိခင်နှင့်ကလေး ကျန်းမာရေးလမ်းညွှန်</p></div><nav id="chapterNav" aria-label="စာအုပ်မာတိကာ"></nav><div class="side-foot">Kyaw Htet<br>kyawhtetcreative@gmail.com</div></aside>
+<main id="main" class="main"><section id="home" class="hero"><div class="hero-copy"><span class="eyebrow">မိခင်ဘဝမှ ကလေးတစ်နှစ်အထိ</span><h1>မေကလေး</h1><p>သိရှိနားလည်စွာ ပြုစုစောင့်ရှောက်ခြင်းက ကလေးရဲ့ ကျန်းမာတဲ့အနာဂတ်ကို တည်ဆောက်ပေးပါတယ်။</p><button id="startReading" class="primary">စာဖတ်ရန် စတင်မည်</button></div><img src="assets/mother-baby.svg" alt="မိခင်က ကလေးကို ပွေ့ချီထားသော ပုံ" class="hero-art"></section>
+<section class="quick-row"><div class="quick-card"><b id="chapterCount">၁၇</b><span>အခန်းများ</span></div><div class="quick-card"><b>Offline</b><span>Internet မလို</span></div><div class="quick-card"><b>အခမဲ့</b><span>အကောင့်မလို</span></div></section>
+<section class="content-area"><div class="section-heading"><div><span class="eyebrow">မာတိကာ</span><h2>စာအုပ်အခန်းများ</h2></div><label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="အခန်း၊ အကြောင်းအရာ ရှာရန်"></label></div><div id="chapterGrid" class="chapter-grid"></div></section>
+<article id="reader" class="reader hidden"><button id="backToContents" class="back-link">← မာတိကာသို့ ပြန်သွားရန်</button><div id="articleContent"></div><div class="reader-controls"><button id="prevChapter" class="secondary">← ယခင်အခန်း</button><button id="nextChapter" class="primary">နောက်အခန်း →</button></div></article>
+</main></div>
+<footer class="site-footer"><span>© မေကလေး · Kyaw Htet</span><a href="mailto:kyawhtetcreative@gmail.com">kyawhtetcreative@gmail.com</a></footer><div class="page-credit">Kyaw Htet <span>·</span> kyawhtetcreative@gmail.com</div>
+<script src="chapters.js"></script><script src="app.js"></script>
+</body></html>

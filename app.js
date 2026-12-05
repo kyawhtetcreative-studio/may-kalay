@@ -1,0 +1,56 @@
+(()=>{
+  const $=s=>document.querySelector(s);
+  const nav=$('#chapterNav'),grid=$('#chapterGrid'),reader=$('#reader'),home=$('#home'),area=$('.content-area');
+  let current=-1;
+  const toMM=n=>String(n).replace(/[0-9]/g,d=>'၀၁၂၃၄၅၆၇၈၉'[+d]);
+
+  function renderNav(){
+    nav.innerHTML=BOOK.map((c,i)=>`<a class="chapter-link" href="#chapter-${i+1}" data-i="${i}"><span class="chapter-no">${toMM(i+1)}</span><span>${c.title}</span></a>`).join('');
+  }
+  function renderGrid(q=''){
+    const found=BOOK.map((c,i)=>({...c,i})).filter(c=>(c.title+' '+c.summary+' '+c.sections.map(s=>s.title+' '+s.body.join(' ')).join(' ')).toLowerCase().includes(q.toLowerCase()));
+    grid.innerHTML=found.length?found.map(c=>`<button type="button" class="chapter-card" data-i="${c.i}" aria-label="အခန်း ${toMM(c.i+1)}၊ ${c.title} ကို ဖတ်ရန်"><span class="chapter-icon" aria-hidden="true">${c.icon}</span><span class="chapter-card-copy"><span class="chapter-card-title">${toMM(c.i+1)}။ ${c.title}</span><span class="chapter-card-summary">${c.summary}</span></span></button>`).join(''):'<div class="empty-state">ရှာဖွေမှုနှင့် ကိုက်ညီသော အခန်းမတွေ့ပါ။</div>';
+  }
+  function open(i){
+    if(!Number.isInteger(i)||i<0||i>=BOOK.length)return;
+    current=i;
+    const c=BOOK[i];
+    home.classList.add('hidden');area.classList.add('hidden');reader.classList.remove('hidden');
+    $('#articleContent').innerHTML=`<div class="article-head"><span class="num">အခန်း ${toMM(i+1)}</span><h1>${c.title}</h1><p>${c.summary}</p></div><img class="article-illustration" src="${c.image||'assets/mother-baby.svg'}" alt="${c.imageAlt||'မိခင်နှင့်ကလေး ကျန်းမာရေးပညာပေးပုံ'}">${c.intro?`<section class="article-section"><p>${c.intro}</p></section>`:''}${c.sections.map(s=>`<section class="article-section"><h2>${s.title}</h2>${s.body.map(t=>t.startsWith('!')?`<div class="callout ${t.startsWith('!!')?'warning':''}">${t.replace(/^!!?/,'')}</div>`:`<p>${t}</p>`).join('')}${s.list?`<ul>${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</section>`).join('')}<div class="article-footer"><span>Kyaw Htet</span><span>kyawhtetcreative@gmail.com</span></div>`;
+    $('#prevChapter').disabled=i===0;$('#nextChapter').disabled=i===BOOK.length-1;
+    nav.querySelectorAll('.chapter-link').forEach(a=>{
+      const active=Number(a.dataset.i)===i;
+      a.classList.toggle('active',active);
+      if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    const hash='#chapter-'+(i+1);
+    if(window.location.hash!==hash)window.location.hash=hash;
+    window.scrollTo(0,0);$('#sidebar').classList.remove('open');
+  }
+  function back(){
+    current=-1;reader.classList.add('hidden');home.classList.remove('hidden');area.classList.remove('hidden');
+    if(window.location.hash!=='#home')window.location.hash='home';
+    nav.querySelectorAll('.chapter-link').forEach(a=>{a.classList.remove('active');a.removeAttribute('aria-current')});
+    window.scrollTo(0,0);
+  }
+  function syncFromHash(){
+    const match=window.location.hash.match(/^#chapter-(\d+)$/);
+    if(match){const i=Number(match[1])-1;if(i!==current)open(i);}
+    else if(window.location.hash==='#home'&&current!==-1)back();
+  }
+
+  renderNav();renderGrid();$('#chapterCount').textContent=toMM(BOOK.length);
+  // Chapter cards and their headings share one click target; the whole card opens its chapter.
+  grid.addEventListener('click',e=>{const card=e.target.closest('button[data-i]');if(card)open(Number(card.dataset.i));});
+  nav.addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a){e.preventDefault();open(Number(a.dataset.i));}});
+  $('#searchInput').addEventListener('input',e=>renderGrid(e.target.value));
+  $('#searchBtn').addEventListener('click',()=>{$('#searchInput').focus();window.scrollTo({top:document.querySelector('.content-area').offsetTop,behavior:'smooth'});});
+  $('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+  $('#startReading').addEventListener('click',()=>open(0));
+  $('#backToContents').addEventListener('click',back);
+  $('#prevChapter').addEventListener('click',()=>open(current-1));
+  $('#nextChapter').addEventListener('click',()=>open(current+1));
+  window.addEventListener('hashchange',syncFromHash);
+  if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  syncFromHash();
+})();
