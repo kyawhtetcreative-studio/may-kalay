@@ -1,7 +1,7 @@
 // Supplementary, chapter-specific educational content.
 // Reviewed against the public sources listed in MEDICAL_SOURCES.md.
 // This content is educational, not an individual diagnosis or treatment plan.
-const CHAPTER_DETAILS = {
+window.CHAPTER_DETAILS = {
 'ကိုယ်ဝန်မဆောင်မီ ပြင်ဆင်ခြင်းနှင့် မျိုးပွားကျန်းမာရေး': {
 sections: [
 {title:'ရာသီစက်ဝန်းဆိုတာ ဘာလဲ',body:[
