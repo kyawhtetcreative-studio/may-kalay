@@ -1,0 +1,56 @@
+﻿# May Kalay — Medical Sources and Review Status
+
+Last source review: 6 December 2026
+
+## Important review status
+
+May Kalay is an educational draft. The content has **not yet been clinically reviewed or approved by a qualified Myanmar maternal, newborn or child-health professional**. This source list is a research aid, not a certification of every statement in the book.
+
+Do not use this book to diagnose illness, prescribe medicines, change prescribed treatment, or replace antenatal, postnatal or child-health visits. Seek urgent medical care for emergency symptoms.
+
+## Core sources
+
+- WHO, *Infant and young child feeding* (fact sheet, 4 August 2026): https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding
+  - Relevant to breastfeeding, exclusive breastfeeding during the first six months, complementary feeding from six months, and continued breastfeeding.
+- WHO, *Guideline for complementary feeding of infants and young children 6–23 months of age* (2023): https://www.who.int/publications/i/item/9789240081864
+  - Relevant to complementary feeding, dietary diversity, responsive feeding and feeding frequency.
+- WHO, *WHO recommendations on maternal and newborn care for a positive postnatal experience* (2022): https://www.who.int/publications/i/item/9789240045989
+  - Relevant to postnatal care for mothers and newborns.
+- WHO, *WHO recommendations on antenatal care for a positive pregnancy experience* (2016): https://www.who.int/publications/i/item/9789241549912
+  - Relevant to antenatal contacts and evidence-based pregnancy care.
+- WHO, *Recommendations on antenatal care for a positive pregnancy experience* — implementation and intervention guidance: https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/maternal-health
+  - Consult current national guidance and qualified clinicians for local implementation.
+
+## Myanmar immunization schedule caution
+
+Some chapter material refers to a WHO Myanmar immunization schedule snapshot from 2023/October 2024. This is **historical reference material, not confirmation of the current 2026 national schedule**. Vaccine availability, timing and catch-up recommendations can change. Parents and caregivers must follow the child's current vaccination card and confirm the applicable schedule with a local health centre or qualified health worker. Do not delay or omit a vaccine based on this educational app.
+
+Historical source references:
+- WHO Myanmar EPI country information / historical schedule material: https://www.who.int/teams/immunization-vaccines-and-biologicals/immunization-analysis-and-insights/global-monitoring
+- WHO IRIS comparative country studies (Myanmar schedule snapshot): https://iris.who.int/
+
+## Chapter coverage guide
+
+1. Preconception and reproductive health — WHO antenatal and preconception care guidance; clinician review required.
+2. Pregnancy basics — WHO antenatal care guidance; clinician review required.
+3. Pregnancy confirmation — clinical testing guidance; confirm with a healthcare professional.
+4. Pregnancy dating — estimated dating education; ultrasound and clinical assessment may revise dates.
+5–7. Pregnancy trimesters — antenatal care guidance; urgent symptoms require medical assessment.
+8. Childbirth — must be aligned with local maternity-care protocols.
+9. Postpartum recovery — WHO postnatal care recommendations.
+10. Breastfeeding — WHO infant and young child feeding guidance.
+11. Newborn care — WHO maternal and newborn postnatal care recommendations.
+12. Development, birth to 12 months — developmental concerns require individual assessment.
+13. Complementary feeding, 6–12 months — WHO 2023 complementary-feeding guideline and 2026 fact sheet.
+14. Vaccination — current national schedule must be confirmed locally; historical schedules are not current instructions.
+15. Common infant illness — not a substitute for examination or emergency care.
+16. Sleep and home safety — review against current pediatric and local safety guidance.
+17. Postpartum mental health — clinical assessment and urgent support may be needed.
+
+## Editorial requirements before clinical publication
+
+- Have all chapters reviewed by qualified Myanmar obstetric, midwifery, pediatric, nutrition and mental-health professionals.
+- Record reviewer name, credentials, review date and chapter scope only with their permission.
+- Re-check medicine, supplement, emergency-sign and vaccine information against current national guidance.
+- Add citations close to relevant claims in the book, not only in this file.
+- Re-review sources whenever the app content or national guidance changes.

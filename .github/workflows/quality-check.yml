@@ -1,0 +1,24 @@
+﻿name: May Kalay Quality Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check chapters.js
+          node --check scripts/validate-site.mjs
+      - name: Validate offline book assets
+        run: node scripts/validate-site.mjs

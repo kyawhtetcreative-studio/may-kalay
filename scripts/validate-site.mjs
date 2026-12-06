@@ -1,0 +1,39 @@
+﻿import fs from 'node:fs';
+import path from 'node:path';
+
+const errors = [];
+const chapters = fs.readFileSync('chapters.js', 'utf8');
+const images = [...chapters.matchAll(/image:\s*'([^']+)'/g)].map(match => match[1]);
+if (images.length !== 17) errors.push(`Expected 17 chapter image references, found ${images.length}`);
+for (const image of images) {
+  if (!image.startsWith('assets/')) errors.push(`Chapter image must be under assets/: ${image}`);
+  if (!fs.existsSync(image)) errors.push(`Missing chapter image: ${image}`);
+}
+
+const sw = fs.readFileSync('sw.js', 'utf8');
+const cacheBlock = sw.match(/const CORE\s*=\s*\[([^\]]*)\]/);
+if (!cacheBlock) errors.push('Could not find CORE cache list in sw.js');
+else {
+  const cachePaths = [...cacheBlock[1].matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
+  for (const item of cachePaths) {
+    const local = item.replace(/^\.\//, '');
+    if (local && !fs.existsSync(local)) errors.push(`Missing service-worker cache asset: ${item}`);
+  }
+}
+
+const html = fs.readFileSync('index.html', 'utf8');
+for (const [, attr, value] of html.matchAll(/\b(href|src)=["']([^"']+)["']/gi)) {
+  if (/^(?:https?:|mailto:|tel:|#|data:|javascript:)/i.test(value)) continue;
+  const local = value.split(/[?#]/)[0];
+  if (local && !fs.existsSync(path.normalize(local))) errors.push(`Missing local HTML ${attr}: ${value}`);
+}
+if (!fs.existsSync('manifest.webmanifest')) errors.push('Missing manifest.webmanifest');
+if (!html.includes('Kyaw Htet') || !html.includes('kyawhtetcreative@gmail.com')) errors.push('Author credit missing from index.html');
+if (!fs.readFileSync('app.js', 'utf8').includes('kyawhtetcreative@gmail.com')) errors.push('Author email missing from reader template');
+
+if (errors.length) {
+  console.error('May Kalay validation failed:');
+  for (const error of errors) console.error(`- ${error}`);
+  process.exit(1);
+}
+console.log(`May Kalay validation passed: ${images.length} chapter images, local assets, service-worker cache, HTML references, manifest and author credits.`);
