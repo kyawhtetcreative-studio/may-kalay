@@ -9,6 +9,7 @@
     return;
   }
   if(Array.isArray(window.LIFE_COURSE_CHAPTERS)) BOOK.push(...window.LIFE_COURSE_CHAPTERS);
+  if(Array.isArray(window.CARE_GUIDE_CHAPTERS)) BOOK.push(...window.CARE_GUIDE_CHAPTERS);
   BOOK.forEach(chapter=>{
     chapter.sections=normalizeSections(chapter.sections);
     const detail=window.CHAPTER_DETAILS?.[chapter.title];
