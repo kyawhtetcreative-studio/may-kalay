@@ -1,4 +1,4 @@
-const CACHE='may-kalay-v3';
+const CACHE='may-kalay-v4';
 const CORE=['./','./index.html','./styles.css','./app.js','./chapters.js','./chapter-details.js','./manifest.webmanifest','./assets/icon.svg','./assets/mother-baby.svg','./assets/pregnancy.svg','./assets/breastfeeding.svg','./assets/newborn.svg','./assets/food.svg','./assets/sleep.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
