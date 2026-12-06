@@ -77,3 +77,24 @@ The vaccine chapter deliberately does not present the 2023/October 2024 schedule
 ## Scope of this content update
 
 This update adds supplementary detailed lessons to all 17 existing chapters without deleting their original text. Each reader page displays chapter-specific sources and a medical-safety note. This remains an educational draft pending review by qualified Myanmar clinicians.
+
+
+## Life-course chapters: ages 1–75 (added 7 December 2026)
+
+The new age-banded chapters are an educational synthesis and require clinical review in Myanmar before being treated as clinical guidance. They cover ages 1–2, 3–5, 6–9, 10–12, 13–17, 18–29, 30–39, 40–49, 50–59, 60–64, 65–69 and 70–75. Each chapter contains shared health guidance and separate male/female notes. Sex-specific content is limited to relevant anatomy, puberty, menstruation, menopause, prostate/urinary concerns and screening considerations; individual anatomy, gender identity, pregnancy potential and personal risk may differ.
+
+Primary sources used for general guidance:
+- WHO, Healthy diet (26 January 2026): https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+- WHO, Guidelines on physical activity and sedentary behaviour (2020): https://www.who.int/publications/i/item/9789240015128
+- WHO, Physical activity: age-specific guidance: https://www.who.int/health-topics/ageing/physical-activity
+- CDC, About sleep / recommended sleep duration by age (15 May 2024): https://www.cdc.gov/sleep/about/
+- WHO, Ageing and health: https://www.who.int/news-room/fact-sheets/detail/ageing-and-health
+- WHO, Adolescent health: https://www.who.int/health-topics/adolescent-health
+- USPSTF, Breast cancer screening (30 April 2024; United States guidance only, not Myanmar national policy): https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening
+
+Important interpretation:
+- Physical-activity targets are population-level recommendations. People with disability, chronic disease, pain, pregnancy, frailty or mobility limitations should adapt activity with a qualified health professional; some activity is better than none.
+- Food quantities and energy needs vary by age, body size, activity, pregnancy/lactation, illness and food availability. The book avoids prescribing a single calorie target or fixed meal plan.
+- Cancer-screening ages and intervals vary by country and risk. The USPSTF breast-screening recommendation is identified as US guidance and must not be presented as Myanmar national policy. Follow current Myanmar Ministry of Health/local specialist guidance where available.
+- The content is not an individualized screening schedule or diagnosis/treatment plan. Medication, supplement, vaccine and screening decisions require current local clinical advice.
+- No qualified Myanmar clinician review has yet been documented for these new chapters.
