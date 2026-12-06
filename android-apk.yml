@@ -17,7 +17,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - run: npm install
-      - run: mkdir -p www/assets && cp index.html styles.css app.js chapters.js manifest.webmanifest sw.js www/ && cp -R assets/. www/assets/
+      - run: mkdir -p www/assets && cp index.html styles.css app.js chapters.js chapter-details.js manifest.webmanifest sw.js www/ && cp -R assets/. www/assets/
       - run: npx cap add android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
