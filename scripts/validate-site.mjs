@@ -7,7 +7,7 @@ const images = [...chapters.matchAll(/image:\s*'([^']+)'/g)].map(match => match[
 if (images.length !== 17) errors.push(`Expected 17 chapter image references, found ${images.length}`);
 for (const image of images) {
   if (!image.startsWith('assets/')) errors.push(`Chapter image must be under assets/: ${image}`);
-  if (!fs.existsSync(image)) errors.push(`Missing chapter image: ${image}`);
+  if (!fs.existsSync(image) || !fs.statSync(image).isFile()) errors.push(`Missing chapter image file: ${image}`);
 }
 
 const sw = fs.readFileSync('sw.js', 'utf8');
