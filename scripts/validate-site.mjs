@@ -7,7 +7,7 @@ const images = [...chapters.matchAll(/image:\s*'([^']+)'/g)].map(match => match[
 if (images.length !== 17) errors.push(`Expected 17 chapter image references, found ${images.length}`);
 for (const image of images) {
   if (!image.startsWith('assets/')) errors.push(`Chapter image must be under assets/: ${image}`);
-  if (!fs.existsSync(image)) errors.push(`Missing chapter image: ${image}`);
+  if (!fs.existsSync(image) || !fs.statSync(image).isFile()) errors.push(`Missing chapter image file: ${image}`);
 }
 
 const sw = fs.readFileSync('sw.js', 'utf8');
@@ -28,6 +28,14 @@ for (const [, attr, value] of html.matchAll(/\b(href|src)=["']([^"']+)["']/gi)) 
   if (local && !fs.existsSync(path.normalize(local))) errors.push(`Missing local HTML ${attr}: ${value}`);
 }
 if (!fs.existsSync('manifest.webmanifest')) errors.push('Missing manifest.webmanifest');
+if (!fs.existsSync('chapter-details.js')) errors.push('Missing chapter-details.js');
+const detailSource = fs.existsSync('chapter-details.js') ? fs.readFileSync('chapter-details.js', 'utf8') : '';
+const detailTitles = [...detailSource.matchAll(/^'([^']+)':\s*\{/gm)].map(match => match[1]);
+if (detailTitles.length !== 17) errors.push(`Expected detailed content for 17 chapters, found ${detailTitles.length}`);
+for (const [, label, url] of detailSource.matchAll(/\['([^']+)','(https?:\/\/[^']+)'\]/g)) {
+  try { const parsed = new URL(url); if (!['http:','https:'].includes(parsed.protocol)) errors.push(`Invalid reference URL: ${url}`); }
+  catch { errors.push(`Invalid reference URL: ${url}`); }
+}
 if (!html.includes('Kyaw Htet') || !html.includes('kyawhtetcreative@gmail.com')) errors.push('Author credit missing from index.html');
 if (!fs.readFileSync('app.js', 'utf8').includes('kyawhtetcreative@gmail.com')) errors.push('Author email missing from reader template');
 

@@ -8,3 +8,10 @@
 .chapter-card-title{display:block;font-size:15px;font-weight:700;line-height:1.6;margin:0 0 4px}
 .chapter-card-summary{display:block;font-size:11px;color:var(--muted);line-height:1.6}
 
+
+.medical-note{margin:28px 0 20px;padding:16px 18px;border:1px solid #e5d7c6;border-left:4px solid #b8793d;border-radius:10px;background:#fff8ef;color:#594936;font-size:13px;line-height:1.9}
+.medical-note p{margin:6px 0 0}
+.references{padding:16px 18px;background:#f7f5ef;border:1px solid var(--line);border-radius:12px}
+.references ol{padding-left:22px}
+.references li{margin:8px 0;font-size:13px;overflow-wrap:anywhere}
+.references a{color:var(--sage);text-decoration:underline;text-underline-offset:3px}
