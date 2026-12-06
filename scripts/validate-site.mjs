@@ -29,6 +29,14 @@ for (const [, attr, value] of html.matchAll(/\b(href|src)=["']([^"']+)["']/gi)) 
 }
 if (!fs.existsSync('manifest.webmanifest')) errors.push('Missing manifest.webmanifest');
 if (!fs.existsSync('chapter-details.js')) errors.push('Missing chapter-details.js');
+if (!fs.existsSync('life-course.js')) errors.push('Missing life-course.js');
+const lifeCourse = fs.existsSync('life-course.js') ? fs.readFileSync('life-course.js', 'utf8') : '';
+const lifeCourseTitles = [...lifeCourse.matchAll(/^\s*"title":\s*"အသက် /gm)].length;
+if (lifeCourseTitles !== 12) errors.push(`Expected 12 life-course chapters for ages 1–75, found ${lifeCourseTitles}`);
+if (!html.includes('life-course.js')) errors.push('life-course.js is not loaded by index.html');
+if (!sw.includes("'./life-course.js'")) errors.push('life-course.js is not precached for offline reading');
+const androidWorkflow = fs.existsSync('android-apk.yml') ? fs.readFileSync('android-apk.yml', 'utf8') : '';
+if (!androidWorkflow.includes('life-course.js')) errors.push('Android APK workflow does not stage life-course.js');
 const detailSource = fs.existsSync('chapter-details.js') ? fs.readFileSync('chapter-details.js', 'utf8') : '';
 const detailTitles = [...detailSource.matchAll(/^'([^']+)':\s*\{/gm)].map(match => match[1]);
 if (detailTitles.length !== 17) errors.push(`Expected detailed content for 17 chapters, found ${detailTitles.length}`);

@@ -8,6 +8,7 @@
     document.querySelector('#articleContent').textContent='စာအုပ်အချက်အလက်ကို ဖတ်မရပါ။ စာမျက်နှာကို ပြန်ဖွင့်ပါ။';
     return;
   }
+  if(Array.isArray(window.LIFE_COURSE_CHAPTERS)) BOOK.push(...window.LIFE_COURSE_CHAPTERS);
   BOOK.forEach(chapter=>{
     chapter.sections=normalizeSections(chapter.sections);
     const detail=window.CHAPTER_DETAILS?.[chapter.title];
