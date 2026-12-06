@@ -145,7 +145,7 @@ sections:[
 'ပြင်းထန်သော ခေါင်းကိုက်ခြင်း၊ အမြင်ဝါး/အလင်းပြက်မြင်ခြင်း၊ မျက်နှာ/လက် ရုတ်တရက်ဖောခြင်း၊ အပေါ်ဗိုက်နာခြင်းတို့သည် ကိုယ်ဝန်ဆောင်သွေးတိုးရောဂါ၏ သတိပေးလက္ခဏာဖြစ်နိုင်သည်။ ချက်ချင်း ကျန်းမာရေးဝန်ထမ်းထံ ဆက်သွယ်ပါ။',
 'ကလေးလှုပ်ရှားမှုကို ပုံမှန်ခံစားလာပြီးနောက် လှုပ်ရှားမှု သိသိသာသာ လျော့နည်းခြင်း သို့မဟုတ် မခံစားရခြင်းရှိပါက နောက်နေ့အထိ မစောင့်ဘဲ မီးဖွားဌာန/ဆေးရုံသို့ ချက်ချင်း ဆက်သွယ်ပါ။'
 ]}
-],references:[['WHO — Antenatal care','https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/maternal-health']]
+],references:[['WHO — Antenatal care','https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/maternal-health'],['NHS — Foods to avoid in pregnancy','https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/'],['CDC — Urgent maternal warning signs','https://www.cdc.gov/hearher/maternal-warning-signs/index.html']]
 },
 'ကိုယ်ဝန်ရှိကြောင်း စစ်ဆေးအတည်ပြုခြင်း': {
 sections:[
