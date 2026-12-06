@@ -2,6 +2,14 @@
   const $=s=>document.querySelector(s);
   const nav=$('#chapterNav'),grid=$('#chapterGrid'),reader=$('#reader'),home=$('#home'),area=$('.content-area');
   let current=-1;
+  // Attach the full chapter lessons before rendering the contents and search index.
+  BOOK.forEach(chapter=>{
+    const detail=window.CHAPTER_DETAILS?.[chapter.title];
+    if(detail){
+      chapter.sections=[...chapter.sections,...detail.sections];
+      chapter.references=detail.references||[];
+    }
+  });
   const toMM=n=>String(n).replace(/[0-9]/g,d=>'၀၁၂၃၄၅၆၇၈၉'[+d]);
 
   function renderNav(){
@@ -16,7 +24,7 @@
     current=i;
     const c=BOOK[i];
     home.classList.add('hidden');area.classList.add('hidden');reader.classList.remove('hidden');
-    $('#articleContent').innerHTML=`<div class="article-head"><span class="num">အခန်း ${toMM(i+1)}</span><h1>${c.title}</h1><p>${c.summary}</p></div><img class="article-illustration" src="${c.image||'assets/mother-baby.svg'}" alt="${c.imageAlt||'မိခင်နှင့်ကလေး ကျန်းမာရေးပညာပေးပုံ'}">${c.intro?`<section class="article-section"><p>${c.intro}</p></section>`:''}${c.sections.map(s=>`<section class="article-section"><h2>${s.title}</h2>${s.body.map(t=>t.startsWith('!')?`<div class="callout ${t.startsWith('!!')?'warning':''}">${t.replace(/^!!?/,'')}</div>`:`<p>${t}</p>`).join('')}${s.list?`<ul>${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</section>`).join('')}<div class="article-footer"><span>Kyaw Htet</span><span>kyawhtetcreative@gmail.com</span></div>`;
+    $('#articleContent').innerHTML=`<div class="article-head"><span class="num">အခန်း ${toMM(i+1)}</span><h1>${c.title}</h1><p>${c.summary}</p></div><img class="article-illustration" src="${c.image||'assets/mother-baby.svg'}" alt="${c.imageAlt||'မိခင်နှင့်ကလေး ကျန်းမာရေးပညာပေးပုံ'}">${c.intro?`<section class="article-section"><p>${c.intro}</p></section>`:''}${c.sections.map(s=>`<section class="article-section"><h2>${s.title}</h2>${s.body.map(t=>t.startsWith('!')?`<div class="callout ${t.startsWith('!!')?'warning':''}">${t.replace(/^!!?/,'')}</div>`:`<p>${t}</p>`).join('')}${s.list?`<ul>${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</section>`).join('')}<section class="medical-note"><strong>ကျန်းမာရေးသတိပြုရန်</strong><p>ဤအကြောင်းအရာသည် အထွေထွေပညာပေးအချက်အလက်သာဖြစ်ပြီး တစ်ဦးချင်းရောဂါရှာဖွေခြင်း သို့မဟုတ် ကုသမှုမဟုတ်ပါ။ ကိုယ်ဝန်၊ မိခင်နှင့်ကလေး၏ အခြေအနေအလိုက် ကျန်းမာရေးဝန်ထမ်း၏ အကြံဉာဏ်ကို ရယူပါ။ အရေးပေါ်လက္ခဏာရှိပါက မစောင့်ဘဲ ဆေးရုံသွားပါ။</p></section>${c.references?.length?`<section class="article-section references"><h2>ကိုးကားရင်းမြစ်များနှင့် ထပ်မံဖတ်ရှုရန်</h2><ol>${c.references.map(([label,url])=>`<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a></li>`).join('')}</ol></section>`:''}<div class="article-footer"><span>Kyaw Htet</span><span>kyawhtetcreative@gmail.com</span></div>`;
     $('#prevChapter').disabled=i===0;$('#nextChapter').disabled=i===BOOK.length-1;
     nav.querySelectorAll('.chapter-link').forEach(a=>{
       const active=Number(a.dataset.i)===i;
