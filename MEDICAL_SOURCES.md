@@ -54,3 +54,26 @@ Historical source references:
 - Re-check medicine, supplement, emergency-sign and vaccine information against current national guidance.
 - Add citations close to relevant claims in the book, not only in this file.
 - Re-review sources whenever the app content or national guidance changes.
+
+
+## Chapter-level references added to the reader
+
+The expanded lessons now show their own references at the end of each chapter. The following current/primary sources are used for the expanded material:
+
+- CDC, Folic Acid: Sources and Recommended Intake (15 July 2026): https://www.cdc.gov/folic-acid/about/intake-and-sources.html
+- WHO, Infant and young child feeding (4 August 2026): https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding
+- WHO, Complementary feeding guideline (16 October 2023): https://www.who.int/publications/i/item/9789240081864
+- WHO, Postnatal care guideline (2022): https://www.who.int/publications/i/item/9789240045989
+- WHO, Maternal and newborn care resources: https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/handbooks
+- WHO, Newborn care and danger signs: https://www.who.int/news-room/fact-sheets/detail/newborns-reducing-mortality
+- WHO, Nurturing care and child development: https://www.who.int/health-topics/child-health/promoting-healthy-growth-and-development
+- CDC, Developmental milestones (updated 17 February 2026): https://www.cdc.gov/act-early/milestones/index.html
+- CDC, Safe infant sleep (17 September 2024): https://www.cdc.gov/sudden-infant-death/sleep-safely/
+- NICHD, Safe sleep environment: https://safetosleep.nichd.nih.gov/safe-sleep/environment
+- Myanmar National Guidelines for Antenatal Care (2018): https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/MMR-MN-21-01-GUIDELINE-2018-eng-National-Guidelines-for-ANC.pdf
+
+The vaccine chapter deliberately does not present the 2023/October 2024 schedule as the current 2026 schedule. Always verify with the child's current vaccination card and local health facility.
+
+## Scope of this content update
+
+This update adds supplementary detailed lessons to all 17 existing chapters without deleting their original text. Each reader page displays chapter-specific sources and a medical-safety note. This remains an educational draft pending review by qualified Myanmar clinicians.
