@@ -1,5 +1,5 @@
-const CACHE='may-kalay-v5';
-const CORE=['./','./index.html','./styles.css','./app.js','./chapters.js','./life-course.js','./chapter-details.js','./manifest.webmanifest','./assets/icon.svg','./assets/mother-baby.svg','./assets/pregnancy.svg','./assets/breastfeeding.svg','./assets/newborn.svg','./assets/food.svg','./assets/sleep.svg'];
+const CACHE='may-kalay-v6';
+const CORE=['./','./index.html','./styles.css','./app.js','./chapters.js','./life-course.js','./care-guides.js','./health-record.html','./health-record.js','./chapter-details.js','./manifest.webmanifest','./assets/icon.svg','./assets/mother-baby.svg','./assets/pregnancy.svg','./assets/breastfeeding.svg','./assets/newborn.svg','./assets/food.svg','./assets/sleep.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

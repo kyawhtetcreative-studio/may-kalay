@@ -98,3 +98,8 @@ Important interpretation:
 - Cancer-screening ages and intervals vary by country and risk. The USPSTF breast-screening recommendation is identified as US guidance and must not be presented as Myanmar national policy. Follow current Myanmar Ministry of Health/local specialist guidance where available.
 - The content is not an individualized screening schedule or diagnosis/treatment plan. Medication, supplement, vaccine and screening decisions require current local clinical advice.
 - No qualified Myanmar clinician review has yet been documented for these new chapters.
+
+
+## Daily menus, weekly movement plans and personal health records (7 December 2026)
+
+New meal examples are educational, culturally adaptable samples rather than prescribed calorie or therapeutic diets. They draw on WHO Healthy diet (26 January 2026) and WHO complementary feeding guidance for ages 6–23 months (2023). Activity examples adapt WHO 2020 activity guidance by broad age bands. Sleep-duration context references CDC (15 May 2024). Menus and movement plans need individual adjustment for allergies, pregnancy, lactation, disability, chronic disease, frailty and local availability. The personal health record page stores entries in browser localStorage on the device only; clearing browser data can erase them. No server sync or clinical record integration is provided.

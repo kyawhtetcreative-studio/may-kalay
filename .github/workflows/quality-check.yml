@@ -20,6 +20,8 @@ jobs:
           node --check app.js
           node --check chapters.js
           node --check life-course.js
+          node --check care-guides.js
+          node --check health-record.js
           node --check scripts/validate-site.mjs
       - name: Validate offline book assets
         run: node scripts/validate-site.mjs
