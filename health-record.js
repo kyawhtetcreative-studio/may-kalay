@@ -13,6 +13,27 @@ pf.addEventListener('submit',e=>{e.preventDefault();localStorage.setItem(PROFILE
 $('#entryForm').addEventListener('submit',e=>{e.preventDefault();entries.push(values(e.currentTarget));localStorage.setItem(KEY,JSON.stringify(entries));e.currentTarget.reset();e.currentTarget.elements.date.value=today;show()});
 $('#entries').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;entries.splice(Number(b.dataset.delete),1);localStorage.setItem(KEY,JSON.stringify(entries));show()});
 $('#exportBtn').addEventListener('click',()=>{const data={profile:read(PROFILE,{}),entries,exportedAt:new Date().toISOString()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='may-kalay-health-record-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+  $('#importBtn').addEventListener('click',()=>$('#importFile').click());
+  $('#importFile').addEventListener('change',async e=>{
+    const file=e.currentTarget.files?.[0];
+    e.currentTarget.value='';
+    if(!file)return;
+    if(file.size>2*1024*1024){alert('Backup ဖိုင်သည် 2 MB ထက်ကြီးနေပါသည်။');return;}
+    try{
+      const data=JSON.parse(await file.text());
+      const validObject=o=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.values(o).every(v=>['string','number'].includes(typeof v));
+      if(!data||!validObject(data.profile)||!Array.isArray(data.entries)||data.entries.length>5000||!data.entries.every(validObject))throw new Error('invalid');
+      if(!confirm('Backup ထဲရှိ မှတ်တမ်း '+data.entries.length+' ခုကို ဤစက်ရှိ လက်ရှိမှတ်တမ်းများအစား ပြန်သွင်းမည်လား။ လက်ရှိမှတ်တမ်းကို အရင် Backup ထားပါ။'))return;
+      localStorage.setItem(PROFILE,JSON.stringify(data.profile));
+      localStorage.setItem(KEY,JSON.stringify(data.entries));
+      entries=data.entries;
+      pf.reset();
+      for(const [k,v] of Object.entries(data.profile)){if(pf.elements[k])pf.elements[k].value=String(v)}
+      $('#profileStatus').textContent='Backup မှ ပြန်လည်သိမ်းဆည်းပြီးပါပြီ။';
+      show();
+      alert('Backup ပြန်သွင်းပြီးပါပြီ။');
+    }catch(err){alert('Backup ဖိုင် မမှန်ကန်ပါ။ မေကလေးမှ ထုတ်ထားသော JSON Backup ကို ရွေးပါ။');}
+  });
 $('#printBtn').addEventListener('click',()=>window.print());
 $('#clearBtn').addEventListener('click',()=>{if(!confirm('ဤစက်တွင် သိမ်းထားသော ကျန်းမာရေးမှတ်တမ်းအားလုံးကို ဖျက်မည်လား။'))return;entries=[];localStorage.removeItem(KEY);localStorage.removeItem(PROFILE);pf.reset();$('#profileStatus').textContent='';show()});
 show();
