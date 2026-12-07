@@ -1,4 +1,5 @@
 ﻿name: Deploy May Kalay to GitHub Pages
+run-name: Publish May Kalay website
 on:
   push:
     branches: [main]
@@ -9,7 +10,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     environment:
