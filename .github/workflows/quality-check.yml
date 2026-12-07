@@ -1,7 +1,7 @@
 ﻿name: May Kalay Quality Check
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -22,6 +22,8 @@ jobs:
           node --check life-course.js
           node --check care-guides.js
           node --check health-record.js
+          node --check health-library.js
+          node --check health-tools.js
           node --check scripts/validate-site.mjs
       - name: Validate offline book assets
         run: node scripts/validate-site.mjs
