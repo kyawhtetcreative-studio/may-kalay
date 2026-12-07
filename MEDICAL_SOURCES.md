@@ -103,3 +103,25 @@ Important interpretation:
 ## Daily menus, weekly movement plans and personal health records (7 December 2026)
 
 New meal examples are educational, culturally adaptable samples rather than prescribed calorie or therapeutic diets. They draw on WHO Healthy diet (26 January 2026) and WHO complementary feeding guidance for ages 6–23 months (2023). Activity examples adapt WHO 2020 activity guidance by broad age bands. Sleep-duration context references CDC (15 May 2024). Menus and movement plans need individual adjustment for allergies, pregnancy, lactation, disability, chronic disease, frailty and local availability. The personal health record page stores entries in browser localStorage on the device only; clearing browser data can erase them. No server sync or clinical record integration is provided.
+
+
+## Additional general-health library (7 December 2026)
+
+The separate searchable Health Knowledge Library adds introductory educational material on cardiovascular health, diabetes, mental health, infectious disease prevention, medicine safety and antimicrobial resistance, oral health, eye care, hearing, musculoskeletal health, food/water/environmental health, ageing and cancer prevention. It is a high-level public-health overview, not a diagnostic reference or individualized screening schedule.
+
+Primary references:
+- WHO Myanmar — Health topics: https://www.who.int/myanmar/health-topics
+- WHO — Noncommunicable diseases (25 September 2025): https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases
+- WHO — Healthy diet (26 January 2026): https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+- WHO — Oral health (17 March 2025): https://www.who.int/news-room/fact-sheets/detail/oral-health
+- WHO — Antimicrobial resistance: https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance
+- WHO — Mental health: https://www.who.int/health-topics/mental-health
+- WHO — Diabetes: https://www.who.int/news-room/fact-sheets/detail/diabetes
+- WHO — Cardiovascular diseases: https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)
+- WHO — Food safety: https://www.who.int/news-room/fact-sheets/detail/food-safety
+- WHO — Ageing and health: https://www.who.int/news-room/fact-sheets/detail/ageing-and-health
+- WHO — Cancer: https://www.who.int/news-room/fact-sheets/detail/cancer
+
+## Health software tools and limitations
+
+The new offline tools provide adult BMI arithmetic, estimated due date from last menstrual period, calendar age, and estimated next menstrual date. They do not diagnose, prescribe, calculate medicine doses, determine fertility, or replace ultrasound/clinical review. BMI is not intended for people under 20, pregnancy, or use as a standalone health assessment. The new pages are static and do not upload data. Clinical review by qualified Myanmar health professionals remains outstanding.
