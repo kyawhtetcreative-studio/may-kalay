@@ -74,8 +74,7 @@ sections: [
 'ပထမဆုံးရာသီလာသည့်အချိန်သည် လူတစ်ဦးနှင့်တစ်ဦး မတူပါ။ ပထမနှစ်အနည်းငယ်တွင် စက်ဝန်းမမှန်နိုင်သော်လည်း သွေးအလွန်များခြင်း၊ နာကျင်မှုကြောင့် နေ့စဉ်ဘဝထိခိုက်ခြင်း သို့မဟုတ် အချိန်ကြာမြင့်စွာ ရာသီမလာခြင်းကို လျစ်လျူမရှုပါနှင့်။',
 'မိန်းကလေးများအား ရာသီလာခြင်းသည် သဘာဝကိုယ်ခန္ဓာဖြစ်စဉ်ဖြစ်ကြောင်း ရှင်းပြပါ။ ရှက်စရာ၊ ညစ်ပတ်သောအရာဟု မသတ်မှတ်ပါနှင့်။ လိုအပ်သော ရာသီသုံးပစ္စည်း၊ သန့်ရှင်းသောရေနှင့် လုံခြုံသော အိမ်သာရရှိစေရန် မိသားစုနှင့် ကျောင်းက ကူညီပေးသင့်သည်။'
 ]}
-],references:[['NHS — Periods and fertility in the menstrual cycle','https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/'],['U.S. Office on Women’s Health — Your menstrual cycle','https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle'],['NICHD — Menstruation','https://www.nichd.nih.gov/health/topics/factsheets/menstruation'],['Johns Hopkins Medicine — Calculating Your Monthly Fertility Window','https://www.hopkinsmedicine.org/health/wellness-and-prevention/calculating-your-monthly-fertility-window']]
-},
+,
 
 {title:'ကိုယ်ဝန်မဆောင်မီ ၃ လမှ စတင်ပြင်ဆင်ရန်',body:[
 'ကိုယ်ဝန်ကို စီစဉ်ထားပါက မိခင်နှင့် ဖခင်နှစ်ဦးစလုံးက ကျန်းမာရေးစစ်ဆေးမှု ပြုလုပ်ခြင်းဖြင့် စတင်ပါ။ ယခင်ကိုယ်ဝန်၊ ကိုယ်ဝန်ပျက်ကျဖူးခြင်း၊ လမစေ့မွေးဖွားဖူးခြင်း၊ ခွဲစိတ်ကုသမှု၊ ရာသီစက်ဝန်း၊ မိသားစုမျိုးရိုးရောဂါနှင့် လက်ရှိသောက်နေသော ဆေးအားလုံးကို ဆရာဝန်အား ပြောပြပါ။',
@@ -93,7 +92,7 @@ sections: [
 'သွားနှင့်ခံတွင်း၊ ကာကွယ်ဆေး၊ သွေးအားနှင့် ရောဂါထိန်းချုပ်မှုကို စစ်ဆေးရန်။',
 'ကိုယ်ဝန်၊ မီးဖွား၊ သွားလာရေးနှင့် အရေးပေါ်ငွေကြေးအစီအစဉ်ကို မိသားစုနှင့် ဆွေးနွေးရန်။'
 ]}
-],references:[['CDC — Folic acid intake','https://www.cdc.gov/folic-acid/about/intake-and-sources.html'],['WHO — Antenatal care recommendations','https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/maternal-health']]
+],references:[['NHS — Periods and fertility in the menstrual cycle','https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/'],['U.S. Office on Women’s Health — Your menstrual cycle','https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle'],['NICHD — Menstruation','https://www.nichd.nih.gov/health/topics/factsheets/menstruation'],['Johns Hopkins Medicine — Calculating Your Monthly Fertility Window','https://www.hopkinsmedicine.org/health/wellness-and-prevention/calculating-your-monthly-fertility-window'],['CDC — Folic acid intake','https://www.cdc.gov/folic-acid/about/intake-and-sources.html'],['WHO — Antenatal care recommendations','https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/maternal-health']]
 },
 'ကိုယ်ဝန်အကြောင်း နားလည်ခြင်း': {
 sections:[
@@ -422,5 +421,3 @@ sections:[
 ],references:[['WHO — Postnatal care','https://www.who.int/publications/i/item/9789240045989'],['WHO — Maternal mental health','https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/maternal-mental-health']]
 }
 };
-
-window.CHAPTER_DETAILS = CHAPTER_DETAILS;
