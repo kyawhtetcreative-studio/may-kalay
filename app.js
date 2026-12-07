@@ -61,6 +61,34 @@
   $('#searchInput').addEventListener('input',e=>renderGrid(e.target.value));
   $('#searchBtn').addEventListener('click',()=>{$('#searchInput').focus();window.scrollTo({top:document.querySelector('.content-area').offsetTop,behavior:'smooth'});});
   $('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+  const installButton=$('#installApp');
+  let installPrompt=null;
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault();
+    installPrompt=event;
+    installButton.classList.add('install-ready');
+    installButton.textContent='Install';
+    installButton.setAttribute('aria-label','မေကလေး App ကို ဖုန်းတွင် ထည့်သွင်းရန်');
+  });
+  window.addEventListener('appinstalled',()=>{
+    installPrompt=null;
+    installButton.textContent='Installed';
+    installButton.classList.remove('install-ready');
+    installButton.disabled=true;
+  });
+  installButton.addEventListener('click',async()=>{
+    if(installPrompt){
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt=null;
+      return;
+    }
+    const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+    if(isStandalone){alert('မေကလေး App ကို ဖုန်းတွင် ထည့်သွင်းပြီးဖြစ်ပါသည်။');return;}
+    if(isIOS){alert('iPhone တွင် Safari ၏ Share ခလုတ်ကိုနှိပ်ပြီး “Add to Home Screen” ကိုရွေးပါ။');return;}
+    alert('Chrome Menu (⋮) ကိုနှိပ်ပြီး “Install app” သို့မဟုတ် “Add to Home screen” ကိုရွေးပါ။ အင်တာနက်ဖြင့် Website ကို တစ်ကြိမ်ဖွင့်ထားပါ။');
+  });
   $('#startReading').addEventListener('click',()=>open(0));
   $('#backToContents').addEventListener('click',back);
   $('#prevChapter').addEventListener('click',()=>open(current-1));
