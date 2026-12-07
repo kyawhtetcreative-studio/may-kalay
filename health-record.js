@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const KEY='may-kalay-health-record-v1',PROFILE='may-kalay-health-profile-v1';
-const $=s=>document.querySelector(s),today=new Date().toISOString().slice(0,10);
+const $=s=>document.querySelector(s),today=(()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)})();
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let entries=read(KEY,[]);
@@ -12,7 +12,7 @@ $('#entryForm').elements.date.value=today;
 pf.addEventListener('submit',e=>{e.preventDefault();localStorage.setItem(PROFILE,JSON.stringify(values(pf)));$('#profileStatus').textContent='ဤစက်တွင် သိမ်းဆည်းပြီးပါပြီ။'});
 $('#entryForm').addEventListener('submit',e=>{e.preventDefault();entries.push(values(e.currentTarget));localStorage.setItem(KEY,JSON.stringify(entries));e.currentTarget.reset();e.currentTarget.elements.date.value=today;show()});
 $('#entries').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;entries.splice(Number(b.dataset.delete),1);localStorage.setItem(KEY,JSON.stringify(entries));show()});
-$('#exportBtn').addEventListener('click',()=>{const data={profile:read(PROFILE,{}),entries,exportedAt:new Date().toISOString()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='may-kalay-health-record-backup.json';a.click();URL.revokeObjectURL(url)});
+$('#exportBtn').addEventListener('click',()=>{const data={profile:read(PROFILE,{}),entries,exportedAt:new Date().toISOString()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='may-kalay-health-record-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('#printBtn').addEventListener('click',()=>window.print());
 $('#clearBtn').addEventListener('click',()=>{if(!confirm('ဤစက်တွင် သိမ်းထားသော ကျန်းမာရေးမှတ်တမ်းအားလုံးကို ဖျက်မည်လား။'))return;entries=[];localStorage.removeItem(KEY);localStorage.removeItem(PROFILE);pf.reset();$('#profileStatus').textContent='';show()});
 show();
