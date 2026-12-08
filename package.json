@@ -6,7 +6,7 @@
   "scripts": {
     "build": "npm run validate",
     "test": "node scripts/test-health-tools.mjs",
-    "validate": "node scripts/validate-site.mjs && html-validate index.html health-record.html health-library.html health-tools.html",
+    "validate": "node scripts/validate-site.mjs && html-validate index.html health-record.html health-library.html health-tools.html hospital-directory.html",
     "android:sync": "npx cap sync android"
   },
   "dependencies": {
