@@ -157,3 +157,26 @@ Editorial cautions:
 - Examples of medicines requiring caution are not an exhaustive prohibited/approved list. Do not use this guide to start, stop or change treatment.
 - The FDA and NHS sources reflect their respective jurisdictions. They are reference material, not Myanmar national policy. Confirm current Myanmar Ministry of Health and local professional guidance.
 - This new guide remains an educational draft and has not been reviewed or approved chapter-by-chapter by qualified Myanmar obstetric, pediatric or pharmacy professionals.
+
+
+## Bilingual doctor consultation and communication guide (8 December 2026)
+
+A dedicated Burmese-English patient communication page, `doctor-consultation.html`, contains 18 separate chapters and practical phrases for preparing for appointments, starting a consultation, antenatal care, symptom descriptions, tests and results, medicines and allergies, nutrition, birth planning, labour, postpartum care, breastfeeding, newborn checks, infant illness, vaccination and development, mental health, consent/privacy, and follow-up. It includes a plain-language glossary, phrase-copy controls, topic search and print layout.
+
+Communication principles and source references:
+- NHS, What to ask your doctor or other healthcare professional: https://www.nhs.uk/nhs-services/gps/what-to-ask-your-doctor/
+  - Preparation notes, medicine lists, asking about tests/treatment risks and next steps, requesting interpretation and checking understanding.
+- NHS, Your antenatal care and appointments: https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/
+  - Antenatal appointment discussions, medical history, tests, maternity notes and contacting maternity services when concerned.
+- AHRQ, Be More Engaged in Your Healthcare: https://www.ahrq.gov/questions/be-engaged/index.html
+  - Bring medicine lists, describe symptoms and history, ask about options and written instructions, and follow up test results.
+- AHRQ, A Patient's Guide to Teach-Back: https://www.ahrq.gov/sites/default/files/wysiwyg/professionals/quality-patient-safety/patient-family-engagement/pfeprimarycare/PatientsGuideToTeachBack.pdf
+  - Encourage patients to repeat the care plan in their own words as a mutual communication safety check, not a test.
+- AHRQ, Use the Teach-Back Method: https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html
+  - Use open-ended questions and plain language to confirm understanding.
+
+Editorial cautions:
+- English sentences are communication templates, not diagnosis or treatment instructions. The example doctor prompts are illustrative only; actual responses depend on clinical assessment.
+- The guide intentionally does not promise that every clinic in Myanmar provides English interpretation. Users should ask the facility what language support is available.
+- Urgent warning examples direct readers to seek emergency assessment rather than delay care to complete a conversation.
+- This page remains educational draft content and has not yet been reviewed chapter-by-chapter by qualified Myanmar obstetric, paediatric and pharmacy professionals.
