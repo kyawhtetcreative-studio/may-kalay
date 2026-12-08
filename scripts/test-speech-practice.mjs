@@ -3,6 +3,12 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
 const html = fs.readFileSync('everyday-clinic-english.html', 'utf8');
+const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+const packageLock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+const bridge = fs.readFileSync('speech-bridge.js', 'utf8');
+assert.equal(packageJson.dependencies['@capacitor-community/text-to-speech'], '6.0.0', 'Capacitor 7 compatible native TTS plugin must be pinned.');
+assert.equal(packageLock.packages['node_modules/@capacitor-community/text-to-speech'].version, '6.0.0', 'Native TTS plugin must be locked.');
+assert.ok(bridge.includes("from '@capacitor-community/text-to-speech'"), 'Native TTS bridge must import the installed plugin.');
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(Boolean);
 assert.ok(scripts.length > 0, 'Everyday English page should contain its inline app script.');
 for (const source of scripts) new vm.Script(source, { filename: 'everyday-clinic-english.inline.js' });
