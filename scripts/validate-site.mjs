@@ -89,6 +89,8 @@ const hospitalData = fs.readFileSync('hospital-directory.js','utf8');
 if (!hospitalPage.includes('Google Maps တွင် တည်နေရာရှာရန်') || !hospitalPage.includes('google.com/maps/search/?api=1')) errors.push('Hospital cards must provide a Google Maps location search link');
 if (!hospitalPage.includes('လမ်းညွှန်ရယူရန်') || !hospitalPage.includes('google.com/maps/dir/?api=1&amp;destination=')) errors.push('Hospital cards must provide Google Maps directions links');
 if (!hospitalPage.includes('address-note') || !hospitalPage.includes('လမ်းအမည်နှင့် အဆောက်အဦးအမှတ်')) errors.push('Hospital cards must disclose when exact street address is unverified');
+if (!hospitalPage.includes('addressStatus(x)') || !hospitalPage.includes('လိပ်စာအဆင့် — ') || !hospitalPage.includes('အဆောက်အဦးအမှတ် မပါဝင်သေး')) errors.push('Hospital directory must distinguish building-number, street-level and city-level address confidence');
+if (!hospitalPage.includes('mailto:kyawhtetcreative@gmail.com?subject=') || !hospitalPage.includes('အချက်အလက် ပြင်ဆင်ချက်ပေးပို့ရန်')) errors.push('Hospital cards must offer a correction email link');
 if (!hospitalPage.includes('hospital-directory.js') || !hospitalPage.includes('မြန်မာနိုင်ငံ') || !hospitalPage.includes('ပြည်ပနိုင်ငံများ')) errors.push('Hospital directory page is missing its data script or country sections');
 if (!hospitalData.includes('window.HOSPITAL_DIRECTORY') || !hospitalData.includes('Myanmar Private Hospitals')) errors.push('Hospital directory data or source attribution is missing');
 if (!html.includes('hospital-directory.html')) errors.push('Home page is missing the hospital directory link');
