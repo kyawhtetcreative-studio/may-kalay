@@ -711,10 +711,9 @@ async function checkSpeechAudio(){
  speechStatus.textContent='အသံစနစ် ရရှိပါသည်။ '+(chosen?'ရွေးထားသောအသံ: '+chosen.name+' ('+chosen.lang+'). ':'English voice မတွေ့သေးပါ။ ')+(english.length?'English voice '+english.length+' မျိုး ရှိပါသည်။ ':'')+speechDeviceHelp();
  if(!english.length)speechStatus.textContent+=' Settings ထဲမှ English voice ကို Download လုပ်ပြီး စာမျက်နှာကို ပြန်ဖွင့်ပါ။';
 }
-async function speakText(text){
+function speakText(text){
  if(!speechSupported){speechStatus.textContent='ဤ Browser တွင် အသံဖတ်စနစ် မရရှိပါ။ '+speechDeviceHelp();return;}
  stopPractice();
- await waitForVoices();
  window.speechSynthesis.cancel();
  try{window.speechSynthesis.resume();}catch{}
  const utterance=new SpeechSynthesisUtterance(text);
