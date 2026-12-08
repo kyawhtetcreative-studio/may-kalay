@@ -51,3 +51,7 @@
 .article-section p,.article-section li{font-size:var(--reader-font-size,16px)}
 @media(max-width:600px){.reading-dashboard{margin:-18px auto 28px}.reading-progress-card,.saved-panel{padding:12px}.reader-toolbar{gap:6px}.tool-button{padding:6px 8px;font-size:10px}}
 @media print{.reader-toolbar{display:none!important}.article-section p,.article-section li{font-size:12pt!important}}
+
+.medical-review-banner{max-width:1050px;margin:0 auto 22px;padding:15px 18px;background:#fff8ef;border:1px solid #ead9c4;border-left:4px solid #b8793d;border-radius:12px;color:#594936;font-size:12px;line-height:1.9}
+.medical-review-banner p{margin:4px 0 0}
+.medical-review-banner a{color:#6b593f;text-decoration:underline;text-underline-offset:3px}
