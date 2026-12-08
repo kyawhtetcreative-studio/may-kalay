@@ -2,6 +2,15 @@
 import path from 'node:path';
 
 const errors = [];
+const readerHtml = fs.readFileSync('index.html', 'utf8');
+const readerScript = fs.readFileSync('app.js', 'utf8');
+for (const id of ['readingProgressBar','progressText','resumeReading','savedPanel','savedChapters','fontDecrease','fontIncrease','bookmarkCurrent','markComplete','printChapter']) {
+  if (!readerHtml.includes('id="'+id+'"')) errors.push('Missing reading-experience control: '+id);
+}
+for (const key of ['may-kalay-reading-state-v1','may-kalay-bookmarks-v1','may-kalay-reader-font-v1']) {
+  if (!readerScript.includes(key)) errors.push('Missing local-only reading preference storage: '+key);
+}
+if (!readerScript.includes('renderPersonalReading') || !readerScript.includes('window.print()')) errors.push('Reading progress, bookmarks or chapter printing behavior is missing');
 const chapters = fs.readFileSync('chapters.js', 'utf8');
 const images = [...chapters.matchAll(/image:\s*'([^']+)'/g)].map(match => match[1]);
 if (images.length !== 17) errors.push(`Expected 17 chapter image references, found ${images.length}`);
@@ -11,6 +20,7 @@ for (const image of images) {
 }
 
 const sw = fs.readFileSync('sw.js', 'utf8');
+if (!sw.includes("const CACHE='may-kalay-v14'")) errors.push('Service worker cache version must be bumped for this release');
 const cacheBlock = sw.match(/const CORE\s*=\s*\[([^\]]*)\]/);
 if (!cacheBlock) errors.push('Could not find CORE cache list in sw.js');
 else {
