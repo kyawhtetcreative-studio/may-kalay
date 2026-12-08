@@ -32,3 +32,5 @@ jobs:
         run: node scripts/validate-site.mjs
       - name: Test offline health calculators
         run: node scripts/test-health-tools.mjs
+      - name: Validate HTML markup
+        run: npx html-validate index.html health-record.html health-library.html health-tools.html
