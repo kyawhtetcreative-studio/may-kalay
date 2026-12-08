@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kyawhtetcreative-studio.github.io/may-kalay/sitemap.xml
