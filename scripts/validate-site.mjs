@@ -107,7 +107,7 @@ const sitemapXml = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml',
 const medicineGuide = fs.existsSync('medicine-guide.html') ? fs.readFileSync('medicine-guide.html', 'utf8') : '';
 const doctorGuide = fs.existsSync('doctor-consultation.html') ? fs.readFileSync('doctor-consultation.html', 'utf8') : '';
 if (!doctorGuide.includes('Doctor Consultation & Conversation Guide') || !doctorGuide.includes('ဆရာဝန်နှင့် ဆွေးနွေးမေးမြန်းနည်း')) errors.push('Bilingual doctor consultation guide is missing its title');
-if ((doctorGuide.match(/class="consult-section" id=/g) || []).length < 18 || (doctorGuide.match(/class="enline"/g) || []).length < 60) errors.push('Doctor guide must include at least 18 dedicated chapters and 60 bilingual phrases');
+if ((doctorGuide.match(/class="consult-section" id=/g) || []).length < 26 || (doctorGuide.match(/class="enline"/g) || []).length < 100) errors.push('Doctor guide must include at least 26 dedicated chapters and 100 bilingual phrases');
 if (!doctorGuide.includes('Teach-Back') || !doctorGuide.includes('ကိုယ်ဝန်ဆောင်') || !doctorGuide.includes('နို့တိုက်') || !doctorGuide.includes('မွေးကင်းစ') || !doctorGuide.includes('ကာကွယ်ဆေး')) errors.push('Doctor guide is missing key maternal and infant consultation topics');
 if (!doctorGuide.includes('Kyaw Htet') || !doctorGuide.includes('kyawhtetcreative@gmail.com')) errors.push('Doctor guide author credit is missing');
 if (!html.includes('href="doctor-consultation.html"') || !fs.readFileSync('medicine-guide.html', 'utf8').includes('href="doctor-consultation.html"') || !fs.readFileSync('health-library.html', 'utf8').includes('href="doctor-consultation.html"')) errors.push('Doctor guide must be linked from home, medicine guide and health library');

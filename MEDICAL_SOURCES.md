@@ -180,3 +180,18 @@ Editorial cautions:
 - The guide intentionally does not promise that every clinic in Myanmar provides English interpretation. Users should ask the facility what language support is available.
 - Urgent warning examples direct readers to seek emergency assessment rather than delay care to complete a conversation.
 - This page remains educational draft content and has not yet been reviewed chapter-by-chapter by qualified Myanmar obstetric, paediatric and pharmacy professionals.
+
+
+## Non-medical clinic communication chapters (8 December 2026)
+
+The consultation guide was extended with eight additional chapters focused only on everyday communication and administrative interactions, not medical teaching:
+- Booking, changing and cancelling appointments
+- Reception and registration
+- Waiting time and queues
+- Fees, bills and payment
+- Language and communication support
+- Bringing a family member or companion
+- Documents and copies
+- Service enquiries and polite expressions
+
+These are bilingual language templates for navigating a clinic or hospital. They do not explain diseases, medicines, tests, diagnoses or treatment. Existing medical-topic chapters remain as they were; this extension adds only non-medical communication content.
