@@ -11,6 +11,7 @@ for (const key of ['may-kalay-reading-state-v1','may-kalay-bookmarks-v1','may-ka
   if (!readerScript.includes(key)) errors.push('Missing local-only reading preference storage: '+key);
 }
 if (!readerScript.includes('renderPersonalReading') || !readerScript.includes('window.print()')) errors.push('Reading progress, bookmarks or chapter printing behavior is missing');
+if (!readerHtml.includes('medical-review-banner') || !readerScript.includes('အခန်းလိုက် စိစစ်အတည်ပြုမှု မပြီးသေးပါ')) errors.push('Clinical review status must be visible on the home page and chapter reader');
 const chapters = fs.readFileSync('chapters.js', 'utf8');
 const images = [...chapters.matchAll(/image:\s*'([^']+)'/g)].map(match => match[1]);
 if (images.length !== 17) errors.push(`Expected 17 chapter image references, found ${images.length}`);
