@@ -87,6 +87,7 @@ if (!sw.includes("'./hospital-directory.html'") || !sw.includes("'./hospital-dir
 const hospitalPage = fs.readFileSync('hospital-directory.html','utf8');
 const hospitalData = fs.readFileSync('hospital-directory.js','utf8');
 if (!hospitalPage.includes('Google Maps တွင် တည်နေရာရှာရန်') || !hospitalPage.includes('google.com/maps/search/?api=1')) errors.push('Hospital cards must provide a Google Maps location search link');
+if (!hospitalPage.includes('လမ်းညွှန်ရယူရန်') || !hospitalPage.includes('google.com/maps/dir/?api=1&amp;destination=')) errors.push('Hospital cards must provide Google Maps directions links');
 if (!hospitalPage.includes('address-note') || !hospitalPage.includes('လမ်းအမည်နှင့် အဆောက်အဦးအမှတ်')) errors.push('Hospital cards must disclose when exact street address is unverified');
 if (!hospitalPage.includes('hospital-directory.js') || !hospitalPage.includes('မြန်မာနိုင်ငံ') || !hospitalPage.includes('ပြည်ပနိုင်ငံများ')) errors.push('Hospital directory page is missing its data script or country sections');
 if (!hospitalData.includes('window.HOSPITAL_DIRECTORY') || !hospitalData.includes('Myanmar Private Hospitals')) errors.push('Hospital directory data or source attribution is missing');
