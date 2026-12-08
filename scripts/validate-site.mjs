@@ -113,7 +113,9 @@ if (!doctorGuide.includes('Kyaw Htet') || !doctorGuide.includes('kyawhtetcreativ
 if (!html.includes('href="doctor-consultation.html"') || !fs.readFileSync('medicine-guide.html', 'utf8').includes('href="doctor-consultation.html"') || !fs.readFileSync('health-library.html', 'utf8').includes('href="doctor-consultation.html"')) errors.push('Doctor guide must be linked from home, medicine guide and health library');
 if (!sw.includes("'./doctor-consultation.html'")) errors.push('Doctor guide must be precached for offline reading');
 if (!androidWorkflow.includes('doctor-consultation.html')) errors.push('Android APK workflow must package the doctor guide');
-if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/doctor-consultation.html')) errors.push('Doctor guide must be listed in sitemap');\n\nconst everydayGuide = fs.existsSync('everyday-clinic-english.html') ? fs.readFileSync('everyday-clinic-english.html', 'utf8') : '';
+if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/doctor-consultation.html')) errors.push('Doctor guide must be listed in sitemap');
+
+const everydayGuide = fs.existsSync('everyday-clinic-english.html') ? fs.readFileSync('everyday-clinic-english.html', 'utf8') : '';
 if (!everydayGuide.includes('Everyday Clinic & Hospital English') || !everydayGuide.includes('နေ့စဉ်သုံး စကားပြော')) errors.push('Everyday non-medical clinic English guide is missing its title');
 if ((everydayGuide.match(/\['[^']+','[^']+'\]/g) || []).length < 45 || (everydayGuide.match(/id:'[^']+'/g) || []).length < 11) errors.push('Everyday guide must include at least 11 chapters and 45 bilingual phrase pairs');
 if (!everydayGuide.includes('ဆေးပညာ၊ ရောဂါ၊ ဆေးဝါး') || !everydayGuide.includes('ဆေးပညာအကြောင်းအရာနယ်ပယ်')) errors.push('Everyday guide must clearly state its non-medical scope');
