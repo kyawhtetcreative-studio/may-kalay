@@ -27,7 +27,7 @@ jobs:
           node --check hospital-directory.js
           node --check chapter-details.js
           node --check sw.js
-          node --check speech-bridge.js
+          node --input-type=module --check < speech-bridge.js
           node --check scripts/validate-site.mjs
           node --check scripts/test-health-tools.mjs
       - name: Validate offline book assets
