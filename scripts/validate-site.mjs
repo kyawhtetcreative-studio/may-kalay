@@ -23,7 +23,7 @@ for (const image of images) {
 }
 
 const sw = fs.readFileSync('sw.js', 'utf8');
-const cacheVersion = sw.match(/const CACHE='may-kalay-v(\\d+)'/);
+const cacheVersion = sw.match(/const CACHE='may-kalay-v(\d+)'/);
 if (!cacheVersion || Number(cacheVersion[1]) < 1) errors.push('Service worker cache version must use the may-kalay-v<number> format');
 const cacheBlock = sw.match(/const CORE\s*=\s*\[([^\]]*)\]/);
 if (!cacheBlock) errors.push('Could not find CORE cache list in sw.js');
