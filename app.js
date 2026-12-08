@@ -2,6 +2,17 @@
   const $=s=>document.querySelector(s);
   const nav=$('#chapterNav'),grid=$('#chapterGrid'),reader=$('#reader'),home=$('#home'),area=$('.content-area');
   let current=-1;
+  const READING_KEY='may-kalay-reading-state-v1', BOOKMARK_KEY='may-kalay-bookmarks-v1', FONT_KEY='may-kalay-reader-font-v1';
+  const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+  const persist=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
+  let readingState=safeRead(READING_KEY,{last:-1,completed:[]});
+  if(!readingState||typeof readingState!=='object')readingState={last:-1,completed:[]};
+  if(!Array.isArray(readingState.completed))readingState.completed=[];
+  let bookmarks=safeRead(BOOKMARK_KEY,[]);
+  if(!Array.isArray(bookmarks))bookmarks=[];
+  let readerFontSize=Number(safeRead(FONT_KEY,16));
+  if(!Number.isFinite(readerFontSize))readerFontSize=16;
+  readerFontSize=Math.max(13,Math.min(24,readerFontSize));
   const normalizeSections=sections=>Array.isArray(sections)?sections.filter(s=>s&&typeof s.title==='string').map(s=>({...s,body:Array.isArray(s.body)?s.body:[],list:Array.isArray(s.list)?s.list:[]})):[];
   // Attach chapter-specific lessons before building navigation, search, or reader content.
   if(!Array.isArray(window.BOOK)) {
@@ -20,6 +31,31 @@
   });
   const toMM=n=>String(n).replace(/[0-9]/g,d=>'၀၁၂၃၄၅၆၇၈၉'[+d]);
   const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function renderPersonalReading(){
+    const completed=[...new Set(readingState.completed)].filter(i=>Number.isInteger(i)&&i>=0&&i<BOOK.length);
+    const percent=BOOK.length?Math.round(completed.length/BOOK.length*100):0;
+    $('#progressText').textContent=toMM(completed.length)+' / '+toMM(BOOK.length)+' အခန်း ဖတ်ပြီး ('+toMM(percent)+'%)';
+    $('#readingProgressBar').value=percent;
+    const resume=$('#resumeReading');
+    const last=Number(readingState.last);
+    resume.hidden=!Number.isInteger(last)||last<0||last>=BOOK.length;
+    if(!resume.hidden)resume.textContent='ဖတ်လက်စ — '+toMM(last+1)+'။ '+BOOK[last].title+' (ပြန်ဆက်ဖတ်ရန်)';
+    const saved=bookmarks.filter(i=>Number.isInteger(i)&&i>=0&&i<BOOK.length);
+    const panel=$('#savedPanel');
+    panel.hidden=saved.length===0;
+    $('#savedChapters').innerHTML=saved.map(i=>'<button type="button" data-open-chapter="'+i+'">'+toMM(i+1)+'။ '+escapeHTML(BOOK[i].title)+'</button>').join('');
+  }
+  function updateReaderToolbar(){
+    if(current<0)return;
+    const isSaved=bookmarks.includes(current),isComplete=readingState.completed.includes(current);
+    const saveButton=$('#bookmarkCurrent'),completeButton=$('#markComplete');
+    saveButton.textContent=isSaved?'သိမ်းထားပြီး ✓':'အခန်းသိမ်းရန်';
+    saveButton.setAttribute('aria-pressed',String(isSaved));
+    completeButton.textContent=isComplete?'ဖတ်ပြီး ✓':'ဖတ်ပြီးကြောင်း မှတ်ရန်';
+    completeButton.setAttribute('aria-pressed',String(isComplete));
+    $('#fontSizeLabel').textContent='စာလုံးအရွယ် '+toMM(readerFontSize);
+    $('#articleContent').style.setProperty('--reader-font-size',readerFontSize+'px');
+  }
   function renderNav(){
     nav.innerHTML=BOOK.map((c,i)=>'<a class="chapter-link" href="#chapter-'+(i+1)+'" data-i="'+i+'"><span class="chapter-no">'+toMM(i+1)+'</span><span>'+escapeHTML(c.title)+'</span></a>').join('');
   }
@@ -30,11 +66,13 @@
   function open(i){
     if(!Number.isInteger(i)||i<0||i>=BOOK.length)return;
     current=i;
+    readingState.last=i;persist(READING_KEY,readingState);renderPersonalReading();
     const c=BOOK[i];
     home.classList.add('hidden');area.classList.add('hidden');reader.classList.remove('hidden');
     const sections=c.sections;
     $('#articleContent').innerHTML='<div class="article-head"><span class="num">အခန်း '+toMM(i+1)+'</span><h1>'+escapeHTML(c.title)+'</h1><p>'+escapeHTML(c.summary||'')+'</p></div><img class="article-illustration" src="'+escapeHTML(c.image||'assets/mother-baby.svg')+'" alt="'+escapeHTML(c.imageAlt||'မိခင်နှင့်ကလေး ကျန်းမာရေးပညာပေးပုံ')+'">'+(c.intro?'<section class="article-section"><p>'+escapeHTML(c.intro)+'</p></section>':'')+sections.map(s=>'<section class="article-section"><h2>'+escapeHTML(s.title)+'</h2>'+s.body.map(t=>t.startsWith('!')?'<div class="callout '+(t.startsWith('!!')?'warning':'')+'">'+escapeHTML(t.replace(/^!!?/,'').trim())+'</div>':'<p>'+escapeHTML(t)+'</p>').join('')+(s.list.length?'<ul>'+s.list.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>':'')+'</section>').join('')+'<section class="medical-note"><strong>ကျန်းမာရေးသတိပြုရန်</strong><p>ဤအကြောင်းအရာသည် အထွေထွေပညာပေးအချက်အလက်သာဖြစ်ပြီး တစ်ဦးချင်းရောဂါရှာဖွေခြင်း သို့မဟုတ် ကုသမှုမဟုတ်ပါ။ ကိုယ်ဝန်၊ မိခင်နှင့်ကလေး၏ အခြေအနေအလိုက် ကျန်းမာရေးဝန်ထမ်း၏ အကြံဉာဏ်ကို ရယူပါ။ အရေးပေါ်လက္ခဏာရှိပါက မစောင့်ဘဲ ဆေးရုံသွားပါ။</p></section>'+(c.references?.length?'<section class="article-section references"><h2>ကိုးကားရင်းမြစ်များနှင့် ထပ်မံဖတ်ရှုရန်</h2><ol>'+c.references.map(([label,url])=>'<li><a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+'</a></li>').join('')+'</ol></section>':'')+'<div class="article-footer"><span>Kyaw Htet</span><span>kyawhtetcreative@gmail.com</span></div>';
     $('#prevChapter').disabled=i===0;$('#nextChapter').disabled=i===BOOK.length-1;
+    updateReaderToolbar();
     nav.querySelectorAll('.chapter-link').forEach(a=>{
       const active=Number(a.dataset.i)===i;
       a.classList.toggle('active',active);
@@ -56,9 +94,26 @@
     else if(window.location.hash==='#home'&&current!==-1)back();
   }
   renderNav();renderGrid();$('#chapterCount').textContent=toMM(BOOK.length);
+  renderPersonalReading();
   grid.addEventListener('click',e=>{const card=e.target.closest('button[data-i]');if(card)open(Number(card.dataset.i));});
   nav.addEventListener('click',e=>{const a=e.target.closest('a[data-i]');if(a){e.preventDefault();open(Number(a.dataset.i));}});
   $('#searchInput').addEventListener('input',e=>renderGrid(e.target.value));
+  $('#resumeReading').addEventListener('click',()=>{const i=Number(readingState.last);if(Number.isInteger(i)&&i>=0&&i<BOOK.length)open(i)});
+  $('#savedChapters').addEventListener('click',e=>{const button=e.target.closest('[data-open-chapter]');if(button)open(Number(button.dataset.openChapter))});
+  $('#bookmarkCurrent').addEventListener('click',()=>{
+    if(current<0)return;
+    bookmarks=bookmarks.includes(current)?bookmarks.filter(i=>i!==current):[...bookmarks,current];
+    persist(BOOKMARK_KEY,bookmarks);renderPersonalReading();updateReaderToolbar();
+  });
+  $('#markComplete').addEventListener('click',()=>{
+    if(current<0)return;
+    readingState.completed=readingState.completed.includes(current)?readingState.completed.filter(i=>i!==current):[...readingState.completed,current];
+    persist(READING_KEY,readingState);renderPersonalReading();updateReaderToolbar();
+  });
+  const changeFont=delta=>{readerFontSize=Math.max(13,Math.min(24,readerFontSize+delta));persist(FONT_KEY,readerFontSize);updateReaderToolbar()};
+  $('#fontDecrease').addEventListener('click',()=>changeFont(-1));
+  $('#fontIncrease').addEventListener('click',()=>changeFont(1));
+  $('#printChapter').addEventListener('click',()=>window.print());
   $('#searchBtn').addEventListener('click',()=>{$('#searchInput').focus();window.scrollTo({top:document.querySelector('.content-area').offsetTop,behavior:'smooth'});});
   $('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
   const installButton=$('#installApp');
