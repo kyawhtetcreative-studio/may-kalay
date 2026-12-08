@@ -22,7 +22,7 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - run: npm install
+      - run: npm ci
       - run: npm run build:speech
       - name: Validate reader scripts before Android packaging
         run: node --check app.js && node --check sw.js
