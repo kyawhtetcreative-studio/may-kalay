@@ -120,6 +120,8 @@ if (!everydayGuide.includes('Everyday Clinic & Hospital English') || !everydayGu
 if ((everydayGuide.match(/\['[^']+','[^']+'\]/g) || []).length < 45 || (everydayGuide.match(/id:'[^']+'/g) || []).length < 11) errors.push('Everyday guide must include at least 11 chapters and 45 bilingual phrase pairs');
 if (!everydayGuide.includes('ဆေးပညာ၊ ရောဂါ၊ ဆေးဝါး') || !everydayGuide.includes('ဆေးပညာအကြောင်းအရာမပါဝင်ပါ။')) errors.push('Everyday guide must clearly state its non-medical scope');
 if (!everydayGuide.includes('Kyaw Htet') || !everydayGuide.includes('kyawhtetcreative@gmail.com')) errors.push('Everyday guide author credit is missing');
+if (!everydayGuide.includes('speechSynthesis') || !everydayGuide.includes('SpeechSynthesisUtterance') || !everydayGuide.includes('data-speak=') || !everydayGuide.includes('speechRate')) errors.push('Everyday guide pronunciation practice controls are missing');
+if (!everydayGuide.includes('Offline အသုံးပြုနိုင်မှုမှာ စက်အလိုက် ကွာခြားနိုင်ပါသည်')) errors.push('Pronunciation feature must disclose device-dependent offline voice availability');
 if (!html.includes('href="everyday-clinic-english.html"') || !doctorGuide.includes('href="everyday-clinic-english.html"') || !fs.readFileSync('health-library.html', 'utf8').includes('href="everyday-clinic-english.html"')) errors.push('Everyday guide must be linked from home, doctor guide and health library');
 if (!sw.includes("'./everyday-clinic-english.html'")) errors.push('Everyday guide must be precached for offline reading');
 if (!androidWorkflow.includes('everyday-clinic-english.html')) errors.push('Android APK workflow must package the everyday guide');

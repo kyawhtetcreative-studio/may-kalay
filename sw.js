@@ -1,4 +1,4 @@
-const CACHE='may-kalay-v24';
+const CACHE='may-kalay-v25';
 const CORE=['./','./index.html','./styles.css','./app.js','./chapters.js','./life-course.js','./care-guides.js','./health-record.html','./health-record.js','./health-library.html','./health-library.js','./health-clinical-notes.js','./hospital-directory.html','./hospital-directory.js','./privacy-policy.html','./medicine-guide.html','./doctor-consultation.html','./everyday-clinic-english.html','./health-tools.html','./health-tools.js','./chapter-details.js','./manifest.webmanifest','./assets/icon.svg','./assets/mother-baby.svg','./assets/pregnancy.svg','./assets/breastfeeding.svg','./assets/newborn.svg','./assets/food.svg','./assets/sleep.svg','./assets/kyaw-htet-author.webp'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
