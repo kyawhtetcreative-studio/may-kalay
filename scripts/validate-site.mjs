@@ -105,6 +105,16 @@ if (!androidWorkflow.includes('health-library.html') || !androidWorkflow.include
 const robotsTxt = fs.existsSync('robots.txt') ? fs.readFileSync('robots.txt', 'utf8') : '';
 const sitemapXml = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';
 const medicineGuide = fs.existsSync('medicine-guide.html') ? fs.readFileSync('medicine-guide.html', 'utf8') : '';
+const doctorGuide = fs.existsSync('doctor-consultation.html') ? fs.readFileSync('doctor-consultation.html', 'utf8') : '';
+if (!doctorGuide.includes('Doctor Consultation & Conversation Guide') || !doctorGuide.includes('ဆရာဝန်နှင့် ဆွေးနွေးမေးမြန်းနည်း')) errors.push('Bilingual doctor consultation guide is missing its title');
+if ((doctorGuide.match(/class="consult-section" id=/g) || []).length < 18 || (doctorGuide.match(/class="enline"/g) || []).length < 60) errors.push('Doctor guide must include at least 18 dedicated chapters and 60 bilingual phrases');
+if (!doctorGuide.includes('Teach-Back') || !doctorGuide.includes('ကိုယ်ဝန်ဆောင်') || !doctorGuide.includes('နို့တိုက်') || !doctorGuide.includes('မွေးကင်းစ') || !doctorGuide.includes('ကာကွယ်ဆေး')) errors.push('Doctor guide is missing key maternal and infant consultation topics');
+if (!doctorGuide.includes('Kyaw Htet') || !doctorGuide.includes('kyawhtetcreative@gmail.com')) errors.push('Doctor guide author credit is missing');
+if (!html.includes('href="doctor-consultation.html"') || !fs.readFileSync('medicine-guide.html', 'utf8').includes('href="doctor-consultation.html"') || !fs.readFileSync('health-library.html', 'utf8').includes('href="doctor-consultation.html"')) errors.push('Doctor guide must be linked from home, medicine guide and health library');
+if (!sw.includes("'./doctor-consultation.html'")) errors.push('Doctor guide must be precached for offline reading');
+if (!androidWorkflow.includes('doctor-consultation.html')) errors.push('Android APK workflow must package the doctor guide');
+if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/doctor-consultation.html')) errors.push('Doctor guide must be listed in sitemap');
+
 if (!medicineGuide.includes('ဆေးဝါးလုံခြုံရေး လမ်းညွှန်') || !medicineGuide.includes('ကိုယ်ဝန်ဆောင်စဉ်') || !medicineGuide.includes('နို့တိုက်မိခင်') || !medicineGuide.includes('မွေးကင်းစနှင့် အသက် ၁၂ လအောက်')) errors.push('Medicine guide must cover pregnancy, breastfeeding and infant medication safety');
 if (!html.includes('href="medicine-guide.html"') || !fs.readFileSync('health-library.html', 'utf8').includes('href="medicine-guide.html"')) errors.push('Medicine guide must be linked from the homepage and health library');
 if (!sw.includes("'./medicine-guide.html'")) errors.push('Medicine guide must be precached for offline reading');
