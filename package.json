@@ -7,11 +7,13 @@
     "build": "npm run validate",
     "test": "node scripts/test-health-tools.mjs",
     "validate": "node scripts/validate-site.mjs && html-validate index.html health-record.html health-library.html health-tools.html hospital-directory.html",
-    "android:sync": "npx cap sync android"
+    "android:sync": "npx cap sync android",
+    "build:speech": "npx --yes esbuild@0.25.0 speech-bridge.js --bundle --format=iife --outfile=speech-bridge.bundle.js"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",
-    "@capacitor/core": "^7.6.11"
+    "@capacitor/core": "^7.6.11",
+    "@capacitor-community/text-to-speech": "6.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.6.11",
