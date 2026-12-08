@@ -93,6 +93,16 @@ if (!androidWorkflow.includes('health-clinical-notes.js')) errors.push('Android 
 if (!html.includes('health-library.html') || !html.includes('health-tools.html')) errors.push('Home page is missing links to new health modules');
 if (!androidWorkflow.includes('health-library.html') || !androidWorkflow.includes('health-tools.html')) errors.push('Android APK workflow is missing new health modules');
 
+const robotsTxt = fs.existsSync('robots.txt') ? fs.readFileSync('robots.txt', 'utf8') : '';
+const sitemapXml = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';
+if (!robotsTxt.includes('User-agent: *') || !robotsTxt.includes('Sitemap: https://kyawhtetcreative-studio.github.io/may-kalay/sitemap.xml')) errors.push('robots.txt is missing crawler access or sitemap declaration');
+if (!sitemapXml.includes('<urlset') || !sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/health-library.html') || !sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/hospital-directory.html')) errors.push('XML sitemap is missing required public pages');
+for (const [file, canonical] of [['index.html','https://kyawhtetcreative-studio.github.io/may-kalay/'],['health-library.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-library.html'],['hospital-directory.html','https://kyawhtetcreative-studio.github.io/may-kalay/hospital-directory.html'],['health-tools.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-tools.html'],['privacy-policy.html','https://kyawhtetcreative-studio.github.io/may-kalay/privacy-policy.html']]) {
+  const page = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  if (!page.includes('<link rel="canonical" href="'+canonical+'">') || !page.includes('property="og:title"')) errors.push('Missing canonical or Open Graph metadata: '+file);
+}
+if (!html.includes('application/ld+json') || !html.includes('schema.org')) errors.push('Homepage structured data is missing');
+
 if (errors.length) {
   console.error('May Kalay validation failed:');
   for (const error of errors) console.error(`- ${error}`);
