@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'feature/**']
+    branches: [main, 'feature/**', 'fix/**']
     tags: ['v*']
     paths: ['**.html','**.css','**.js','assets/**','package.json','package-lock.json','capacitor.config.json','.github/workflows/android-apk.yml']
 

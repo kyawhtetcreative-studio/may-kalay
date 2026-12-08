@@ -25,10 +25,10 @@
 <strong>အသံနားထောင်ပြီး ပြန်ပြောလေ့ကျင့်ရန် / Listen & Speak Practice</strong>
 <label>English အသံထွက်ပုံ <select id="speechAccent" aria-label="English accent"><option value="en-US">အမေရိကန် English / US</option><option value="en-GB">ဗြိတိသျှ English / UK</option></select></label>
 <label>ဖတ်နှုန်း <select id="speechRate" aria-label="အသံဖတ်နှုန်း"><option value="0.7">အလွန်နှေး 0.7×</option><option value="0.85">နှေးနှေး 0.85×</option><option value="1" selected>ပုံမှန် 1×</option><option value="1.15">မြန်မြန် 1.15×</option></select></label>
-<button type="button" class="speech-stop" id="stopSpeech">အသံရပ်ရန် / Stop Audio</button><button type="button" class="speech-stop" id="stopPractice">မိုက်ခရိုဖုန်းပိတ်ရန် / Stop Mic</button>
+<button type="button" class="speech-stop" id="testSpeech">ဖုန်းအသံ စမ်းရန် / Test Voice</button><button type="button" class="speech-stop" id="checkSpeech">အသံစနစ် စစ်ရန် / Check Audio</button><button type="button" class="speech-stop" id="stopSpeech">အသံရပ်ရန် / Stop Audio</button><button type="button" class="speech-stop" id="stopPractice">မိုက်ခရိုဖုန်းပိတ်ရန် / Stop Mic</button>
 <div class="speech-status" id="speechStatus" role="status" aria-live="polite">၁။ English အသံကို နားထောင်ပါ။ ၂။ “ပြောလေ့ကျင့်ရန်” ကိုနှိပ်ပြီး စာကြောင်းကို ပြန်ပြောပါ။</div>
 <div class="practice-result" id="practiceResult" role="status" aria-live="polite">မိုက်ခရိုဖုန်းခွင့်ပြုချက်ပေးပြီးနောက် English စာကြောင်းကို ပြောပါ။</div>
-<div class="speech-help">အသုံးပြုပုံ — စာကြောင်းဘေးရှိ “နားထောင်ရန်” ကိုနှိပ်ပြီး အသံထွက်ကို နားထောင်ပါ။ ထို့နောက် “ပြောလေ့ကျင့်ရန်” ကိုနှိပ်ကာ မိုက်ခရိုဖုန်းခွင့်ပြုပြီး စာကြောင်းကို ပြန်ပြောပါ။ ရလဒ်တွင် စကားလုံးအစဉ်လိုက် ကိုက်ညီမှုကို အကြမ်းဖျင်းပြပေးပါမည်။ အသံထွက်အရည်အသွေးကို တိကျစွာ အမှတ်ပေးခြင်းမဟုတ်ပါ။</div>
+<div class="speech-help">အသုံးပြုပုံ — “ဖုန်းအသံ စမ်းရန်” ကို အရင်နှိပ်ပြီး အသံထွက်မထွက် စစ်ပါ။ ထို့နောက် စာကြောင်းဘေးရှိ “နားထောင်ရန်” ကိုနှိပ်ပါ။ ကိုယ့်အသံကို ပြန်စစ်လိုပါက “ပြောလေ့ကျင့်ရန်” ကိုနှိပ်ပြီး မိုက်ခရိုဖုန်းခွင့်ပြုပါ။ Android ဖုန်းတွင် Media volume ကို မြှင့်ပါ၊ Silent/Vibrate မုဒ်ကို စစ်ပါ၊ Bluetooth နားကြပ်ချိတ်ထားပါက ဖြုတ်စမ်းပါ။ Google Speech Services သို့မဟုတ် ဖုန်း၏ Text-to-Speech Engine တွင် English voice ထည့်သွင်းထားရန် လိုနိုင်ပါသည်။</div>
 </section><div class="notice">အသံဖတ်ခြင်းသည် သင့်ဖုန်း သို့မဟုတ် Browser ၏ built-in Text-to-Speech နှင့် English အသံစနစ်ပေါ် မူတည်ပါသည်။ စက်အချို့တွင် Internet သို့မဟုတ် English voice ထည့်သွင်းထားရန် လိုနိုင်ပြီး Offline အသုံးပြုနိုင်မှုမှာ စက်အလိုက် ကွာခြားနိုင်ပါသည်။ စကားပြောလေ့ကျင့်မှုသည် Browser ၏ Speech Recognition ကို အသုံးပြုသည်။ မိုက်ခရိုဖုန်းခွင့်ပြုချက်လိုအပ်ပြီး Browser/ဝန်ဆောင်မှုပေါ်မူတည်၍ Internet လိုနိုင်သည်။ ဤဝက်ဘ်ဆိုက်က အသံဖိုင်ကို သိမ်းဆည်းခြင်းမပြုသော်လည်း အသံမှတ်သားမှုကို Browser သို့မဟုတ် ၎င်း၏ဝန်ဆောင်မှုပေးသူက စီမံနိုင်သောကြောင့် ကိုယ်ရေးကိုယ်တာအချက်အလက်များ၊ အမည်အပြည့်အစုံ၊ ဖုန်းနံပါတ်နှင့် ကိုယ်ရေးမှတ်တမ်းများကို လေ့ကျင့်ခန်းတွင် မပြောပါနှင့်။ အသံမှတ်သားမှုနှင့် အသံဖတ်ခြင်းရရှိနိုင်မှုသည် ဖုန်း၊ Browser၊ Internet နှင့် ထည့်သွင်းထားသော English voice များပေါ်မူတည်ပါသည်။</div><div class="guide-tools"><input id="phraseSearch" type="search" placeholder="မြန်မာ သို့မဟုတ် English ဖြင့် ရှာရန်" aria-label="စကားပြောစာကြောင်းများ ရှာရန်"><button type="button" id="printGuide">ပုံနှိပ်ရန် / Print</button></div>
 <nav class="toc" id="toc" aria-label="အခန်းမာတိကာ"></nav>
 <div id="chapters" aria-live="polite"></div>
@@ -684,11 +684,53 @@ const speechSupported='speechSynthesis' in window && 'SpeechSynthesisUtterance' 
 function selectedAccent(){return accentSelect?.value||'en-US';}
 function getEnglishVoice(){
  if(!speechSupported)return null;
- const voices=window.speechSynthesis.getVoices();
+ const voices=window.speechSynthesis.getVoices()||[];
  const accent=selectedAccent();
  return voices.find(v=>v.lang.toLowerCase()===accent.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(accent.slice(0,2).toLowerCase()))||voices.find(v=>/^en(-|_)/i.test(v.lang))||null;
 }
-function normalWords(value){return value.toLowerCase().replace(/[^a-z0-9\\s']/g,' ').split(/\\s+/).filter(Boolean);}
+function waitForVoices(){
+ return new Promise(resolve=>{
+  if(!speechSupported){resolve([]);return;}
+  const current=window.speechSynthesis.getVoices()||[];
+  if(current.length){resolve(current);return;}
+  let finished=false;
+  const done=()=>{if(finished)return;finished=true;window.speechSynthesis.removeEventListener?.('voiceschanged',done);resolve(window.speechSynthesis.getVoices()||[]);};
+  window.speechSynthesis.addEventListener?.('voiceschanged',done,{once:true});
+  setTimeout(done,1600);
+ });
+}
+function speechDeviceHelp(){
+ const native=!!(window.Capacitor?.isNativePlatform?.()||window.Capacitor?.getPlatform?.()==='android');
+ return native?'Android App အသုံးပြုနေသည်။ ဖုန်း Settings → System/General management → Text-to-speech output ထဲတွင် Google Speech Services ကို ရွေးပြီး English voice data ကို Download လုပ်ပါ။':'ဖုန်း Browser အသုံးပြုနေသည်။ Chrome ကို Update လုပ်ပါ၊ Site Settings ထဲက Sound ကို Allow လုပ်ပါ၊ Media volume မြှင့်ပါ။ Android Settings → Text-to-speech output ထဲမှာ Google Speech Services နှင့် English voice data ကို စစ်ပါ။';
+}
+async function checkSpeechAudio(){
+ if(!speechSupported){speechStatus.textContent='ဤစက်/Browser တွင် Text-to-Speech API မရရှိပါ။ '+speechDeviceHelp();return;}
+ const voices=await waitForVoices();
+ const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+ const chosen=getEnglishVoice();
+ speechStatus.textContent='အသံစနစ် ရရှိပါသည်။ '+(chosen?'ရွေးထားသောအသံ: '+chosen.name+' ('+chosen.lang+'). ':'English voice မတွေ့သေးပါ။ ')+(english.length?'English voice '+english.length+' မျိုး ရှိပါသည်။ ':'')+speechDeviceHelp();
+ if(!english.length)speechStatus.textContent+=' Settings ထဲမှ English voice ကို Download လုပ်ပြီး စာမျက်နှာကို ပြန်ဖွင့်ပါ။';
+}
+function speakText(text){
+ if(!speechSupported){speechStatus.textContent='ဤ Browser တွင် အသံဖတ်စနစ် မရရှိပါ။ '+speechDeviceHelp();return;}
+ stopPractice();
+ window.speechSynthesis.cancel();
+ try{window.speechSynthesis.resume();}catch{}
+ const utterance=new SpeechSynthesisUtterance(text);
+ const accent=selectedAccent();
+ const voice=getEnglishVoice();
+ utterance.lang=voice?.lang||accent;
+ if(voice)utterance.voice=voice;
+ utterance.rate=Number(document.querySelector('#speechRate').value)||1;
+ utterance.pitch=1;utterance.volume=1;
+ let started=false;
+ utterance.onstart=()=>{started=true;speechStatus.textContent='အသံထွက်နေပါသည် — '+(voice?voice.name+' ('+voice.lang+')':'ဖုန်း၏ Default English voice');};
+ utterance.onend=()=>speechStatus.textContent='အသံဖတ်ပြီးပါပြီ။ ထပ်နားထောင်ရန် ခလုတ်ကို ထပ်နှိပ်ပါ။';
+ utterance.onerror=event=>speechStatus.textContent='အသံဖတ်မရပါ ('+(event.error||'unknown')+')။ '+speechDeviceHelp();
+ speechStatus.textContent='အသံစနစ်ကို စတင်နေပါသည်…';
+ try{window.speechSynthesis.speak(utterance);setTimeout(()=>{if(!started&&window.speechSynthesis.speaking===false)speechStatus.textContent='ဖုန်းက အသံစတင်မထုတ်နိုင်သေးပါ။ Media volume၊ English voice data နှင့် TTS Engine ကို စစ်ပါ။ '+speechDeviceHelp();},2200);}catch(error){speechStatus.textContent='အသံဖတ်စနစ် အမှားဖြစ်နေပါသည်။ '+speechDeviceHelp();}
+}
+function normalWords(value){return value.toLowerCase().replace(/[^a-z0-9\s']/g,' ').split(/\s+/).filter(Boolean);}
 function compareSpeech(targetText,spokenText){
  const target=normalWords(targetText),spoken=normalWords(spokenText);
  const rows=target.length+1,cols=spoken.length+1;
@@ -738,26 +780,16 @@ function startPractice(phrase){
  try{current.start();}catch(error){recognition=null;practiceResult.textContent='အသံမှတ်သားမှု စတင်၍မရပါ။ Browser ကို ပြန်ဖွင့်ပြီး ထပ်စမ်းပါ။';}
 }
 document.querySelector('#stopPractice').addEventListener('click',stopPractice);
-function stopSpeech(){if(speechSupported)window.speechSynthesis.cancel();if(speechStatus)speechStatus.textContent='အသံဖတ်ခြင်း ရပ်ထားပါပြီ။';}
+function stopSpeech(){if(speechSupported){window.speechSynthesis.cancel();try{window.speechSynthesis.resume();}catch{}}if(speechStatus)speechStatus.textContent='အသံဖတ်ခြင်း ရပ်ထားပါပြီ။';}
 document.querySelector('#stopSpeech').addEventListener('click',stopSpeech);
+document.querySelector('#testSpeech').addEventListener('click',()=>speakText('Hello. Can you hear me? This is a sound test.'));
+document.querySelector('#checkSpeech').addEventListener('click',checkSpeechAudio);
 if(speechSupported)window.speechSynthesis.addEventListener?.('voiceschanged',()=>{getEnglishVoice();});
 root.addEventListener('click',async e=>{
  const practice=e.target.closest('[data-practice]');
  if(practice){startPractice(practice.dataset.practice);return;}
  const speak=e.target.closest('[data-speak]');
- if(speak){
-  if(!speechSupported){speechStatus.textContent='ဤ Browser တွင် အသံဖတ်စနစ် မရရှိပါ။ English စာကြောင်းကို Copy လုပ်ပြီး အခြားအသံဖတ်စနစ်တွင် အသုံးပြုနိုင်ပါတယ်။';return;}
-  stopPractice();window.speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(speak.dataset.speak);
-  const voice=getEnglishVoice();
-  if(voice)utterance.voice=voice;
-  utterance.lang=voice?.lang||selectedAccent();
-  utterance.rate=Number(document.querySelector('#speechRate').value)||1;
-  utterance.onstart=()=>speechStatus.textContent='အသံဖတ်နေသည် — '+speak.dataset.speak;
-  utterance.onend=()=>speechStatus.textContent='ပြီးဆုံးပါပြီ။ ထပ်နားထောင်ရန် စာကြောင်းကို ထပ်နှိပ်ပါ။';
-  utterance.onerror=()=>speechStatus.textContent='အသံဖတ်၍မရပါ။ ဖုန်း/Browser ၏ English voice setting ကို စစ်ဆေးပါ။';
-  window.speechSynthesis.speak(utterance);return;
- }
+ if(speak){speakText(speak.dataset.speak);return;}
  const b=e.target.closest('[data-copy]');if(!b)return;
  try{await navigator.clipboard.writeText(b.dataset.copy);const old=b.textContent;b.textContent='ကူးယူပြီးပါပြီ';setTimeout(()=>b.textContent=old,1400);}catch{b.textContent='ကူးယူ၍မရပါ';}
 });
