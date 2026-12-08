@@ -7,12 +7,14 @@ const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(
 assert.ok(scripts.length > 0, 'Everyday English page should contain its inline app script.');
 for (const source of scripts) new vm.Script(source, { filename: 'everyday-clinic-english.inline.js' });
 
-for (const id of ['speechAccent', 'speechRate', 'speechStatus', 'practiceResult', 'stopSpeech', 'stopPractice']) {
+for (const id of ['speechAccent', 'speechRate', 'speechStatus', 'practiceResult', 'stopSpeech', 'stopPractice', 'testSpeech', 'checkSpeech']) {
   assert.ok(html.includes('id="' + id + '"'), 'Missing speech control: ' + id);
 }
-for (const feature of ['interimResults=true', 'continuous=false', 'function compareSpeech', 'function getEnglishVoice', 'service-not-allowed', 'language-not-supported', 'window.isSecureContext', 'voiceschanged']) {
+for (const feature of ['interimResults=true', 'continuous=false', 'function compareSpeech', 'function getEnglishVoice', 'service-not-allowed', 'language-not-supported', 'window.isSecureContext', 'voiceschanged', 'function waitForVoices', 'function checkSpeechAudio', 'function speakText', 'utterance.volume=1', 'Google Speech Services', 'Media volume']) {
   assert.ok(html.includes(feature), 'Missing practical speech feature: ' + feature);
 }
+assert.ok(html.includes('ဖုန်းအသံ စမ်းရန်'), 'Mobile voice test control must be present.');
+assert.ok(html.includes('အသံစနစ် စစ်ရန်'), 'Mobile audio diagnostics control must be present.');
 assert.ok(html.includes('စာကြောင်းအစဉ်လိုက် ကိုက်ညီမှု'), 'Speech feedback must describe ordered word matching.');
 assert.ok(html.includes('အသံထွက်အရည်အသွေး'), 'Speech feedback must not claim to grade pronunciation quality.');
 assert.ok(html.includes('ကိုယ်ရေးကိုယ်တာအချက်အလက်များ'), 'Speech privacy notice must be present.');
