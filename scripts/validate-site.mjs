@@ -55,6 +55,19 @@ for (const [, label, url] of detailSource.matchAll(/\['([^']+)','(https?:\/\/[^'
 if (!html.includes('Kyaw Htet') || !html.includes('kyawhtetcreative@gmail.com')) errors.push('Author credit missing from index.html');
 if (!fs.readFileSync('app.js', 'utf8').includes('kyawhtetcreative@gmail.com')) errors.push('Author email missing from reader template');
 
+
+for (const file of ['health-library.html','health-library.js','health-clinical-notes.js','health-tools.html','health-tools.js']) {
+  if (!fs.existsSync(file)) errors.push(`Missing new health module: ${file}`);
+}
+for (const file of ['./health-library.html','./health-library.js','./health-tools.html','./health-tools.js']) {
+  if (!sw.includes(`'${file}'`)) errors.push(`Missing offline cache entry: ${file}`);
+}
+if (!fs.readFileSync('health-library.html', 'utf8').includes('health-clinical-notes.js')) errors.push('Health Library is missing clinician-style teaching notes');
+if (!sw.includes("'./health-clinical-notes.js'")) errors.push('Clinical teaching notes are not precached for offline reading');
+if (!androidWorkflow.includes('health-clinical-notes.js')) errors.push('Android APK workflow is missing clinician-style notes');
+if (!html.includes('health-library.html') || !html.includes('health-tools.html')) errors.push('Home page is missing links to new health modules');
+if (!androidWorkflow.includes('health-library.html') || !androidWorkflow.includes('health-tools.html')) errors.push('Android APK workflow is missing new health modules');
+
 if (errors.length) {
   console.error('May Kalay validation failed:');
   for (const error of errors) console.error(`- ${error}`);

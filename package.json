@@ -1,20 +1,23 @@
 {
-    "name":  "may-kalay",
-    "version":  "1.0.0",
-    "private":  true,
-    "description":  "May Kalay offline Myanmar maternal and infant health book",
-    "scripts":  {
-                    "build":  "echo Static offline book ready",
-                    "android:sync":  "npx cap sync android"
-                },
-    "dependencies":  {
-                         "@capacitor/android":  "^7.6.11",
-                         "@capacitor/core":  "^7.6.11"
-                     },
-    "devDependencies":  {
-                            "@capacitor/cli":  "^7.6.11"
-                        },
-    "overrides":  {
-                      "tar":  "^8.1.4"
-                  }
+  "name": "may-kalay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "May Kalay offline Myanmar maternal and infant health book",
+  "scripts": {
+    "build": "npm run validate",
+    "test": "node scripts/test-health-tools.mjs",
+    "validate": "node scripts/validate-site.mjs && html-validate index.html health-record.html health-library.html health-tools.html",
+    "android:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "html-validate": "^11.27.0"
+  },
+  "overrides": {
+    "tar": "^8.1.4"
+  }
 }
