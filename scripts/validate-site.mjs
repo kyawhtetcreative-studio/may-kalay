@@ -42,6 +42,11 @@ for (const [, attr, value] of html.matchAll(/\b(href|src)=["']([^"']+)["']/gi)) 
   if (local && !fs.existsSync(path.normalize(local))) errors.push(`Missing local HTML ${attr}: ${value}`);
 }
 if (!fs.existsSync('manifest.webmanifest')) errors.push('Missing manifest.webmanifest');
+const privacyPage = fs.existsSync('privacy-policy.html') ? fs.readFileSync('privacy-policy.html', 'utf8') : '';
+if (!privacyPage.includes('ကိုယ်ရေးအချက်အလက် မူဝါဒ') || !privacyPage.includes('kyawhtetcreative@gmail.com')) errors.push('Privacy policy page or developer contact is missing');
+if (!html.includes('privacy-policy.html')) errors.push('Home page is missing the in-app privacy policy link');
+if (!sw.includes("'./privacy-policy.html'")) errors.push('Privacy policy page is not precached for offline access');
+if (!androidWorkflow.includes('privacy-policy.html')) errors.push('Android packaging workflow is missing the privacy policy page');
 if (!fs.existsSync('chapter-details.js')) errors.push('Missing chapter-details.js');
 if (!fs.existsSync('life-course.js')) errors.push('Missing life-course.js');
 if (!fs.existsSync('care-guides.js')) errors.push('Missing care-guides.js');
