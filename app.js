@@ -144,6 +144,16 @@
     if(isIOS){alert('iPhone တွင် Safari ၏ Share ခလုတ်ကိုနှိပ်ပြီး “Add to Home Screen” ကိုရွေးပါ။');return;}
     alert('Chrome Menu (⋮) ကိုနှိပ်ပြီး “Install app” သို့မဟုတ် “Add to Home screen” ကိုရွေးပါ။ အင်တာနက်ဖြင့် Website ကို တစ်ကြိမ်ဖွင့်ထားပါ။');
   });
+  const copyDonationButton=$('#copyDonationNumber');
+  copyDonationButton?.addEventListener('click',async()=>{
+    try{
+      await navigator.clipboard.writeText('09975308106');
+      copyDonationButton.textContent='ကူးယူပြီး ✓';
+    }catch{
+      copyDonationButton.textContent='09975308106';
+      alert('နံပါတ်ကို ရွေးချယ်ပြီး ကိုယ်တိုင်ကူးယူနိုင်ပါသည်။');
+    }
+  });
   $('#startReading').addEventListener('click',()=>open(0));
   $('#backToContents').addEventListener('click',back);
   $('#prevChapter').addEventListener('click',()=>open(current-1));

@@ -55,3 +55,19 @@
 .medical-review-banner{max-width:1050px;margin:0 auto 22px;padding:15px 18px;background:#fff8ef;border:1px solid #ead9c4;border-left:4px solid #b8793d;border-radius:12px;color:#594936;font-size:12px;line-height:1.9}
 .medical-review-banner p{margin:4px 0 0}
 .medical-review-banner a{color:#6b593f;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Voluntary donation — warm accent distinct from the reading content */
+.donation-card{max-width:1050px;margin:0 auto 28px;padding:19px 22px;display:flex;align-items:flex-start;gap:16px;background:#fff5ee;border:1px solid #f0d5c5;border-left:5px solid #b96548;border-radius:16px;color:#593c32}
+.donation-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:50%;background:#f6dfd3;color:#a94e39;font-size:27px;line-height:1}
+.donation-copy{min-width:0}
+.donation-eyebrow{font-size:10px;font-weight:800;letter-spacing:.08em;color:#a4563e}
+.donation-copy h2{margin:3px 0 5px;font-size:18px;line-height:1.6;color:#693e32}
+.donation-copy p{margin:0 0 12px;font-size:12px;line-height:1.9;color:#70554a}
+.donation-payment{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 13px;background:#fff;border:1px solid #efd9cc;border-radius:11px;width:max-content;max-width:100%}
+.donation-payment>span{font-size:11px;font-weight:800;color:#a4563e}
+.donation-payment strong{font-size:18px;letter-spacing:.04em;color:#4d352e;font-variant-numeric:tabular-nums}
+.donation-copy-button{border:0;border-radius:999px;padding:6px 12px;background:#a9573e;color:#fff;font:inherit;font-size:10px;cursor:pointer}
+.donation-copy-button:focus-visible{outline:3px solid #a9573e;outline-offset:3px}
+.donation-copy small{display:block;margin-top:8px;font-size:10px;line-height:1.7;color:#80685e}
+@media(max-width:600px){.donation-card{padding:14px;gap:11px}.donation-mark{width:34px;height:34px;flex-basis:34px;font-size:23px}.donation-copy h2{font-size:15px}.donation-payment{gap:8px;padding:9px 10px}.donation-payment strong{font-size:16px}}
