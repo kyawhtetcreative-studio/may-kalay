@@ -4,7 +4,7 @@ import path from 'node:path';
 const errors = [];
 const readerHtml = fs.readFileSync('index.html', 'utf8');
 const readerScript = fs.readFileSync('app.js', 'utf8');
-if (!readerHtml.includes('class="donation-card"') || !readerHtml.includes('09975308106') || !readerHtml.includes('KBZPay')) errors.push('Optional KBZPay donation card is missing its label or supplied number');
+if (!readerHtml.includes('class="donation-card"') || !readerHtml.includes('09 975 308 106') || !readerHtml.includes('KBZPay')) errors.push('Optional KBZPay donation card is missing its label or supplied number');
 if (!readerScript.includes('copyDonationNumber') || !readerScript.includes("writeText('09975308106')")) errors.push('Donation number copy interaction is missing');
 for (const id of ['readingProgressBar','progressText','resumeReading','savedPanel','savedChapters','fontDecrease','fontIncrease','bookmarkCurrent','markComplete','printChapter']) {
   if (!readerHtml.includes('id="'+id+'"')) errors.push('Missing reading-experience control: '+id);
