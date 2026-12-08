@@ -32,3 +32,22 @@
 .install-btn:focus-visible{outline:3px solid #8da493;outline-offset:2px}
 #searchBtn{margin-left:0}
 @media(max-width:430px){.topbar{padding:0 12px;gap:9px}.brand{font-size:21px}.install-btn{font-size:10px;padding:4px 10px;min-height:28px}}
+
+/* Personal reading progress and accessible reader controls */
+.reading-dashboard{max-width:1050px;margin:-26px auto 38px;display:grid;gap:12px}
+.reading-progress-card,.saved-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 18px}
+.reading-progress-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px}
+.reading-progress-heading span{font-size:11px;color:var(--muted)}
+#readingProgressBar{display:block;width:100%;height:9px;margin:10px 0 12px;accent-color:var(--sage)}
+#resumeReading{font-size:12px;padding:8px 15px}
+.saved-panel h3{font-size:14px;margin:0 0 10px}
+.saved-chapter-list{display:flex;gap:8px;flex-wrap:wrap}
+.saved-chapter-list button{border:1px solid var(--line);border-radius:999px;background:var(--sage2);color:var(--ink);padding:7px 12px;font:inherit;font-size:11px;cursor:pointer}
+.reader-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px;margin:0 0 18px;background:#f1eee7;border:1px solid var(--line);border-radius:12px}
+.tool-button{border:1px solid #d8e0d8;border-radius:8px;background:#fff;color:var(--ink);padding:7px 10px;font:inherit;font-size:11px;cursor:pointer;min-height:36px}
+.tool-button[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);color:#fff}
+#fontSizeLabel{font-size:10px;color:var(--muted);white-space:nowrap}
+#articleContent{--reader-font-size:16px}
+.article-section p,.article-section li{font-size:var(--reader-font-size,16px)}
+@media(max-width:600px){.reading-dashboard{margin:-18px auto 28px}.reading-progress-card,.saved-panel{padding:12px}.reader-toolbar{gap:6px}.tool-button{padding:6px 8px;font-size:10px}}
+@media print{.reader-toolbar{display:none!important}.article-section p,.article-section li{font-size:12pt!important}}
