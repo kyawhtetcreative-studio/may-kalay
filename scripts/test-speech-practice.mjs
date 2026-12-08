@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
 const html = fs.readFileSync('everyday-clinic-english.html', 'utf8');
-const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(Boolean);
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).filter(Boolean);
 assert.ok(scripts.length > 0, 'Everyday English page should contain its inline app script.');
 for (const source of scripts) new vm.Script(source, { filename: 'everyday-clinic-english.inline.js' });
 
