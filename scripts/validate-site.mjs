@@ -42,6 +42,7 @@ for (const [, attr, value] of html.matchAll(/\b(href|src)=["']([^"']+)["']/gi)) 
   if (local && !fs.existsSync(path.normalize(local))) errors.push(`Missing local HTML ${attr}: ${value}`);
 }
 if (!fs.existsSync('manifest.webmanifest')) errors.push('Missing manifest.webmanifest');
+
 const privacyPage = fs.existsSync('privacy-policy.html') ? fs.readFileSync('privacy-policy.html', 'utf8') : '';
 if (!privacyPage.includes('ကိုယ်ရေးအချက်အလက် မူဝါဒ') || !privacyPage.includes('kyawhtetcreative@gmail.com')) errors.push('Privacy policy page or developer contact is missing');
 if (!html.includes('privacy-policy.html')) errors.push('Home page is missing the in-app privacy policy link');
@@ -103,9 +104,15 @@ if (!androidWorkflow.includes('health-library.html') || !androidWorkflow.include
 
 const robotsTxt = fs.existsSync('robots.txt') ? fs.readFileSync('robots.txt', 'utf8') : '';
 const sitemapXml = fs.existsSync('sitemap.xml') ? fs.readFileSync('sitemap.xml', 'utf8') : '';
+const medicineGuide = fs.existsSync('medicine-guide.html') ? fs.readFileSync('medicine-guide.html', 'utf8') : '';
+if (!medicineGuide.includes('ဆေးဝါးလုံခြုံရေး လမ်းညွှန်') || !medicineGuide.includes('ကိုယ်ဝန်ဆောင်စဉ်') || !medicineGuide.includes('နို့တိုက်မိခင်') || !medicineGuide.includes('မွေးကင်းစနှင့် အသက် ၁၂ လအောက်')) errors.push('Medicine guide must cover pregnancy, breastfeeding and infant medication safety');
+if (!html.includes('href="medicine-guide.html"') || !fs.readFileSync('health-library.html', 'utf8').includes('href="medicine-guide.html"')) errors.push('Medicine guide must be linked from the homepage and health library');
+if (!sw.includes("'./medicine-guide.html'")) errors.push('Medicine guide must be precached for offline reading');
+if (!androidWorkflow.includes('medicine-guide.html')) errors.push('Android APK workflow must package the medicine guide');
+if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/medicine-guide.html')) errors.push('Medicine guide must be listed in the public sitemap');
 if (!robotsTxt.includes('User-agent: *') || !robotsTxt.includes('Sitemap: https://kyawhtetcreative-studio.github.io/may-kalay/sitemap.xml')) errors.push('robots.txt is missing crawler access or sitemap declaration');
 if (!sitemapXml.includes('<urlset') || !sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/health-library.html') || !sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/hospital-directory.html')) errors.push('XML sitemap is missing required public pages');
-for (const [file, canonical] of [['index.html','https://kyawhtetcreative-studio.github.io/may-kalay/'],['health-library.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-library.html'],['hospital-directory.html','https://kyawhtetcreative-studio.github.io/may-kalay/hospital-directory.html'],['health-tools.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-tools.html'],['privacy-policy.html','https://kyawhtetcreative-studio.github.io/may-kalay/privacy-policy.html']]) {
+for (const [file, canonical] of [['index.html','https://kyawhtetcreative-studio.github.io/may-kalay/'],['health-library.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-library.html'],['medicine-guide.html','https://kyawhtetcreative-studio.github.io/may-kalay/medicine-guide.html'],['hospital-directory.html','https://kyawhtetcreative-studio.github.io/may-kalay/hospital-directory.html'],['health-tools.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-tools.html'],['privacy-policy.html','https://kyawhtetcreative-studio.github.io/may-kalay/privacy-policy.html']]) {
   const page = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   if (!page.includes('<link rel="canonical" href="'+canonical+'">') || !page.includes('property="og:title"')) errors.push('Missing canonical or Open Graph metadata: '+file);
 }

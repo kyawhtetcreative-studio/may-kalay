@@ -1,6 +1,6 @@
 ﻿# May Kalay — Medical Sources and Review Status
 
-Last source review: 6 December 2026
+Last source review: 8 December 2026
 
 ## Important review status
 
@@ -125,3 +125,35 @@ Primary references:
 ## Health software tools and limitations
 
 The new offline tools provide adult BMI arithmetic, estimated due date from last menstrual period, calendar age, and estimated next menstrual date. They do not diagnose, prescribe, calculate medicine doses, determine fertility, or replace ultrasound/clinical review. BMI is not intended for people under 20, pregnancy, or use as a standalone health assessment. The new pages are static and do not upload data. Clinical review by qualified Myanmar health professionals remains outstanding.
+
+
+## Maternal, breastfeeding and infant medicine safety guide (8 December 2026)
+
+A dedicated Burmese medicine-safety page, `medicine-guide.html`, was added as general education. It intentionally does not provide individualized prescriptions or infant dose tables. It covers medicine reconciliation before pregnancy, pregnancy medicine review, WHO iron/folic-acid public-health recommendations, NSAID caution after 20 weeks, postpartum medicine review, breastfeeding assessment, infant liquid-measurement safety, antibiotics and antimicrobial resistance, adverse reactions, accidental ingestion and safe storage.
+
+Primary references:
+- WHO, Daily iron and folic acid supplementation during pregnancy (updated 26 July 2024): https://www.who.int/tools/elena/interventions/daily-iron-pregnancy
+  - WHO recommends daily 30–60 mg elemental iron plus 400 micrograms folic acid for pregnant women as a public-health intervention. Individual care and local ANC protocols may differ; this is not a personal prescription.
+- NHS, Medicines in pregnancy: https://www.nhs.uk/pregnancy/keeping-well/medicines/
+  - Check medicines with a healthcare professional; do not stop prescribed medicines without advice.
+- UKTIS/BUMPS, Pain relief in pregnancy (February 2026): https://www.medicinesinpregnancy.org/leaflets-a-z/pain-relief/
+  - NSAID guidance is gestational-age dependent; the page advises avoiding NSAIDs after 20 weeks unless prescribed by a doctor.
+- NHS, Breastfeeding and medicines: https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/medicines/
+  - Medicine choice depends on the medicine and infant factors; premature birth and jaundice are relevant.
+- NHS Specialist Pharmacy Service, Questions to ask when giving advice on medicines and breastfeeding (31 March 2026): https://sps.nhs.uk/articles/questions-to-ask-when-giving-advice-on-medicines-and-breastfeeding/
+  - Breastfeeding assessments should consider the mother, infant age/health, prematurity, medicine, dose and other therapies.
+- US FDA, Should You Give Kids Medicine for Coughs and Colds?: https://www.fda.gov/consumers/consumer-updates/should-you-give-kids-medicine-coughs-and-colds
+  - US regulatory guidance is clearly identified as such and is not represented as Myanmar law.
+- American Academy of Pediatrics, How to Use Liquid Medicines for Children: https://www.healthychildren.org/English/safety-prevention/at-home/medication-safety/Pages/Using-Liquid-Medicines.aspx
+  - Use a suitable dosing device/oral syringe; household spoons are inaccurate.
+- WHO, Antimicrobial resistance: https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance
+- NHS, Poisoning: https://www.nhs.uk/conditions/Poisoning/
+  - Suspected ingestion requires immediate medical advice; do not induce vomiting and take packaging information to clinicians.
+- CDC, Medicine and Pregnancy: An Overview (17 September 2026): https://www.cdc.gov/medicine-and-pregnancy/about/
+
+Editorial cautions:
+- The guide does not provide infant dose tables because correct doses depend on weight, age, formulation concentration, indication and individual clinical factors.
+- Medicine safety in pregnancy is not interchangeable with safety during breastfeeding. Premature, newborn, jaundiced or medically unwell infants need extra individualized assessment.
+- Examples of medicines requiring caution are not an exhaustive prohibited/approved list. Do not use this guide to start, stop or change treatment.
+- The FDA and NHS sources reflect their respective jurisdictions. They are reference material, not Myanmar national policy. Confirm current Myanmar Ministry of Health and local professional guidance.
+- This new guide remains an educational draft and has not been reviewed or approved chapter-by-chapter by qualified Myanmar obstetric, pediatric or pharmacy professionals.
