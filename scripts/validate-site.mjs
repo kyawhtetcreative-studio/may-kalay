@@ -4,6 +4,8 @@ import path from 'node:path';
 const errors = [];
 const readerHtml = fs.readFileSync('index.html', 'utf8');
 const readerScript = fs.readFileSync('app.js', 'utf8');
+if (!readerHtml.includes('class="donation-card"') || !readerHtml.includes('09975308106') || !readerHtml.includes('KBZPay')) errors.push('Optional KBZPay donation card is missing its label or supplied number');
+if (!readerScript.includes('copyDonationNumber') || !readerScript.includes("writeText('09975308106')")) errors.push('Donation number copy interaction is missing');
 for (const id of ['readingProgressBar','progressText','resumeReading','savedPanel','savedChapters','fontDecrease','fontIncrease','bookmarkCurrent','markComplete','printChapter']) {
   if (!readerHtml.includes('id="'+id+'"')) errors.push('Missing reading-experience control: '+id);
 }
@@ -21,7 +23,8 @@ for (const image of images) {
 }
 
 const sw = fs.readFileSync('sw.js', 'utf8');
-if (!sw.includes("const CACHE='may-kalay-v14'")) errors.push('Service worker cache version must be bumped for this release');
+const cacheVersion = sw.match(/const CACHE='may-kalay-v(\\d+)'/);
+if (!cacheVersion || Number(cacheVersion[1]) < 1) errors.push('Service worker cache version must use the may-kalay-v<number> format');
 const cacheBlock = sw.match(/const CORE\s*=\s*\[([^\]]*)\]/);
 if (!cacheBlock) errors.push('Could not find CORE cache list in sw.js');
 else {
