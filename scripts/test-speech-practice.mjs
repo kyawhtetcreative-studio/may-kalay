@@ -13,7 +13,9 @@ for (const id of ['speechAccent', 'speechRate', 'speechStatus', 'practiceResult'
 for (const feature of ['interimResults=true', 'continuous=false', 'function compareSpeech', 'function getEnglishVoice', 'service-not-allowed', 'language-not-supported', 'window.isSecureContext', 'voiceschanged', 'function waitForVoices', 'function checkSpeechAudio', 'function speakText', 'utterance.volume=1', 'Google Speech Services', 'Media volume']) {
   assert.ok(html.includes(feature), 'Missing practical speech feature: ' + feature);
 }
-assert.ok(html.includes('ဖုန်းအသံ စမ်းရန်'), 'Mobile voice test control must be present.');
+assert.ok(html.includes('class="speech-play" id="testSpeech"'), 'A prominent Play Audio button must be present.');
+assert.ok(html.includes('▶ အသံဖွင့်ရန် / Play Audio'), 'Play Audio must be clearly labelled.');
+assert.ok(html.includes('▶ နားထောင်ရန် / Listen'), 'Every phrase must have a visible Listen button.');
 assert.ok(html.includes('အသံစနစ် စစ်ရန်'), 'Mobile audio diagnostics control must be present.');
 assert.ok(html.includes('စာကြောင်းအစဉ်လိုက် ကိုက်ညီမှု'), 'Speech feedback must describe ordered word matching.');
 assert.ok(html.includes('အသံထွက်အရည်အသွေး'), 'Speech feedback must not claim to grade pronunciation quality.');
