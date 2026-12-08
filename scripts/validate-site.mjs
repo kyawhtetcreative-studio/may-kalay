@@ -46,7 +46,6 @@ const privacyPage = fs.existsSync('privacy-policy.html') ? fs.readFileSync('priv
 if (!privacyPage.includes('ကိုယ်ရေးအချက်အလက် မူဝါဒ') || !privacyPage.includes('kyawhtetcreative@gmail.com')) errors.push('Privacy policy page or developer contact is missing');
 if (!html.includes('privacy-policy.html')) errors.push('Home page is missing the in-app privacy policy link');
 if (!sw.includes("'./privacy-policy.html'")) errors.push('Privacy policy page is not precached for offline access');
-if (!androidWorkflow.includes('privacy-policy.html')) errors.push('Android packaging workflow is missing the privacy policy page');
 if (!fs.existsSync('chapter-details.js')) errors.push('Missing chapter-details.js');
 if (!fs.existsSync('life-course.js')) errors.push('Missing life-course.js');
 if (!fs.existsSync('care-guides.js')) errors.push('Missing care-guides.js');
@@ -63,6 +62,7 @@ const recordPage = fs.existsSync('health-record.html') ? fs.readFileSync('health
 const recordScript = fs.existsSync('health-record.js') ? fs.readFileSync('health-record.js', 'utf8') : '';
 if (!recordPage.includes('health-record.js') || !recordScript.includes('localStorage')) errors.push('Health record must use the local-only browser storage page');
 const androidWorkflow = fs.existsSync('.github/workflows/android-apk.yml') ? fs.readFileSync('.github/workflows/android-apk.yml', 'utf8') : '';
+if (!androidWorkflow.includes('privacy-policy.html')) errors.push('Android packaging workflow is missing the privacy policy page');
 if (!androidWorkflow.includes('life-course.js') || !androidWorkflow.includes('care-guides.js') || !androidWorkflow.includes('health-record.html')) errors.push('Android APK workflow does not stage all supplementary files');
 const detailSource = fs.existsSync('chapter-details.js') ? fs.readFileSync('chapter-details.js', 'utf8') : '';
 const detailTitles = [...detailSource.matchAll(/^'([^']+)':\s*\{/gm)].map(match => match[1]);
