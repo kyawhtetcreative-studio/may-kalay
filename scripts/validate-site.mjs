@@ -42,6 +42,12 @@ for (const [, attr, value] of html.matchAll(/\b(href|src)=["']([^"']+)["']/gi)) 
   if (local && !fs.existsSync(path.normalize(local))) errors.push(`Missing local HTML ${attr}: ${value}`);
 }
 if (!fs.existsSync('manifest.webmanifest')) errors.push('Missing manifest.webmanifest');
+const medicineGuide = fs.existsSync('medicine-guide.html') ? fs.readFileSync('medicine-guide.html', 'utf8') : '';
+if (!medicineGuide.includes('ဆေးဝါးလုံခြုံရေး လမ်းညွှန်') || !medicineGuide.includes('ကိုယ်ဝန်ဆောင်စဉ်') || !medicineGuide.includes('နို့တိုက်မိခင်') || !medicineGuide.includes('မွေးကင်းစနှင့် အသက် ၁၂ လအောက်')) errors.push('Medicine guide must cover pregnancy, breastfeeding and infant medication safety');
+if (!html.includes('href="medicine-guide.html"') || !fs.readFileSync('health-library.html', 'utf8').includes('href="medicine-guide.html"')) errors.push('Medicine guide must be linked from the homepage and health library');
+if (!sw.includes("'./medicine-guide.html'")) errors.push('Medicine guide must be precached for offline reading');
+if (!androidWorkflow.includes('medicine-guide.html')) errors.push('Android APK workflow must package the medicine guide');
+if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/medicine-guide.html')) errors.push('Medicine guide must be listed in the public sitemap');
 const privacyPage = fs.existsSync('privacy-policy.html') ? fs.readFileSync('privacy-policy.html', 'utf8') : '';
 if (!privacyPage.includes('ကိုယ်ရေးအချက်အလက် မူဝါဒ') || !privacyPage.includes('kyawhtetcreative@gmail.com')) errors.push('Privacy policy page or developer contact is missing');
 if (!html.includes('privacy-policy.html')) errors.push('Home page is missing the in-app privacy policy link');
