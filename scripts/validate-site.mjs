@@ -118,7 +118,7 @@ if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/do
 const everydayGuide = fs.existsSync('everyday-clinic-english.html') ? fs.readFileSync('everyday-clinic-english.html', 'utf8') : '';
 if (!everydayGuide.includes('Everyday Clinic & Hospital English') || !everydayGuide.includes('နေ့စဉ်သုံး စကားပြော')) errors.push('Everyday non-medical clinic English guide is missing its title');
 if ((everydayGuide.match(/\['[^']+','[^']+'\]/g) || []).length < 45 || (everydayGuide.match(/id:'[^']+'/g) || []).length < 11) errors.push('Everyday guide must include at least 11 chapters and 45 bilingual phrase pairs');
-if (!everydayGuide.includes('ဆေးပညာ၊ ရောဂါ၊ ဆေးဝါး') || !everydayGuide.includes('ဆေးပညာအကြောင်းအရာနယ်ပယ်')) errors.push('Everyday guide must clearly state its non-medical scope');
+if (!everydayGuide.includes('ဆေးပညာ၊ ရောဂါ၊ ဆေးဝါး') || !everydayGuide.includes('ဆေးပညာအကြောင်းအရာမပါဝင်ပါ။')) errors.push('Everyday guide must clearly state its non-medical scope');
 if (!everydayGuide.includes('Kyaw Htet') || !everydayGuide.includes('kyawhtetcreative@gmail.com')) errors.push('Everyday guide author credit is missing');
 if (!html.includes('href="everyday-clinic-english.html"') || !doctorGuide.includes('href="everyday-clinic-english.html"') || !fs.readFileSync('health-library.html', 'utf8').includes('href="everyday-clinic-english.html"')) errors.push('Everyday guide must be linked from home, doctor guide and health library');
 if (!sw.includes("'./everyday-clinic-english.html'")) errors.push('Everyday guide must be precached for offline reading');
