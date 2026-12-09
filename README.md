@@ -7,7 +7,8 @@
 ## ပါဝင်သောအကြောင်းအရာ
 - ကိုယ်ဝန်မဆောင်မီမှ ကိုယ်ဝန်ဆောင်ကာလ၊ မီးဖွားခြင်း၊ မီးဖွားပြီးမိခင်စောင့်ရှောက်မှု၊ မွေးကင်းစနှင့် ကလေးအသက် ၁၂ လအထိ။
 - အသက် ၁ နှစ်မှ ၇၅ နှစ်အထိ အသက်အရွယ်အလိုက် ကျန်းမာရေးလမ်းညွှန်။
-- နှလုံး၊ ဆီးချို၊ စိတ်ကျန်းမာရေး၊ ကူးစက်ရောဂါ၊ ဆေးဝါးလုံခြုံရေး၊ သွား/မျက်စိ/နားနှင့် အခြားအထွေထွေကျန်းမာရေးဗဟုသုတ။\n- ဆရာဝန်မှတ်စုဟန်ဖြင့် ဖန်တီးထားသော သင်ကြားရေးဖြစ်ရပ်ဥပမာများ၊ လက်တွေ့မှတ်သားရန်၊ အရေးပေါ်လက္ခဏာနှင့် မပြုလုပ်သင့်သည့်အချက်များ။ ဤအကြောင်းအရာများသည် တကယ့်လူနာမှတ်တမ်း သို့မဟုတ် ဆရာဝန်၏ ကိုယ်တွေ့မှတ်စုများ မဟုတ်ပါ။
+- နှလုံး၊ ဆီးချို၊ စိတ်ကျန်းမာရေး၊ ကူးစက်ရောဂါ၊ ဆေးဝါးလုံခြုံရေး၊ သွား/မျက်စိ/နားနှင့် အခြားအထွေထွေကျန်းမာရေးဗဟုသုတ။
+- ဆရာဝန်မှတ်စုဟန်ဖြင့် ဖန်တီးထားသော သင်ကြားရေးဖြစ်ရပ်ဥပမာများ၊ လက်တွေ့မှတ်သားရန်၊ အရေးပေါ်လက္ခဏာနှင့် မပြုလုပ်သင့်သည့်အချက်များ။ ဤအကြောင်းအရာများသည် တကယ့်လူနာမှတ်တမ်း သို့မဟုတ် ဆရာဝန်၏ ကိုယ်တွေ့မှတ်စုများ မဟုတ်ပါ။
 - BMI၊ ခန့်မှန်းမီးဖွားရက်၊ ပြက္ခဒိန်အသက်နှင့် ရာသီစက်ဝန်း ခန့်မှန်းတွက်ချက်ကိရိယာများ။
 
 ## အသုံးပြုပုံ
@@ -16,7 +17,11 @@
 - ဖုန်း Browser ၏ Install / Add to Home Screen ဖြင့် PWA ကို Home Screen သို့ ထည့်နိုင်သည်။
 - Android App ကို GitHub Releases မှ APK အဖြစ် ရယူနိုင်သည်။ Beta APK ဖြစ်ပါက စမ်းသပ်ဗားရှင်းအဖြစ်သာ အသုံးပြုပါ။
 
-## Website visitor statistics (Umami)\n\nThe site includes an optional, privacy-focused Umami tracker. It is intentionally disabled until the owner configures a website ID; no fake visitor totals are shown. To activate it, create an Umami Cloud account, add `kyawhtetcreative-studio.github.io` as a website, copy the public Website ID into `analytics-config.js` (`MAY_KALAY_ANALYTICS_WEBSITE_ID`), then commit that file. The Website ID is public and is not an API secret. View visitors, pageviews, referrers, devices, and real-time activity in the private Umami dashboard. The tracker does not use cookies by default.\n\n## Android APK
+## Website visitor statistics (Umami)
+
+The site includes an optional, privacy-focused Umami tracker. It is intentionally disabled until the owner configures a website ID; no fake visitor totals are shown. To activate it, create an Umami Cloud account, add `kyawhtetcreative-studio.github.io` as a website, copy the public Website ID into `analytics-config.js` (`MAY_KALAY_ANALYTICS_WEBSITE_ID`), then commit that file. The Website ID is public and is not an API secret. View visitors, pageviews, referrers, devices, and real-time activity in the private Umami dashboard. The tracker does not use cookies by default.
+
+## Android APK
 [GitHub Releases](https://github.com/kyawhtetcreative-studio/may-kalay/releases) တွင် ရရှိနိုင်သော နောက်ဆုံး Beta APK ကိုသာ ရွေးချယ်ပါ။ APK သည် Debug/Beta build ဖြစ်နိုင်ပြီး Google Play Store အတွက် Production-signed release မဟုတ်ပါ။
 
 ## GitHub Pages
