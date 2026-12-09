@@ -8,5 +8,6 @@
   script.src='https://cloud.umami.is/script.js';
   script.dataset.websiteId=id;
   script.dataset.autoTrack='true';
+  script.dataset.domains='kyawhtetcreative-studio.github.io';
   document.head.appendChild(script);
 })();
