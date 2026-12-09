@@ -24,6 +24,10 @@
 - ဖုန်း Browser ၏ Install / Add to Home Screen ဖြင့် PWA ကို Home Screen သို့ ထည့်နိုင်သည်။
 - Android App ကို GitHub Releases မှ APK အဖြစ် ရယူနိုင်သည်။ Beta APK ဖြစ်ပါက စမ်းသပ်ဗားရှင်းအဖြစ်သာ အသုံးပြုပါ။
 
+## Website visitor statistics (Umami)
+
+The site includes an optional, privacy-focused Umami tracker. Tracking is intentionally disabled until the owner configures a Website ID; the site will not display fabricated visitor totals. To activate it, create a free Umami Cloud Hobby account at https://cloud.umami.is/signup (currently $0/month for one website and up to 100,000 events/month), add `kyawhtetcreative-studio.github.io` as a website, copy the public Website ID into `analytics-config.js` (`MAY_KALAY_ANALYTICS_WEBSITE_ID`), and commit the configuration. Do not choose a paid upgrade unless you want one. The Website ID is public and is not an API secret. View visitors, pageviews, referrers, devices, and real-time activity in the private Umami dashboard. Umami's tracker does not use cookies by default. Visitor totals are anonymous estimates: a person using multiple devices/browsers may count more than once, and shared networks can affect grouping.
+
 ## Android APK
 [GitHub Releases](https://github.com/kyawhtetcreative-studio/may-kalay/releases) တွင် ရရှိနိုင်သော နောက်ဆုံး Beta APK ကိုသာ ရွေးချယ်ပါ။ APK သည် Debug/Beta build ဖြစ်နိုင်ပြီး Google Play Store အတွက် Production-signed release မဟုတ်ပါ။
 
