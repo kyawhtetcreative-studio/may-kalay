@@ -80,7 +80,7 @@
     });
     const hash='#chapter-'+(i+1);
     if(window.location.hash!==hash)window.location.hash=hash;
-    window.scrollTo(0,0);$('#sidebar').classList.remove('open');
+    window.scrollTo(0,0);$('#sidebar').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
   }
   function back(){
     current=-1;reader.classList.add('hidden');home.classList.remove('hidden');area.classList.remove('hidden');
@@ -115,7 +115,10 @@
   $('#fontIncrease').addEventListener('click',()=>changeFont(1));
   $('#printChapter').addEventListener('click',()=>window.print());
   $('#searchBtn').addEventListener('click',()=>{$('#searchInput').focus();window.scrollTo({top:document.querySelector('.content-area').offsetTop,behavior:'smooth'});});
-  $('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+  $('#menuBtn').addEventListener('click',()=>{
+    const isOpen=$('#sidebar').classList.toggle('open');
+    $('#menuBtn').setAttribute('aria-expanded',String(isOpen));
+  });
   const installButton=$('#installApp');
   let installPrompt=null;
   window.addEventListener('beforeinstallprompt',event=>{
