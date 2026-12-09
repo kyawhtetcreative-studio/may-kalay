@@ -8,6 +8,7 @@ This setup adds Cloudflare Pages as a second hosting target. GitHub Pages remain
 - Initial Cloudflare URL: `https://may-kalay.pages.dev`
 - Production branch: `main`
 - Deployment is manual at first: GitHub Actions → Deploy May Kalay to Cloudflare Pages → Run workflow.
+- The workflow stages only the public static website files (HTML, CSS, JavaScript, manifest, sitemap/robots files, and `assets/`) into `dist/`; it does not upload `node_modules`, Git metadata, tests, or project documentation.
 - The existing GitHub Pages workflow, domain/DNS configuration, service-worker cache strategy, and application data are not changed by this integration.
 
 ## One-time Cloudflare setup
