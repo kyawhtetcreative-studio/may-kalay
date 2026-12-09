@@ -33,7 +33,7 @@ Never commit these values into the repository or paste them into issues, pull re
 After the two secrets and the Pages project exist:
 
 1. Open **Actions → Deploy May Kalay to Cloudflare Pages**.
-2. Select **Run workflow** on the `infra/cloudflare-pages-deploy` branch for this initial test only if you are testing this PR branch; otherwise merge the reviewed workflow first and run it from `main`.
+2. Because GitHub only enables `workflow_dispatch` after the workflow file exists on the repository's default branch, first review and merge this PR, then select **Run workflow** from the `main` branch. Do not expect the workflow to be dispatchable while it exists only on this PR branch.
 3. Check the deployment result and open `https://may-kalay.pages.dev`.
 4. Verify Burmese fonts, internal navigation, images, audio controls, PWA installability, offline reading after the first successful online load, and service-worker updates on desktop and a real Android device.
 
