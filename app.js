@@ -2,7 +2,7 @@
   const $=s=>document.querySelector(s);
   const nav=$('#chapterNav'),grid=$('#chapterGrid'),reader=$('#reader'),home=$('#home'),area=$('.content-area');
   let current=-1;
-  const READING_KEY='may-kalay-reading-state-v1', BOOKMARK_KEY='may-kalay-bookmarks-v1', FONT_KEY='may-kalay-reader-font-v1';
+  const READING_KEY='may-kalay-reading-state-v1', BOOKMARK_KEY='may-kalay-bookmarks-v1', FONT_KEY='may-kalay-reader-font-v1', THEME_KEY='may-kalay-reader-theme-v1';
   const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
   const persist=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
   let readingState=safeRead(READING_KEY,{last:-1,completed:[]});
@@ -10,6 +10,8 @@
   if(!Array.isArray(readingState.completed))readingState.completed=[];
   let bookmarks=safeRead(BOOKMARK_KEY,[]);
   if(!Array.isArray(bookmarks))bookmarks=[];
+  let readerTheme=safeRead(THEME_KEY,'light')==='dark'?'dark':'light';
+  document.body.classList.toggle('theme-dark',readerTheme==='dark');
   let readerFontSize=Number(safeRead(FONT_KEY,16));
   if(!Number.isFinite(readerFontSize))readerFontSize=16;
   readerFontSize=Math.max(13,Math.min(24,readerFontSize));
@@ -45,6 +47,22 @@
     panel.hidden=saved.length===0;
     $('#savedChapters').innerHTML=saved.map(i=>'<button type="button" data-open-chapter="'+i+'">'+toMM(i+1)+'။ '+escapeHTML(BOOK[i].title)+'</button>').join('');
   }
+  function updateReaderProgress(){
+    if(current<0)return;
+    const content=$('#articleContent'),rect=content.getBoundingClientRect();
+    const total=content.scrollHeight;
+    const visible=Math.max(0,Math.min(total,window.innerHeight-rect.top));
+    const percent=total?Math.max(0,Math.min(100,Math.round(visible/total*100))):0;
+    $('#readerProgressBar').value=percent;
+    $('#readerProgressText').textContent=toMM(percent)+'%';
+  }
+  function applyReaderTheme(){
+    document.body.classList.toggle('theme-dark',readerTheme==='dark');
+    const button=$('#readerThemeToggle');
+    button.textContent=readerTheme==='dark'?'☀️ နေ့ဘက်':'🌙 ညဘက်';
+    button.setAttribute('aria-pressed',String(readerTheme==='dark'));
+    button.setAttribute('aria-label',readerTheme==='dark'?'နေ့ဘက်ဖတ်ရှုစနစ် ပြောင်းရန်':'ညဘက်ဖတ်ရှုစနစ် ပြောင်းရန်');
+  }
   function updateReaderToolbar(){
     if(current<0)return;
     const isSaved=bookmarks.includes(current),isComplete=readingState.completed.includes(current);
@@ -55,6 +73,8 @@
     completeButton.setAttribute('aria-pressed',String(isComplete));
     $('#fontSizeLabel').textContent='စာလုံးအရွယ် '+toMM(readerFontSize);
     $('#articleContent').style.setProperty('--reader-font-size',readerFontSize+'px');
+    applyReaderTheme();
+    updateReaderProgress();
   }
   function renderNav(){
     nav.innerHTML=BOOK.map((c,i)=>'<a class="chapter-link" href="#chapter-'+(i+1)+'" data-i="'+i+'"><span class="chapter-no">'+toMM(i+1)+'</span><span>'+escapeHTML(c.title)+'</span></a>').join('');
@@ -80,7 +100,7 @@
     });
     const hash='#chapter-'+(i+1);
     if(window.location.hash!==hash)window.location.hash=hash;
-    window.scrollTo(0,0);$('#sidebar').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
+    window.scrollTo(0,0);requestAnimationFrame(updateReaderProgress);$('#sidebar').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
   }
   function back(){
     current=-1;reader.classList.add('hidden');home.classList.remove('hidden');area.classList.remove('hidden');
@@ -111,9 +131,15 @@
     persist(READING_KEY,readingState);renderPersonalReading();updateReaderToolbar();
   });
   const changeFont=delta=>{readerFontSize=Math.max(13,Math.min(24,readerFontSize+delta));persist(FONT_KEY,readerFontSize);updateReaderToolbar()};
+  $('#readerThemeToggle').addEventListener('click',()=>{
+    readerTheme=readerTheme==='dark'?'light':'dark';
+    persist(THEME_KEY,readerTheme);applyReaderTheme();
+  });
   $('#fontDecrease').addEventListener('click',()=>changeFont(-1));
   $('#fontIncrease').addEventListener('click',()=>changeFont(1));
   $('#printChapter').addEventListener('click',()=>window.print());
+  window.addEventListener('scroll',updateReaderProgress,{passive:true});
+  window.addEventListener('resize',updateReaderProgress);
   $('#searchBtn').addEventListener('click',()=>{$('#searchInput').focus();window.scrollTo({top:document.querySelector('.content-area').offsetTop,behavior:'smooth'});});
   $('#menuBtn').addEventListener('click',()=>{
     const isOpen=$('#sidebar').classList.toggle('open');
