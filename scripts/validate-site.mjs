@@ -147,6 +147,12 @@ if (!sw.includes("'./emergency-warning.html'")) errors.push('Emergency warning g
 if (!emergencyPage.includes('<link rel="canonical" href="https://kyawhtetcreative-studio.github.io/may-kalay/emergency-warning.html">') || !emergencyPage.includes('property="og:title"')) errors.push('Emergency guide must include canonical and Open Graph metadata');
 if (!fs.readFileSync('.github/workflows/android-apk.yml', 'utf8').includes('emergency-warning.html')) errors.push('Emergency guide must be packaged in Android APK');
 if (!fs.readFileSync('sitemap.xml', 'utf8').includes('https://kyawhtetcreative-studio.github.io/may-kalay/emergency-warning.html')) errors.push('Emergency guide must be listed in sitemap');
+const playGuide = fs.existsSync('baby-play-guide.html') ? fs.readFileSync('baby-play-guide.html', 'utf8') : '';
+if (!playGuide.includes('မွေးစ – ၃ လ') || !playGuide.includes('၄ – ၆ လ') || !playGuide.includes('၇ – ၉ လ') || !playGuide.includes('၁၀ – ၁၂ လ')) errors.push('Baby play guide must cover all four first-year age bands');
+if (!readerHtml.includes('href="baby-play-guide.html"')) errors.push('Homepage must link to the baby play guide');
+if (!sw.includes("'./baby-play-guide.html'")) errors.push('Baby play guide must be precached for offline use');
+if (!fs.readFileSync('.github/workflows/android-apk.yml', 'utf8').includes('baby-play-guide.html')) errors.push('Baby play guide must be packaged in Android APK');
+if (!fs.readFileSync('sitemap.xml', 'utf8').includes('https://kyawhtetcreative-studio.github.io/may-kalay/baby-play-guide.html')) errors.push('Baby play guide must be listed in sitemap');
 if (errors.length) {
   console.error('May Kalay validation failed:');
   for (const error of errors) console.error(`- ${error}`);
