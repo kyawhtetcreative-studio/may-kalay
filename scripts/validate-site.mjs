@@ -181,6 +181,18 @@ if (!androidWorkflow.includes('disease-prevention.html') || !androidWorkflow.inc
 if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/disease-prevention.html')) errors.push('Disease guide must be listed in sitemap');
 if (!diseasePage.includes('အရေးပေါ်ကျန်းမာရေးအကူအညီယူပါ') || !diseasePage.includes('ဤစာမျက်နှာသည် အများပြည်သူအတွက် ပညာပေးအချက်အလက်သာဖြစ်သည်')) errors.push('Disease guide must show safety and emergency disclaimers');
 
+const lifestylePage = fs.existsSync('lifestyle-guide.html') ? fs.readFileSync('lifestyle-guide.html', 'utf8') : '';
+const lifestyleScript = fs.existsSync('lifestyle-guide.js') ? fs.readFileSync('lifestyle-guide.js', 'utf8') : '';
+if (!lifestylePage.includes('ကျန်းမာသော နေထိုင်မှုပုံစံ') || !lifestylePage.includes('နေ့စဉ် လုပ်ဆောင်ချက်များ')) errors.push('Lifestyle guide is missing its main title or daily checklist');
+if (!lifestyleScript.includes('may-kalay-lifestyle-checklist-v1') || !lifestyleScript.includes('localStorage')) errors.push('Lifestyle checklist must use its own local-only storage key');
+if (!lifestyleScript.includes('habits.length') || !lifestylePage.includes('အရေးကြီးသော သတိပြုရန်')) errors.push('Lifestyle guide must include checklist progress and safety disclaimer');
+if (!html.includes('href="lifestyle-guide.html"')) errors.push('Homepage must link to the lifestyle guide');
+if (!fs.readFileSync('health-library.html','utf8').includes('href="lifestyle-guide.html"')) errors.push('Health library must link to the lifestyle guide');
+if (!sw.includes("'./lifestyle-guide.html'") || !sw.includes("'./lifestyle-guide.js'")) errors.push('Lifestyle guide and script must be precached for offline use');
+if (!androidWorkflow.includes('lifestyle-guide.html') || !androidWorkflow.includes('lifestyle-guide.js')) errors.push('Lifestyle guide must be packaged in Android APK');
+if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/lifestyle-guide.html')) errors.push('Lifestyle guide must be listed in sitemap');
+if (!lifestylePage.includes('WHO — Self-care') || !lifestylePage.includes('WHO Myanmar')) errors.push('Lifestyle guide must cite WHO and WHO Myanmar sources');
+
 if (errors.length) {
   console.error('May Kalay validation failed:');
   for (const error of errors) console.error(`- ${error}`);
