@@ -4,7 +4,7 @@
   "private": true,
   "description": "May Kalay offline Myanmar maternal and infant health book",
   "scripts": {
-    "build": "npm run validate",
+    "build": "npm run build:speech && npm run validate",
     "test": "node scripts/test-health-tools.mjs",
     "validate": "node scripts/validate-site.mjs && html-validate index.html health-record.html health-library.html health-tools.html hospital-directory.html",
     "android:sync": "npx cap sync android",
