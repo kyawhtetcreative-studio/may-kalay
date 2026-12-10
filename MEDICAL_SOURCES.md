@@ -221,3 +221,14 @@ Sources:
 - CDC, Developmental milestones: https://www.cdc.gov/act-early/milestones/index.html
 
 Editorial note: These are general educational play ideas, not developmental screening or therapy. Myanmar child-health professional review remains outstanding.
+
+
+## Maternal mental wellbeing and family support guide (10 December 2026)
+
+The new offline page `maternal-wellbeing.html` provides non-diagnostic education about emotional wellbeing during pregnancy and after birth, family support, when to speak with a qualified health worker, and when urgent help is needed. It does not name or recommend medicines, doses, prescriptions, or treatment methods. It is not a screening tool or a substitute for assessment. Myanmar mental-health, obstetric, midwifery and maternal/child-health professional review remains outstanding.
+
+Sources:
+- WHO, Improving early childhood development: WHO guideline: https://www.who.int/publications/b/53575
+- WHO, Maternal and newborn care for a positive postnatal experience: https://www.who.int/publications/b/63299
+- WHO, Supporting women, parents and families for a positive postnatal experience: https://www.who.int/publications/i/item/9789240087125
+- WHO and UNICEF, Nurturing care for every newborn: thematic brief (12 February 2026): https://www.who.int/publications/i/item/9789240035201
