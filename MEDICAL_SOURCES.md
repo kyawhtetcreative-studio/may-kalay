@@ -1,6 +1,6 @@
 ﻿# May Kalay — Medical Sources and Review Status
 
-Last source review: 8 December 2026
+Last source review: 10 December 2026
 
 ## Important review status
 
