@@ -232,3 +232,11 @@ Sources:
 - WHO, Maternal and newborn care for a positive postnatal experience: https://www.who.int/publications/b/63299
 - WHO, Supporting women, parents and families for a positive postnatal experience: https://www.who.int/publications/i/item/9789240087125
 - WHO and UNICEF, Nurturing care for every newborn: thematic brief (12 February 2026): https://www.who.int/publications/i/item/9789240035201
+
+
+Update (11 December 2026): The maternal wellbeing guide now includes a section encouraging discussion of emotional wellbeing during routine antenatal and postnatal contacts. It explains that any validated screening should be used by trained health workers and linked to appropriate assessment and follow-up; a questionnaire alone is not a diagnosis. No self-screening quiz, medicine name, dose, prescription, or treatment instruction was added.
+
+Additional sources:
+- WHO, WHO recommendations on maternal health (2nd edition, 2025): https://www.who.int/publications/b/59332
+- WHO, Guide for integration of perinatal mental health in maternal and child health services (2022): https://www.who.int/publications/i/item/9789240057142
+- WHO, recommendations on screening for postpartum depression and anxiety: https://www.ncbi.nlm.nih.gov/books/NBK615641/table/part1.tab135/
