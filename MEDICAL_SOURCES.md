@@ -240,3 +240,32 @@ Additional sources:
 - WHO, WHO recommendations on maternal health (2nd edition, 2025): https://www.who.int/publications/b/59332
 - WHO, Guide for integration of perinatal mental health in maternal and child health services (2022): https://www.who.int/publications/i/item/9789240057142
 - WHO, recommendations on screening for postpartum depression and anxiety: https://www.ncbi.nlm.nih.gov/books/NBK615641/table/part1.tab135/
+
+
+## Disease prevention and do/avoid library (11 December 2026)
+
+A new offline page, `disease-prevention.html`, adds 19 concise topic guides organized by communicable disease, noncommunicable disease and other health conditions. Topics include hypertension, cardiovascular disease, stroke, diabetes, chronic respiratory disease, dengue, malaria, diarrhoeal disease/cholera, tuberculosis, influenza/COVID-19, hepatitis, HIV/STIs, rabies, measles, kidney/urinary health, anaemia, mental health, cancer and oral health. Each entry separates prevention/actions, things to avoid, possible warning signs and when to seek health care. This is a selective public-education library, not an exhaustive disease catalogue, diagnostic tool, individualized screening schedule or treatment guide.
+
+The page is searchable, filterable by category, printable, and included in the offline service-worker cache and Android package. No medication names, doses, prescriptions or treatment methods are included. Symptom lists are not diagnostic; emergency symptoms require urgent in-person assessment.
+
+Primary references:
+- WHO Myanmar, Health topics: https://www.who.int/myanmar/health-topics
+- WHO Myanmar, Communicable disease surveillance country report (published 7 August 2026): https://www.who.int/publications/i/item/9789290222552
+- WHO, Noncommunicable diseases (updated 8 December 2026): https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases
+- WHO, Cardiovascular diseases: https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)
+- WHO, Hypertension: https://www.who.int/news-room/fact-sheets/detail/hypertension
+- WHO, Stroke: https://www.who.int/news-room/fact-sheets/detail/stroke
+- WHO, Diabetes: https://www.who.int/news-room/fact-sheets/detail/diabetes
+- WHO, Dengue and severe dengue: https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+- WHO, Malaria: https://www.who.int/news-room/fact-sheets/detail/malaria
+- WHO, Diarrhoeal disease: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
+- WHO, Cholera: https://www.who.int/news-room/fact-sheets/detail/cholera
+- WHO, Tuberculosis: https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+- WHO, HIV/AIDS: https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+- WHO, Rabies: https://www.who.int/news-room/fact-sheets/detail/rabies
+- WHO, Measles: https://www.who.int/news-room/fact-sheets/detail/measles
+- WHO, Cancer: https://www.who.int/news-room/fact-sheets/detail/cancer
+- WHO, Oral health: https://www.who.int/news-room/fact-sheets/detail/oral-health
+- WHO, Mental health: https://www.who.int/health-topics/mental-health
+
+Editorial limitations: Disease risks, local outbreaks, screening policies, vaccination schedules and referral pathways change over time and differ by age, pregnancy, disability, geography and medical history. The Myanmar-specific sources are used for topic relevance, but all individual entries still require review by qualified Myanmar clinicians and public-health professionals before being treated as locally approved guidance. The guide should be periodically updated against current Ministry of Health and WHO Myanmar material.
