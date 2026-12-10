@@ -195,3 +195,16 @@ The consultation guide was extended with eight additional chapters focused only 
 - Service enquiries and polite expressions
 
 These are bilingual language templates for navigating a clinic or hospital. They do not explain diseases, medicines, tests, diagnoses or treatment. Existing medical-topic chapters remain as they were; this extension adds only non-medical communication content.
+
+
+## Emergency maternal and newborn warning guide (10 December 2026)
+
+A separate offline page, `emergency-warning.html`, summarizes urgent danger signs during pregnancy, after birth and in newborns/infants. The content is educational triage information only and directs readers to immediate in-person emergency assessment; it does not diagnose or provide treatment. It is not an exhaustive list. The Myanmar National Guidelines for Antenatal Care linked below are from 2018 and must be treated as historical national guidance, not proof of current protocols. CDC maternal warning signs are a supplementary international reference, not Myanmar policy. WHO newborn danger-sign and postnatal-care sources support the newborn and postpartum sections. Qualified Myanmar obstetric, midwifery and paediatric review remains outstanding.
+
+Sources:
+- Myanmar National Guidelines for Antenatal Care (2018): https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/MMR-MN-21-01-GUIDELINE-2018-eng-National-Guidelines-for-ANC.pdf
+- CDC, Urgent Maternal Warning Signs (15 May 2024): https://www.cdc.gov/hearher/maternal-warning-signs/
+- WHO, Newborn mortality and essential newborn care: https://www.who.int/news-room/fact-sheets/detail/newborn-mortality
+- WHO, Maternal and newborn care for a positive postnatal experience (2022): https://www.who.int/publications/i/item/9789240045989
+
+Editorial safety: do not wait for every listed symptom, do not self-diagnose, and do not start/stop medicines based on this page. Emergency care should not be delayed to read the guide.
