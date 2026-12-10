@@ -25,6 +25,7 @@ jobs:
           node --check care-guides.js
           node --check health-record.js
           node --check health-library.js
+          node --check disease-prevention.js
           node --check health-tools.js
           node --check hospital-directory.js
           node --check chapter-details.js
@@ -39,4 +40,4 @@ jobs:
       - name: Test speech practice controls and script syntax
         run: node scripts/test-speech-practice.mjs
       - name: Validate HTML markup
-        run: npx html-validate index.html health-record.html health-library.html health-tools.html hospital-directory.html emergency-warning.html baby-play-guide.html maternal-wellbeing.html
+        run: npx html-validate index.html health-record.html health-library.html disease-prevention.html health-tools.html hospital-directory.html emergency-warning.html baby-play-guide.html maternal-wellbeing.html
