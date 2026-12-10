@@ -166,7 +166,7 @@ if (!wellbeingPage.includes('WHO') || !wellbeingPage.includes('kyawhtetcreative-
 const diseasePage = fs.existsSync('disease-prevention.html') ? fs.readFileSync('disease-prevention.html', 'utf8') : '';
 const diseaseData = fs.existsSync('disease-prevention.js') ? fs.readFileSync('disease-prevention.js', 'utf8') : '';
 const diseaseEntries = (diseaseData.match(/category:/g) || []).length;
-if (diseaseEntries < 35) errors.push(`Disease prevention library must contain at least 33 disease topics, found ${diseaseEntries}`);
+if (diseaseEntries < 35) errors.push(`Disease prevention library must contain at least 35 disease topics, found ${diseaseEntries}`);
 for (const topic of ['ကိုယ်အလေးချိန်ပိုခြင်းနှင့် အဝလွန်ခြင်း','ဝက်ရူးပြန်ရောဂါနှင့် တက်ခြင်း','မျက်စိနှင့် အမြင်အာရုံပြဿနာများ','နားနှင့် အကြားအာရုံပြဿနာများ','အပူဒဏ်နှင့် အပူလွန်ကဲခြင်း','အစားအစာမှတစ်ဆင့် ကူးစက်သောရောဂါများ','ကာလဝမ်းရောဂါ (Cholera)','တိုက်ဖွိုက်အဖျား (Typhoid)','ချီကွန်ဂွန်ညာ (Chikungunya)','ဂျပန်ဦးနှောက်ရောင်ရောဂါ (Japanese encephalitis)','လက်ပ်တိုစပိုင်ရိုးစစ် (Leptospirosis)','အနာကြီးရောဂါ (Leprosy / Hansen disease)','ခြင်မှကူးစက်သော ဆင်ခြေထောက်ရောဂါ (Lymphatic filariasis)','ပိုလီယို (Poliomyelitis)']) {
   if (!diseaseData.includes(topic)) errors.push('Disease library is missing topic: '+topic);
 }
