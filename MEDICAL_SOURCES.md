@@ -295,3 +295,20 @@ Primary references:
 - WHO Myanmar, Health topics: https://www.who.int/myanmar/health-topics
 
 These are population-level health-promotion resources, not individual treatment instructions. Activity, nutrition, sleep, vaccination and screening decisions must be adapted to age, disability, pregnancy, chronic conditions, local availability and current Myanmar guidance. Myanmar clinical/public-health review remains outstanding.
+
+
+## Additional Myanmar-relevant disease topics (11 December 2026)
+
+Eight additional guides were added after reviewing WHO Myanmar's communicable-disease surveillance country report (7 August 2026), WHO Myanmar activities and disease-specific WHO references. The new entries are:
+- Cholera — safe water, sanitation, hand hygiene, food safety and urgent dehydration warning signs: https://www.who.int/news-room/fact-sheets/detail/cholera
+- Typhoid — safe drinking water, sanitation, food hygiene and locally advised immunization: https://www.who.int/news-room/fact-sheets/detail/typhoid/
+- Chikungunya — daytime mosquito-bite prevention and standing-water reduction: https://www.who.int/news-room/fact-sheets/detail/chikungunya
+- Japanese encephalitis — mosquito-bite prevention and discussion of local immunization guidance: https://www.who.int/news-room/fact-sheets/detail/japanese-encephalitis
+- Leptospirosis — avoiding floodwater/contaminated mud, protecting cuts and prompt assessment after exposure: https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html
+- Leprosy (Hansen disease) — recognizing sensory loss and skin/nerve changes, early assessment and stigma reduction: https://www.who.int/news-room/fact-sheets/detail/leprosy
+- Lymphatic filariasis — mosquito-bite prevention, swelling awareness and non-stigmatizing care: https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis/
+- Poliomyelitis — routine immunization completion, hygiene and urgent recognition of sudden limb weakness: https://www.who.int/news-room/fact-sheets/detail/poliomyelitis and WHO Myanmar's local-language prevention note: https://cdn.who.int/media/docs/default-source/searo/myanmar/preventing-polio-%28english%29.pdf
+
+The new topics contain only prevention, things to avoid, possible warning signs and care-seeking advice. They do not include medicine names, doses, prescriptions or treatment methods. Vaccine references are intentionally framed as a prompt to check the current Myanmar schedule with a qualified health worker; no age-specific schedule or vaccine product is prescribed here. Leptospirosis guidance is limited to avoiding contaminated water/mud and reducing exposure; it does not include prophylaxis or medication advice. The disease library now contains 33 curated topics and is not claimed to cover every disease.
+
+Myanmar clinical and public-health review remains outstanding. Surveillance relevance does not mean an outbreak is currently occurring in every location; outbreak status must be checked against dated official updates.
