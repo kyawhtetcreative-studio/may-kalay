@@ -282,3 +282,16 @@ The disease library now contains 25 topic entries, adding:
 - Foodborne illness and food safety — WHO fact sheet: https://www.who.int/news-room/fact-sheets/detail/food-safety
 
 The seizure topic contains only basic scene-safety first aid (protect from nearby hazards, do not restrain, do not put objects or liquids in the mouth, and identify emergency referral signs). It does not teach diagnosis or treatment. The heat topic avoids a universal water-volume target and explicitly notes that people with clinician-directed fluid restrictions must follow their individual advice. The obesity topic uses non-stigmatizing language. All topics remain educational, not diagnostic or treatment guidance, and require local clinical review.
+
+
+## Healthy lifestyle and daily self-care guide (11 December 2026)
+
+The separate `lifestyle-guide.html` page provides general, non-prescriptive education on balanced diet, movement, sleep, mental well-being, tobacco/vape smoke avoidance, hygiene and food safety, sensory health, and everyday safety. The daily habit checklist stores only the user's ticked habits for the current date in a separate browser-local key; it does not collect diagnoses, symptoms, medicines or health records. No medication names, doses, prescriptions or treatment methods are included.
+
+Primary references:
+- WHO, Self-care for health and well-being (3 June 2026): https://www.who.int/news-room/fact-sheets/detail/self-care-health-interventions
+- WHO, Healthy diet (26 January 2026): https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+- WHO, Physical activity (4 November 2026): https://www.who.int/en/news-room/fact-sheets/detail/physical-activity
+- WHO Myanmar, Health topics: https://www.who.int/myanmar/health-topics
+
+These are population-level health-promotion resources, not individual treatment instructions. Activity, nutrition, sleep, vaccination and screening decisions must be adapted to age, disability, pregnancy, chronic conditions, local availability and current Myanmar guidance. Myanmar clinical/public-health review remains outstanding.
