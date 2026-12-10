@@ -2,3 +2,4 @@
 www/
 android/
 npm-debug.log*
+speech-bridge.bundle.js
