@@ -221,3 +221,50 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #89a7
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Landing-page hierarchy, quick-access tools, reading progress and night reading */
+.hero-tagline{font-size:clamp(15px,2vw,19px)!important;font-weight:700;line-height:1.9!important;color:#3e5948!important;max-width:640px!important}
+.hero .primary{min-width:190px;min-height:48px;font-size:13px;padding:11px 22px}
+.quick-row{margin-top:18px}
+.tools-section{margin:44px 0 28px}
+.tools-heading{margin-bottom:16px}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tool-card{display:flex;align-items:center;gap:13px;min-height:82px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 4px 15px rgba(38,55,45,.035);transition:transform .18s,border-color .18s,box-shadow .18s}
+.tool-card:hover{transform:translateY(-2px);border-color:#bdcdbd;box-shadow:0 10px 22px rgba(38,55,45,.08)}
+.tool-card>span:first-child{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:var(--sage2);font-size:22px}
+.tool-card>span:last-child{display:grid;gap:3px;min-width:0}
+.tool-card strong{font-size:12px;line-height:1.7}
+.tool-card small{font-size:10px;line-height:1.6;color:var(--muted)}
+.medical-review-banner{margin-top:24px}
+.medical-review-banner>strong{display:block}
+.medical-review-banner details{margin-top:6px}
+.medical-review-banner summary{display:inline-block;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.medical-review-banner details p{margin-top:8px}
+.footer-extras{max-width:1160px;margin:38px auto 0;padding:0 clamp(14px,4vw,28px)}
+.footer-extras .author-card,.footer-extras .donation-card{margin-bottom:14px}
+.reader-reading-progress{position:sticky;top:68px;z-index:5;margin:10px 0 9px;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(250,248,243,.96);backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(38,55,45,.045)}
+.reader-reading-progress>div{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:10px;color:var(--muted)}
+.reader-reading-progress strong{font-size:11px;color:var(--sage);font-variant-numeric:tabular-nums}
+#readerProgressBar{display:block;width:100%;height:6px;margin:6px 0 0;accent-color:var(--sage)}
+.reader-toolbar{top:124px}
+body.theme-dark{--ink:#e8eee8;--muted:#aab8ad;--paper:#151c18;--cream:#202a23;--sage:#9dbba3;--sage2:#29382e;--line:#39483d;--white:#202923;background:#141a16;color:var(--ink)}
+body.theme-dark .reader,body.theme-dark .article-head,body.theme-dark .article-section,body.theme-dark .references,body.theme-dark .reader-reading-progress,body.theme-dark .reader-toolbar{color:var(--ink)}
+body.theme-dark .reader-reading-progress,body.theme-dark .reader-toolbar,body.theme-dark .article-head,body.theme-dark .references{background:#202923;border-color:#39483d}
+body.theme-dark .article-head h1,body.theme-dark .article-section h2,body.theme-dark .article-section p,body.theme-dark .article-section li{color:#e1e9e2}
+body.theme-dark .article-illustration{background:#202923;border-color:#39483d}
+body.theme-dark .tool-button,body.theme-dark .back-link{background:#29382e;border-color:#46584a;color:#edf3ed}
+body.theme-dark .medical-note{background:#30291f;border-color:#66533a;color:#f0e1c9}
+body.theme-dark .references a{color:#c4ddc8}
+@media(max-width:600px){
+  .tools-section{margin:32px 0 22px}
+  .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .tool-card{min-height:96px;align-items:flex-start;gap:9px;padding:11px 9px;border-radius:13px}
+  .tool-card>span:first-child{flex-basis:35px;width:35px;height:35px;border-radius:11px;font-size:18px}
+  .tool-card strong{font-size:10px;line-height:1.6}
+  .tool-card small{font-size:9px;line-height:1.5}
+  .footer-extras{margin-top:26px;padding:0 14px}
+  .reader-reading-progress{top:62px}
+  .reader-toolbar{top:118px}
+}
+@media(prefers-reduced-motion:reduce){.tool-card{transition:none}}
