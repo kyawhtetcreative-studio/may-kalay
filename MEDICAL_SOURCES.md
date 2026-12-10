@@ -312,3 +312,12 @@ Eight additional guides were added after reviewing WHO Myanmar's communicable-di
 The new topics contain only prevention, things to avoid, possible warning signs and care-seeking advice. They do not include medicine names, doses, prescriptions or treatment methods. Vaccine references are intentionally framed as a prompt to check the current Myanmar schedule with a qualified health worker; no age-specific schedule or vaccine product is prescribed here. Leptospirosis guidance is limited to avoiding contaminated water/mud and reducing exposure; it does not include prophylaxis or medication advice. The disease library now contains 33 curated topics and is not claimed to cover every disease.
 
 Myanmar clinical and public-health review remains outstanding. Surveillance relevance does not mean an outbreak is currently occurring in every location; outbreak status must be checked against dated official updates.
+
+
+## Additional vector-borne and neglected tropical disease topics (11 December 2026)
+
+Two further guides bring the curated library to 35 topics:
+- Scrub typhus — prevention of chigger exposure, protective clothing in brush/field environments, warning signs and early assessment. Myanmar-language Ministry of Health (NUG) information and CDC prevention guidance were used; no medication or treatment details are included: https://moh.nugmyanmar.org/my/scrub-typhus/ and https://www.cdc.gov/typhus/about/scrub.html
+- Leishmaniasis — sandfly-bite prevention, persistent skin lesion awareness and referral signs: https://www.who.int/en/news-room/fact-sheets/detail/leishmaniasis and https://www.who.int/news-room/questions-and-answers/item/leishmaniasis
+
+These topics are included because WHO Myanmar's communicable-disease surveillance country report lists leishmaniasis and scrub typhus among diseases included in the national surveillance assessment: https://www.who.int/publications/i/item/9789290222552. This does not imply a current outbreak in every area. Local epidemiology and clinical referral information require Myanmar professional review.
