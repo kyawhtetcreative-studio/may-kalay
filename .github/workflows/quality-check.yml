@@ -26,6 +26,7 @@ jobs:
           node --check health-record.js
           node --check health-library.js
           node --check disease-prevention.js
+          node --check lifestyle-guide.js
           node --check health-tools.js
           node --check hospital-directory.js
           node --check chapter-details.js
