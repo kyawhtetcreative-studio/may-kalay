@@ -183,7 +183,7 @@ if (!diseasePage.includes('အရေးပေါ်ကျန်းမာရေ�
 
 const lifestylePage = fs.existsSync('lifestyle-guide.html') ? fs.readFileSync('lifestyle-guide.html', 'utf8') : '';
 const lifestyleScript = fs.existsSync('lifestyle-guide.js') ? fs.readFileSync('lifestyle-guide.js', 'utf8') : '';
-if (!lifestylePage.includes('ကျန်းမာသော နေထိုင်မှုပုံစံ') || !lifestylePage.includes('နေ့စဉ် လုပ်ဆောင်ချက်များ')) errors.push('Lifestyle guide is missing its main title or daily checklist');
+if (!lifestylePage.includes('ကျန်းမာသော နေထိုင်မှုပုံစံ') || !lifestylePage.includes('ယနေ့ လုပ်ဆောင်ချက်များ')) errors.push('Lifestyle guide is missing its main title or daily checklist');
 if (!lifestyleScript.includes('may-kalay-lifestyle-checklist-v1') || !lifestyleScript.includes('localStorage')) errors.push('Lifestyle checklist must use its own local-only storage key');
 if (!lifestyleScript.includes('habits.length') || !lifestylePage.includes('အရေးကြီးသော သတိပြုရန်')) errors.push('Lifestyle guide must include checklist progress and safety disclaimer');
 if (!html.includes('href="lifestyle-guide.html"')) errors.push('Homepage must link to the lifestyle guide');
