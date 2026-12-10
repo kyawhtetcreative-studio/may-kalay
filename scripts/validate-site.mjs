@@ -140,6 +140,10 @@ for (const [file, canonical] of [['index.html','https://kyawhtetcreative-studio.
 }
 if (!html.includes('application/ld+json') || !html.includes('schema.org')) errors.push('Homepage structured data is missing');
 
+const emergencyPage = fs.existsSync('emergency-warning.html') ? fs.readFileSync('emergency-warning.html', 'utf8') : '';
+if (!emergencyPage.includes('အရေးပေါ်သတိပေးလက္ခဏာများ') || !emergencyPage.includes('ကိုယ်ဝန်ဆောင်စဉ်') || !emergencyPage.includes('မီးဖွားပြီးနောက်') || !emergencyPage.includes('မွေးကင်းစ')) errors.push('Emergency warning guide must cover pregnancy, postpartum and newborn danger signs');
+if (!readerHtml.includes('href="emergency-warning.html"')) errors.push('Homepage must link to the emergency warning guide');
+if (!sw.includes("'./emergency-warning.html'")) errors.push('Emergency warning guide must be precached for offline use');
 if (errors.length) {
   console.error('May Kalay validation failed:');
   for (const error of errors) console.error(`- ${error}`);
