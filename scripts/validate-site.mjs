@@ -162,6 +162,22 @@ if (!androidWorkflow.includes('maternal-wellbeing.html')) errors.push('Maternal 
 if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/maternal-wellbeing.html')) errors.push('Maternal wellbeing guide must be listed in sitemap');
 if (!wellbeingPage.includes('WHO') || !wellbeingPage.includes('kyawhtetcreative-studio.github.io/may-kalay/maternal-wellbeing.html')) errors.push('Maternal wellbeing guide must include source attribution and canonical URL');
 
+
+const diseasePage = fs.existsSync('disease-prevention.html') ? fs.readFileSync('disease-prevention.html', 'utf8') : '';
+const diseaseData = fs.existsSync('disease-prevention.js') ? fs.readFileSync('disease-prevention.js', 'utf8') : '';
+const diseaseEntries = (diseaseData.match(/category:/g) || []).length;
+if (diseaseEntries < 18) errors.push(`Disease prevention library must contain at least 18 disease topics, found ${diseaseEntries}`);
+for (const term of ['ဆောင်ရန် / ကာကွယ်ရန်','ရှောင်ရန်','သတိပြုရန် လက္ခဏာများ','ဘယ်အချိန် ကျန်းမာရေးအကူအညီယူမလဲ']) {
+  if (!diseasePage.includes(term)) errors.push('Disease guide is missing section: '+term);
+}
+if (!diseasePage.includes('disease-prevention.js') || !diseasePage.includes('DISEASE_GUIDES')) errors.push('Disease guide data module is not connected');
+if (!readerHtml.includes('href="disease-prevention.html"')) errors.push('Homepage must link to the disease prevention guide');
+if (!fs.readFileSync('health-library.html','utf8').includes('href="disease-prevention.html"')) errors.push('Health library must link to the disease prevention guide');
+if (!sw.includes("'./disease-prevention.html'") || !sw.includes("'./disease-prevention.js'")) errors.push('Disease guide page and data must be precached for offline use');
+if (!androidWorkflow.includes('disease-prevention.html') || !androidWorkflow.includes('disease-prevention.js')) errors.push('Disease guide must be packaged in Android APK');
+if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/disease-prevention.html')) errors.push('Disease guide must be listed in sitemap');
+if (!diseasePage.includes('အရေးပေါ်ကျန်းမာရေးအကူအညီယူပါ') || !diseasePage.includes('ဤစာမျက်နှာသည် အများပြည်သူအတွက် ပညာပေးအချက်အလက်သာဖြစ်သည်')) errors.push('Disease guide must show safety and emergency disclaimers');
+
 if (errors.length) {
   console.error('May Kalay validation failed:');
   for (const error of errors) console.error(`- ${error}`);
