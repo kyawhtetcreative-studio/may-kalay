@@ -39,4 +39,4 @@ jobs:
       - name: Test speech practice controls and script syntax
         run: node scripts/test-speech-practice.mjs
       - name: Validate HTML markup
-        run: npx html-validate index.html health-record.html health-library.html health-tools.html hospital-directory.html
+        run: npx html-validate index.html health-record.html health-library.html health-tools.html hospital-directory.html emergency-warning.html
