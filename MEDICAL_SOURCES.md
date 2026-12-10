@@ -273,7 +273,7 @@ Editorial limitations: Disease risks, local outbreaks, screening policies, vacci
 
 ## Additional prevention topics added (11 December 2026)
 
-The disease library now contains 24 topic entries, adding:
+The disease library now contains 25 topic entries, adding:
 - Obesity and overweight — WHO fact sheet (7 October 2026): https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight/
 - Epilepsy and seizure safety — WHO fact sheet: https://www.who.int/news-room/fact-sheets/detail/epilepsy/
 - Eye and vision health — WHO fact sheet (10 February 2026): https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment/
