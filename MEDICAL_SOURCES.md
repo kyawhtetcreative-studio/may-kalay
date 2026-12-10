@@ -269,3 +269,16 @@ Primary references:
 - WHO, Mental health: https://www.who.int/health-topics/mental-health
 
 Editorial limitations: Disease risks, local outbreaks, screening policies, vaccination schedules and referral pathways change over time and differ by age, pregnancy, disability, geography and medical history. The Myanmar-specific sources are used for topic relevance, but all individual entries still require review by qualified Myanmar clinicians and public-health professionals before being treated as locally approved guidance. The guide should be periodically updated against current Ministry of Health and WHO Myanmar material.
+
+
+## Additional prevention topics added (11 December 2026)
+
+The disease library now contains 24 topic entries, adding:
+- Obesity and overweight — WHO fact sheet (7 October 2026): https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight/
+- Epilepsy and seizure safety — WHO fact sheet: https://www.who.int/news-room/fact-sheets/detail/epilepsy/
+- Eye and vision health — WHO fact sheet (10 February 2026): https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment/
+- Ear and hearing health — WHO fact sheet (3 March 2026): https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss
+- Heat illness and heatstroke warning signs — WHO fact sheet (31 July 2026): https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health
+- Foodborne illness and food safety — WHO fact sheet: https://www.who.int/news-room/fact-sheets/detail/food-safety
+
+The seizure topic contains only basic scene-safety first aid (protect from nearby hazards, do not restrain, do not put objects or liquids in the mouth, and identify emergency referral signs). It does not teach diagnosis or treatment. The heat topic avoids a universal water-volume target and explicitly notes that people with clinician-directed fluid restrictions must follow their individual advice. The obesity topic uses non-stigmatizing language. All topics remain educational, not diagnostic or treatment guidance, and require local clinical review.
