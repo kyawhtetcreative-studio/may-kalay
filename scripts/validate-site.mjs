@@ -154,7 +154,8 @@ if (!sw.includes("'./baby-play-guide.html'")) errors.push('Baby play guide must 
 if (!fs.readFileSync('.github/workflows/android-apk.yml', 'utf8').includes('baby-play-guide.html')) errors.push('Baby play guide must be packaged in Android APK');
 if (!fs.readFileSync('sitemap.xml', 'utf8').includes('https://kyawhtetcreative-studio.github.io/may-kalay/baby-play-guide.html')) errors.push('Baby play guide must be listed in sitemap');
 const wellbeingPage = fs.existsSync('maternal-wellbeing.html') ? fs.readFileSync('maternal-wellbeing.html', 'utf8') : '';
-if (!wellbeingPage.includes('မိခင်၏ စိတ်ပိုင်းဆိုင်ရာ ကျန်းမာရေး') || !wellbeingPage.includes('မိသားစုဝင်များက ဘယ်လိုကူညီနိုင်သလဲ') || !wellbeingPage.includes('အရေးပေါ်အကူအညီ ချက်ချင်းရယူရန်')) errors.push('Maternal wellbeing guide must cover emotional health, family support and urgent help');
+if (!wellbeingPage.includes('မိခင်၏ စိတ်ပိုင်းဆိုင်ရာ ကျန်းမာရေး') || !wellbeingPage.includes('မိသားစုဝင်များက ဘယ်လိုကူညီနိုင်သလဲ') || !wellbeingPage.includes('အရေးပေါ်အကူအညီ ချက်ချင်းရယူရန်') || !wellbeingPage.includes('ပုံမှန်ကျန်းမာရေးချိန်းဆိုမှုတိုင်းတွင် စိတ်ခံစားမှုကိုလည်း ပြောပြပါ')) errors.push('Maternal wellbeing guide must cover emotional health, family support, routine check-ins and urgent help');
+if (!wellbeingPage.includes('9789240057142') || !wellbeingPage.includes('9789240080591')) errors.push('Maternal wellbeing guide must cite current WHO perinatal mental health and maternal health guidance');
 if (!readerHtml.includes('href="maternal-wellbeing.html"')) errors.push('Homepage must link to the maternal wellbeing guide');
 if (!sw.includes("'./maternal-wellbeing.html'")) errors.push('Maternal wellbeing guide must be precached for offline use');
 if (!androidWorkflow.includes('maternal-wellbeing.html')) errors.push('Maternal wellbeing guide must be packaged in Android APK');
