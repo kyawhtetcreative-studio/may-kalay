@@ -146,3 +146,15 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`May Kalay validation passed: ${images.length} chapter images, local assets, service-worker cache, HTML references, manifest and author credits.`);
+
+const enhancedReaderIds = ['chapterProgress','scrollToTop','shareChapter'];
+for (const id of enhancedReaderIds) {
+  if (!readerHtml.includes('id="'+id+'"')) errors.push('Missing reader enhancement control: '+id);
+}
+for (const theme of ['light','sepia','dark']) {
+  if (!readerHtml.includes('data-reader-theme="'+theme+'"')) errors.push('Missing reader theme: '+theme);
+}
+for (const key of ['may-kalay-reader-theme-v1','chapter-outline','navigator.share','chapterProgress']) {
+  if (!readerScript.includes(key)) errors.push('Missing reader enhancement behavior: '+key);
+}
+if (!readerScript.includes('sectionIndex') || !readerScript.includes('chapter-outline')) errors.push('Chapter section navigation is missing');
