@@ -2,7 +2,7 @@
   const $=s=>document.querySelector(s);
   const nav=$('#chapterNav'),grid=$('#chapterGrid'),reader=$('#reader'),home=$('#home'),area=$('.content-area');
   let current=-1;
-  const READING_KEY='may-kalay-reading-state-v1', BOOKMARK_KEY='may-kalay-bookmarks-v1', FONT_KEY='may-kalay-reader-font-v1';
+  const READING_KEY='may-kalay-reading-state-v1', BOOKMARK_KEY='may-kalay-bookmarks-v1', FONT_KEY='may-kalay-reader-font-v1', THEME_KEY='may-kalay-reader-theme-v1';
   const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
   const persist=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
   let readingState=safeRead(READING_KEY,{last:-1,completed:[]});
@@ -10,6 +10,7 @@
   if(!Array.isArray(readingState.completed))readingState.completed=[];
   let bookmarks=safeRead(BOOKMARK_KEY,[]);
   if(!Array.isArray(bookmarks))bookmarks=[];
+  let readerTheme=safeRead(THEME_KEY,'light')==='dark'?'dark':'light';
   let readerFontSize=Number(safeRead(FONT_KEY,16));
   if(!Number.isFinite(readerFontSize))readerFontSize=16;
   readerFontSize=Math.max(13,Math.min(24,readerFontSize));
@@ -45,6 +46,22 @@
     panel.hidden=saved.length===0;
     $('#savedChapters').innerHTML=saved.map(i=>'<button type="button" data-open-chapter="'+i+'">'+toMM(i+1)+'။ '+escapeHTML(BOOK[i].title)+'</button>').join('');
   }
+  function updateReaderProgress(){
+    if(current<0)return;
+    const content=$('#articleContent'),rect=content.getBoundingClientRect();
+    const total=content.scrollHeight;
+    const visible=Math.max(0,Math.min(total,window.innerHeight-rect.top));
+    const percent=total?Math.max(0,Math.min(100,Math.round(visible/total*100))):0;
+    $('#readerProgressBar').value=percent;
+    $('#readerProgressText').textContent=toMM(percent)+'%';
+  }
+  function applyReaderTheme(){
+    document.body.classList.toggle('theme-dark',readerTheme==='dark');
+    const button=$('#readerThemeToggle');
+    button.textContent=readerTheme==='dark'?'☀️ နေ့ဘက်':'🌙 ညဘက်';
+    button.setAttribute('aria-pressed',String(readerTheme==='dark'));
+    button.setAttribute('aria-label',readerTheme==='dark'?'နေ့ဘက်ဖတ်ရှုစနစ် ပြောင်းရန်':'ညဘက်ဖတ်ရှုစနစ် ပြောင်းရန်');
+  }
   function updateReaderToolbar(){
     if(current<0)return;
     const isSaved=bookmarks.includes(current),isComplete=readingState.completed.includes(current);
@@ -55,6 +72,8 @@
     completeButton.setAttribute('aria-pressed',String(isComplete));
     $('#fontSizeLabel').textContent='စာလုံးအရွယ် '+toMM(readerFontSize);
     $('#articleContent').style.setProperty('--reader-font-size',readerFontSize+'px');
+    applyReaderTheme();
+    updateReaderProgress();
   }
   function renderNav(){
     nav.innerHTML=BOOK.map((c,i)=>'<a class="chapter-link" href="#chapter-'+(i+1)+'" data-i="'+i+'"><span class="chapter-no">'+toMM(i+1)+'</span><span>'+escapeHTML(c.title)+'</span></a>').join('');
@@ -68,7 +87,7 @@
     current=i;
     readingState.last=i;persist(READING_KEY,readingState);renderPersonalReading();
     const c=BOOK[i];
-    home.classList.add('hidden');area.classList.add('hidden');reader.classList.remove('hidden');
+    home.classList.add('hidden');area.classList.add('hidden');$('.quick-row').classList.add('hidden');$('.reading-dashboard').classList.add('hidden');$('#homeExtras').classList.add('hidden');reader.classList.remove('hidden');
     const sections=c.sections;
     $('#articleContent').innerHTML='<div class="article-head"><span class="num">အခန်း '+toMM(i+1)+'</span><h1>'+escapeHTML(c.title)+'</h1><p>'+escapeHTML(c.summary||'')+'</p></div><img class="article-illustration" src="'+escapeHTML(c.image||'assets/mother-baby.svg')+'" alt="'+escapeHTML(c.imageAlt||'မိခင်နှင့်ကလေး ကျန်းမာရေးပညာပေးပုံ')+'">'+(c.intro?'<section class="article-section"><p>'+escapeHTML(c.intro)+'</p></section>':'')+sections.map(s=>'<section class="article-section"><h2>'+escapeHTML(s.title)+'</h2>'+s.body.map(t=>t.startsWith('!')?'<div class="callout '+(t.startsWith('!!')?'warning':'')+'">'+escapeHTML(t.replace(/^!!?/,'').trim())+'</div>':'<p>'+escapeHTML(t)+'</p>').join('')+(s.list.length?'<ul>'+s.list.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>':'')+'</section>').join('')+'<section class="medical-note"><strong>ကျန်းမာရေးသတိပြုရန် — ဆေးဘက်ဆိုင်ရာ စိစစ်မှုအခြေအနေ</strong><p>ဤအကြောင်းအရာသည် အထွေထွေပညာပေးမူကြမ်းသာဖြစ်ပြီး မြန်မာနိုင်ငံရှိ သက်ဆိုင်ရာ ဆေးဘက်ကျွမ်းကျင်သူများ၏ အခန်းလိုက် စိစစ်အတည်ပြုမှု မပြီးသေးပါ။ တစ်ဦးချင်းရောဂါရှာဖွေခြင်း၊ ဆေးညွှန်းခြင်း သို့မဟုတ် ကုသမှုမဟုတ်ပါ။ ကိုယ်ဝန်၊ မိခင်နှင့်ကလေး၏ အခြေအနေအလိုက် ကျန်းမာရေးဝန်ထမ်း၏ အကြံဉာဏ်ကို ရယူပါ။ အရေးပေါ်လက္ခဏာရှိပါက မစောင့်ဘဲ အနီးဆုံး အရေးပေါ်ကုသမှုရယူပါ။</p><p><a href="https://github.com/kyawhtetcreative-studio/may-kalay/blob/main/MEDICAL_SOURCES.md" target="_blank" rel="noopener noreferrer">ကိုးကားရင်းမြစ်နှင့် ဆေးဘက်ဆိုင်ရာ စိစစ်မှုအခြေအနေ</a></p></section>'+(c.references?.length?'<section class="article-section references"><h2>ကိုးကားရင်းမြစ်များနှင့် ထပ်မံဖတ်ရှုရန်</h2><ol>'+c.references.map(([label,url])=>'<li><a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+'</a></li>').join('')+'</ol></section>':'')+'<div class="article-footer"><span>Kyaw Htet</span><span>kyawhtetcreative@gmail.com</span></div>';
     $('#prevChapter').disabled=i===0;$('#nextChapter').disabled=i===BOOK.length-1;
@@ -80,10 +99,10 @@
     });
     const hash='#chapter-'+(i+1);
     if(window.location.hash!==hash)window.location.hash=hash;
-    window.scrollTo(0,0);$('#sidebar').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
+    window.scrollTo(0,0);requestAnimationFrame(updateReaderProgress);$('#sidebar').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
   }
   function back(){
-    current=-1;reader.classList.add('hidden');home.classList.remove('hidden');area.classList.remove('hidden');
+    current=-1;reader.classList.add('hidden');home.classList.remove('hidden');area.classList.remove('hidden');$('.quick-row').classList.remove('hidden');$('.reading-dashboard').classList.remove('hidden');$('#homeExtras').classList.remove('hidden');document.body.classList.remove('theme-dark');
     if(window.location.hash!=='#home')window.location.hash='home';
     nav.querySelectorAll('.chapter-link').forEach(a=>{a.classList.remove('active');a.removeAttribute('aria-current')});
     window.scrollTo(0,0);
@@ -111,9 +130,15 @@
     persist(READING_KEY,readingState);renderPersonalReading();updateReaderToolbar();
   });
   const changeFont=delta=>{readerFontSize=Math.max(13,Math.min(24,readerFontSize+delta));persist(FONT_KEY,readerFontSize);updateReaderToolbar()};
+  $('#readerThemeToggle').addEventListener('click',()=>{
+    readerTheme=readerTheme==='dark'?'light':'dark';
+    persist(THEME_KEY,readerTheme);applyReaderTheme();
+  });
   $('#fontDecrease').addEventListener('click',()=>changeFont(-1));
   $('#fontIncrease').addEventListener('click',()=>changeFont(1));
   $('#printChapter').addEventListener('click',()=>window.print());
+  window.addEventListener('scroll',updateReaderProgress,{passive:true});
+  window.addEventListener('resize',updateReaderProgress);
   $('#searchBtn').addEventListener('click',()=>{$('#searchInput').focus();window.scrollTo({top:document.querySelector('.content-area').offsetTop,behavior:'smooth'});});
   $('#menuBtn').addEventListener('click',()=>{
     const isOpen=$('#sidebar').classList.toggle('open');
