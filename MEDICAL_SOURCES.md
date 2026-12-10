@@ -208,3 +208,16 @@ Sources:
 - WHO, Maternal and newborn care for a positive postnatal experience (2022): https://www.who.int/publications/i/item/9789240045989
 
 Editorial safety: do not wait for every listed symptom, do not self-diagnose, and do not start/stop medicines based on this page. Emergency care should not be delayed to read the guide.
+
+
+## Baby play and responsive caregiving guide (10 December 2026)
+
+The new offline page `baby-play-guide.html` provides non-clinical, age-banded examples of talking, singing, turn-taking, safe play and responsive caregiving from birth through 12 months. It intentionally contains no medicine names, dosages, treatment instructions, or diagnostic claims. Activities are examples, not developmental pass/fail requirements; caregivers should follow the infant's cues and supervise all play. The guide complements, rather than replaces, the existing 0–12 month growth and development chapter.
+
+Sources:
+- WHO, Promoting healthy growth and development: https://www.who.int/health-topics/child-health/promoting-healthy-growth-and-development
+- WHO, UNICEF and partners, Nurturing care for early childhood development (2018): https://www.who.int/publications/i/item/9789241514064
+- UNICEF, Care for Child Development: https://www.unicef.org/documents/care-child-development
+- CDC, Developmental milestones: https://www.cdc.gov/act-early/milestones/index.html
+
+Editorial note: These are general educational play ideas, not developmental screening or therapy. Myanmar child-health professional review remains outstanding.
