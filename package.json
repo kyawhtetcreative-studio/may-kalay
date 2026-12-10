@@ -6,7 +6,7 @@
   "scripts": {
     "build": "npm run build:speech && npm run validate",
     "test": "node scripts/test-health-tools.mjs",
-    "validate": "node scripts/validate-site.mjs && html-validate index.html health-record.html health-library.html health-tools.html hospital-directory.html emergency-warning.html baby-play-guide.html maternal-wellbeing.html",
+    "validate": "node scripts/validate-site.mjs && html-validate index.html health-record.html health-library.html disease-prevention.html health-tools.html hospital-directory.html emergency-warning.html baby-play-guide.html maternal-wellbeing.html",
     "android:sync": "npx cap sync android",
     "build:speech": "npx --yes esbuild@0.25.0 speech-bridge.js --bundle --format=iife --outfile=speech-bridge.bundle.js"
   },
