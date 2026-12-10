@@ -17,7 +17,6 @@
   const dateNode = document.getElementById('todayDate');
   const progressText = document.getElementById('progressText');
   const progressBar = document.getElementById('progressBar');
-  const progressFill = document.getElementById('progressFill');
   const status = document.getElementById('saveStatus');
   const today = () => {
     const d = new Date();
@@ -44,7 +43,7 @@
     const done = habits.filter(([id]) => checked[id]).length;
     const percent = Math.round(done / habits.length * 100);
     progressText.textContent = done+' / '+habits.length+' လုပ်ဆောင်ပြီး · '+percent+'%';
-    progressFill.style.width = percent+'%';
+    progressBar.value = done;
     progressBar.setAttribute('aria-valuenow', String(done));
   }
   list.addEventListener('change', event => {
