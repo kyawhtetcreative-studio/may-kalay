@@ -15,7 +15,9 @@
 ## စာဖတ်အဆင်ပြေမှု
 - ဖတ်လက်စအခန်းကို စက်တစ်လုံးတည်းတွင် ပြန်ဆက်ဖတ်နိုင်သည်။
 - အခန်းများကို Bookmark သိမ်းပြီး မိမိဖတ်ပြီးသောအခန်းများ၏ တိုးတက်မှုကို စက်တွင်းတွင်သာ မှတ်သားနိုင်သည်။
-- စာလုံးအရွယ်အစား ချိန်ညှိခြင်းနှင့် အခန်းတစ်ခန်းချင်း ပုံနှိပ်ခြင်းကို အသုံးပြုနိုင်သည်။
+- စာလုံးအရွယ်အစား ချိန်ညှိခြင်း၊ အလင်း/နွေးထွေး/အမှောင် စာဖတ်အရောင်ရွေးချယ်ခြင်းနှင့် အခန်းတစ်ခန်းချင်း ပုံနှိပ်ခြင်းကို အသုံးပြုနိုင်သည်။
+- အခန်းတစ်ခန်းအတွင်း မာတိကာမှ သက်ဆိုင်ရာခေါင်းစဉ်သို့ တိုက်ရိုက်ခုန်ဖတ်နိုင်ပြီး လက်ရှိအခန်း၏ ဖတ်ရှုမှုတိုးတက်နှုန်းကို မြင်နိုင်သည်။
+- အခန်းလင့်ခ်ကို မျှဝေခြင်း၊ စာဖတ်နေစဉ် အပေါ်ဆုံးသို့ အမြန်ပြန်သွားခြင်းတို့ကို အသုံးပြုနိုင်သည်။
 - စာဖတ်မှတ်တမ်းသည် browser localStorage ထဲတွင်သာ သိမ်းဆည်းသည်။ စက်ပြောင်းလဲခြင်း၊ browser data ရှင်းခြင်း သို့မဟုတ် app ဖျက်ခြင်းကြောင့် ပျောက်နိုင်ပြီး အခြားစက်များသို့ အလိုအလျောက် sync မလုပ်ပါ။
 
 ## အသုံးပြုပုံ
@@ -26,7 +28,7 @@
 
 ## Website visitor statistics (Umami)
 
-The site includes an optional, privacy-focused Umami tracker. Tracking is intentionally disabled until the owner configures a Website ID; the site will not display fabricated visitor totals. To activate it, create a free Umami Cloud Hobby account at https://cloud.umami.is/signup (currently $0/month for one website and up to 100,000 events/month), add `kyawhtetcreative-studio.github.io` as a website, copy the public Website ID into `analytics-config.js` (`MAY_KALAY_ANALYTICS_WEBSITE_ID`), and commit the configuration. Do not choose a paid upgrade unless you want one. The Website ID is public and is not an API secret. View visitors, pageviews, referrers, devices, and real-time activity in the private Umami dashboard. Umami's tracker does not use cookies by default. Visitor totals are anonymous estimates: a person using multiple devices/browsers may count more than once, and shared networks can affect grouping.
+The site uses a privacy-focused Umami Cloud tracker with the configured public Website ID. View visitors, pageviews, referrers, device categories, and real-time activity in the private Umami dashboard at https://cloud.umami.is/. The Website ID is public and is not an API secret. Umami's tracker does not use cookies by default. Visitor totals are anonymous estimates: a person using multiple devices/browsers may count more than once, and shared networks can affect grouping. The tracker records website usage metrics only; it does not read or transmit health records or other Local Storage contents.
 
 ## Android APK
 [GitHub Releases](https://github.com/kyawhtetcreative-studio/may-kalay/releases) တွင် ရရှိနိုင်သော နောက်ဆုံး Beta APK ကိုသာ ရွေးချယ်ပါ။ APK သည် Debug/Beta build ဖြစ်နိုင်ပြီး Google Play Store အတွက် Production-signed release မဟုတ်ပါ။

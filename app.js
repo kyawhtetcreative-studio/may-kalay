@@ -2,7 +2,7 @@
   const $=s=>document.querySelector(s);
   const nav=$('#chapterNav'),grid=$('#chapterGrid'),reader=$('#reader'),home=$('#home'),area=$('.content-area');
   let current=-1;
-  const READING_KEY='may-kalay-reading-state-v1', BOOKMARK_KEY='may-kalay-bookmarks-v1', FONT_KEY='may-kalay-reader-font-v1';
+  const READING_KEY='may-kalay-reading-state-v1', BOOKMARK_KEY='may-kalay-bookmarks-v1', FONT_KEY='may-kalay-reader-font-v1', THEME_KEY='may-kalay-reader-theme-v1';
   const safeRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
   const persist=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value))}catch{}};
   let readingState=safeRead(READING_KEY,{last:-1,completed:[]});
@@ -13,6 +13,8 @@
   let readerFontSize=Number(safeRead(FONT_KEY,16));
   if(!Number.isFinite(readerFontSize))readerFontSize=16;
   readerFontSize=Math.max(13,Math.min(24,readerFontSize));
+  let readerTheme=safeRead(THEME_KEY,'light');
+  if(!['light','sepia','dark'].includes(readerTheme))readerTheme='light';
   const normalizeSections=sections=>Array.isArray(sections)?sections.filter(s=>s&&typeof s.title==='string').map(s=>({...s,body:Array.isArray(s.body)?s.body:[],list:Array.isArray(s.list)?s.list:[]})):[];
   // Attach chapter-specific lessons before building navigation, search, or reader content.
   if(!Array.isArray(window.BOOK)) {
@@ -55,6 +57,8 @@
     completeButton.setAttribute('aria-pressed',String(isComplete));
     $('#fontSizeLabel').textContent='စာလုံးအရွယ် '+toMM(readerFontSize);
     $('#articleContent').style.setProperty('--reader-font-size',readerFontSize+'px');
+    $('#articleContent').dataset.readerTheme=readerTheme;
+    document.querySelectorAll('[data-reader-theme]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.readerTheme===readerTheme)));
   }
   function renderNav(){
     nav.innerHTML=BOOK.map((c,i)=>'<a class="chapter-link" href="#chapter-'+(i+1)+'" data-i="'+i+'"><span class="chapter-no">'+toMM(i+1)+'</span><span>'+escapeHTML(c.title)+'</span></a>').join('');
@@ -70,9 +74,12 @@
     const c=BOOK[i];
     home.classList.add('hidden');area.classList.add('hidden');reader.classList.remove('hidden');
     const sections=c.sections;
-    $('#articleContent').innerHTML='<div class="article-head"><span class="num">အခန်း '+toMM(i+1)+'</span><h1>'+escapeHTML(c.title)+'</h1><p>'+escapeHTML(c.summary||'')+'</p></div><img class="article-illustration" src="'+escapeHTML(c.image||'assets/mother-baby.svg')+'" alt="'+escapeHTML(c.imageAlt||'မိခင်နှင့်ကလေး ကျန်းမာရေးပညာပေးပုံ')+'">'+(c.intro?'<section class="article-section"><p>'+escapeHTML(c.intro)+'</p></section>':'')+sections.map(s=>'<section class="article-section"><h2>'+escapeHTML(s.title)+'</h2>'+s.body.map(t=>t.startsWith('!')?'<div class="callout '+(t.startsWith('!!')?'warning':'')+'">'+escapeHTML(t.replace(/^!!?/,'').trim())+'</div>':'<p>'+escapeHTML(t)+'</p>').join('')+(s.list.length?'<ul>'+s.list.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>':'')+'</section>').join('')+'<section class="medical-note"><strong>ကျန်းမာရေးသတိပြုရန် — ဆေးဘက်ဆိုင်ရာ စိစစ်မှုအခြေအနေ</strong><p>ဤအကြောင်းအရာသည် အထွေထွေပညာပေးမူကြမ်းသာဖြစ်ပြီး မြန်မာနိုင်ငံရှိ သက်ဆိုင်ရာ ဆေးဘက်ကျွမ်းကျင်သူများ၏ အခန်းလိုက် စိစစ်အတည်ပြုမှု မပြီးသေးပါ။ တစ်ဦးချင်းရောဂါရှာဖွေခြင်း၊ ဆေးညွှန်းခြင်း သို့မဟုတ် ကုသမှုမဟုတ်ပါ။ ကိုယ်ဝန်၊ မိခင်နှင့်ကလေး၏ အခြေအနေအလိုက် ကျန်းမာရေးဝန်ထမ်း၏ အကြံဉာဏ်ကို ရယူပါ။ အရေးပေါ်လက္ခဏာရှိပါက မစောင့်ဘဲ အနီးဆုံး အရေးပေါ်ကုသမှုရယူပါ။</p><p><a href="https://github.com/kyawhtetcreative-studio/may-kalay/blob/main/MEDICAL_SOURCES.md" target="_blank" rel="noopener noreferrer">ကိုးကားရင်းမြစ်နှင့် ဆေးဘက်ဆိုင်ရာ စိစစ်မှုအခြေအနေ</a></p></section>'+(c.references?.length?'<section class="article-section references"><h2>ကိုးကားရင်းမြစ်များနှင့် ထပ်မံဖတ်ရှုရန်</h2><ol>'+c.references.map(([label,url])=>'<li><a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+'</a></li>').join('')+'</ol></section>':'')+'<div class="article-footer"><span>Kyaw Htet</span><span>kyawhtetcreative@gmail.com</span></div>';
+    const outline=sections.length?'<nav class="chapter-outline" aria-label="အခန်းတွင်း မာတိကာ"><details><summary>ဤအခန်း၏ မာတိကာကို ကြည့်ရန် ('+toMM(sections.length)+' ပိုင်း)</summary><ol>'+sections.map((s,j)=>'<li><a href="#chapter-'+(i+1)+'-section-'+(j+1)+'">'+escapeHTML(s.title)+'</a></li>').join('')+'</ol></details></nav>':'';
+    $('#articleContent').innerHTML='<div class="article-head"><span class="num">အခန်း '+toMM(i+1)+'</span><h1>'+escapeHTML(c.title)+'</h1><p>'+escapeHTML(c.summary||'')+'</p></div>'+outline+'<img class="article-illustration" src="'+escapeHTML(c.image||'assets/mother-baby.svg')+'" alt="'+escapeHTML(c.imageAlt||'မိခင်နှင့်ကလေး ကျန်းမာရေးပညာပေးပုံ')+'">'+(c.intro?'<section class="article-section"><p>'+escapeHTML(c.intro)+'</p></section>':'')+sections.map((s,sectionIndex)=>'<section class="article-section" id="chapter-'+(i+1)+'-section-'+(sectionIndex+1)+'"><h2>'+escapeHTML(s.title)+'</h2>'+s.body.map(t=>t.startsWith('!')?'<div class="callout '+(t.startsWith('!!')?'warning':'')+'">'+escapeHTML(t.replace(/^!!?/,'').trim())+'</div>':'<p>'+escapeHTML(t)+'</p>').join('')+(s.list.length?'<ul>'+s.list.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>':'')+'</section>').join('')+'<section class="medical-note"><strong>ကျန်းမာရေးသတိပြုရန် — ဆေးဘက်ဆိုင်ရာ စိစစ်မှုအခြေအနေ</strong><p>ဤအကြောင်းအရာသည် အထွေထွေပညာပေးမူကြမ်းသာဖြစ်ပြီး မြန်မာနိုင်ငံရှိ သက်ဆိုင်ရာ ဆေးဘက်ကျွမ်းကျင်သူများ၏ အခန်းလိုက် စိစစ်အတည်ပြုမှု မပြီးသေးပါ။ တစ်ဦးချင်းရောဂါရှာဖွေခြင်း၊ ဆေးညွှန်းခြင်း သို့မဟုတ် ကုသမှုမဟုတ်ပါ။ ကိုယ်ဝန်၊ မိခင်နှင့်ကလေး၏ အခြေအနေအလိုက် ကျန်းမာရေးဝန်ထမ်း၏ အကြံဉာဏ်ကို ရယူပါ။ အရေးပေါ်လက္ခဏာရှိပါက မစောင့်ဘဲ အနီးဆုံး အရေးပေါ်ကုသမှုရယူပါ။</p><p><a href="https://github.com/kyawhtetcreative-studio/may-kalay/blob/main/MEDICAL_SOURCES.md" target="_blank" rel="noopener noreferrer">ကိုးကားရင်းမြစ်နှင့် ဆေးဘက်ဆိုင်ရာ စိစစ်မှုအခြေအနေ</a></p></section>'+(c.references?.length?'<section class="article-section references"><h2>ကိုးကားရင်းမြစ်များနှင့် ထပ်မံဖတ်ရှုရန်</h2><ol>'+c.references.map(([label,url])=>'<li><a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+'</a></li>').join('')+'</ol></section>':'')+'<div class="article-footer"><span>Kyaw Htet</span><span>kyawhtetcreative@gmail.com</span></div>';
     $('#prevChapter').disabled=i===0;$('#nextChapter').disabled=i===BOOK.length-1;
     updateReaderToolbar();
+    $('#chapterProgress').value=0;
+    $('#chapterProgress').setAttribute('aria-valuenow','0');
     nav.querySelectorAll('.chapter-link').forEach(a=>{
       const active=Number(a.dataset.i)===i;
       a.classList.toggle('active',active);
@@ -114,6 +121,41 @@
   $('#fontDecrease').addEventListener('click',()=>changeFont(-1));
   $('#fontIncrease').addEventListener('click',()=>changeFont(1));
   $('#printChapter').addEventListener('click',()=>window.print());
+  document.querySelectorAll('[data-reader-theme]').forEach(button=>button.addEventListener('click',()=>{
+    readerTheme=button.dataset.readerTheme;
+    persist(THEME_KEY,readerTheme);
+    updateReaderToolbar();
+  }));
+  $('#shareChapter').addEventListener('click',async()=>{
+    if(current<0)return;
+    const shareUrl=window.location.href.split('#')[0]+'#chapter-'+(current+1);
+    const shareData={title:'မေကလေး — '+BOOK[current].title,text:BOOK[current].summary||'မေကလေး ကျန်းမာရေးလမ်းညွှန်',url:shareUrl};
+    try{
+      if(navigator.share)await navigator.share(shareData);
+      else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareUrl);$('#shareChapter').textContent='လင့်ခ်ကူးယူပြီး ✓';}
+      else window.prompt('ဤအခန်း၏ လင့်ခ်ကို ကူးယူပါ',shareUrl);
+    }catch(error){
+      if(error?.name!=='AbortError'){
+        try{await navigator.clipboard.writeText(shareUrl);$('#shareChapter').textContent='လင့်ခ်ကူးယူပြီး ✓';}
+        catch{window.prompt('ဤအခန်း၏ လင့်ခ်ကို ကူးယူပါ',shareUrl);}
+      }
+    }
+  });
+  const scrollToTop=$('#scrollToTop');
+  const updateChapterProgress=()=>{
+    const content=$('#articleContent');
+    if(!content||reader.classList.contains('hidden'))return;
+    const rect=content.getBoundingClientRect();
+    const total=Math.max(1,rect.height-window.innerHeight);
+    const percent=Math.max(0,Math.min(100,Math.round(Math.max(0,-rect.top)/total*100)));
+    $('#chapterProgress').value=percent;
+    $('#chapterProgress').setAttribute('aria-valuenow',String(percent));
+    scrollToTop.hidden=window.scrollY<420;
+  };
+  window.addEventListener('scroll',updateChapterProgress,{passive:true});
+  window.addEventListener('resize',updateChapterProgress);
+  scrollToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
   $('#searchBtn').addEventListener('click',()=>{$('#searchInput').focus();window.scrollTo({top:document.querySelector('.content-area').offsetTop,behavior:'smooth'});});
   $('#menuBtn').addEventListener('click',()=>{
     const isOpen=$('#sidebar').classList.toggle('open');
