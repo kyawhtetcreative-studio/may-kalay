@@ -1,6 +1,6 @@
 ﻿# May Kalay — Medical Sources and Review Status
 
-Last source review: 8 December 2026
+Last source review: 10 December 2026
 
 ## Important review status
 
@@ -195,3 +195,48 @@ The consultation guide was extended with eight additional chapters focused only 
 - Service enquiries and polite expressions
 
 These are bilingual language templates for navigating a clinic or hospital. They do not explain diseases, medicines, tests, diagnoses or treatment. Existing medical-topic chapters remain as they were; this extension adds only non-medical communication content.
+
+
+## Emergency maternal and newborn warning guide (10 December 2026)
+
+A separate offline page, `emergency-warning.html`, summarizes urgent danger signs during pregnancy, after birth and in newborns/infants. The content is educational triage information only and directs readers to immediate in-person emergency assessment; it does not diagnose or provide treatment. It is not an exhaustive list. The Myanmar National Guidelines for Antenatal Care linked below are from 2018 and must be treated as historical national guidance, not proof of current protocols. CDC maternal warning signs are a supplementary international reference, not Myanmar policy. WHO newborn danger-sign and postnatal-care sources support the newborn and postpartum sections. Qualified Myanmar obstetric, midwifery and paediatric review remains outstanding.
+
+Sources:
+- Myanmar National Guidelines for Antenatal Care (2018): https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/MMR-MN-21-01-GUIDELINE-2018-eng-National-Guidelines-for-ANC.pdf
+- CDC, Urgent Maternal Warning Signs (15 May 2024): https://www.cdc.gov/hearher/maternal-warning-signs/
+- WHO, Newborn mortality and essential newborn care: https://www.who.int/news-room/fact-sheets/detail/newborn-mortality
+- WHO, Maternal and newborn care for a positive postnatal experience (2022): https://www.who.int/publications/i/item/9789240045989
+
+Editorial safety: do not wait for every listed symptom, do not self-diagnose, and do not start/stop medicines based on this page. Emergency care should not be delayed to read the guide.
+
+
+## Baby play and responsive caregiving guide (10 December 2026)
+
+The new offline page `baby-play-guide.html` provides non-clinical, age-banded examples of talking, singing, turn-taking, safe play and responsive caregiving from birth through 12 months. It intentionally contains no medicine names, dosages, treatment instructions, or diagnostic claims. Activities are examples, not developmental pass/fail requirements; caregivers should follow the infant's cues and supervise all play. The guide complements, rather than replaces, the existing 0–12 month growth and development chapter.
+
+Sources:
+- WHO, Promoting healthy growth and development: https://www.who.int/health-topics/child-health/promoting-healthy-growth-and-development
+- WHO, UNICEF and partners, Nurturing care for early childhood development (2018): https://www.who.int/publications/i/item/9789241514064
+- UNICEF, Care for Child Development: https://www.unicef.org/documents/care-child-development
+- CDC, Developmental milestones: https://www.cdc.gov/act-early/milestones/index.html
+
+Editorial note: These are general educational play ideas, not developmental screening or therapy. Myanmar child-health professional review remains outstanding.
+
+
+## Maternal mental wellbeing and family support guide (10 December 2026)
+
+The new offline page `maternal-wellbeing.html` provides non-diagnostic education about emotional wellbeing during pregnancy and after birth, family support, when to speak with a qualified health worker, and when urgent help is needed. It does not name or recommend medicines, doses, prescriptions, or treatment methods. It is not a screening tool or a substitute for assessment. Myanmar mental-health, obstetric, midwifery and maternal/child-health professional review remains outstanding.
+
+Sources:
+- WHO, Improving early childhood development: WHO guideline: https://www.who.int/publications/b/53575
+- WHO, Maternal and newborn care for a positive postnatal experience: https://www.who.int/publications/b/63299
+- WHO, Supporting women, parents and families for a positive postnatal experience: https://www.who.int/publications/i/item/9789240087125
+- WHO and UNICEF, Nurturing care for every newborn: thematic brief (12 February 2026): https://www.who.int/publications/i/item/9789240035201
+
+
+Update (11 December 2026): The maternal wellbeing guide now includes a section encouraging discussion of emotional wellbeing during routine antenatal and postnatal contacts. It explains that any validated screening should be used by trained health workers and linked to appropriate assessment and follow-up; a questionnaire alone is not a diagnosis. No self-screening quiz, medicine name, dose, prescription, or treatment instruction was added.
+
+Additional sources:
+- WHO, WHO recommendations on maternal health (2nd edition, 2025): https://www.who.int/publications/b/59332
+- WHO, Guide for integration of perinatal mental health in maternal and child health services (2022): https://www.who.int/publications/i/item/9789240057142
+- WHO, recommendations on screening for postpartum depression and anxiety: https://www.ncbi.nlm.nih.gov/books/NBK615641/table/part1.tab135/

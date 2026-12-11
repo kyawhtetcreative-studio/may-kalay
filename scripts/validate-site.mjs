@@ -134,11 +134,33 @@ if (!androidWorkflow.includes('medicine-guide.html')) errors.push('Android APK w
 if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/medicine-guide.html')) errors.push('Medicine guide must be listed in the public sitemap');
 if (!robotsTxt.includes('User-agent: *') || !robotsTxt.includes('Sitemap: https://kyawhtetcreative-studio.github.io/may-kalay/sitemap.xml')) errors.push('robots.txt is missing crawler access or sitemap declaration');
 if (!sitemapXml.includes('<urlset') || !sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/health-library.html') || !sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/hospital-directory.html')) errors.push('XML sitemap is missing required public pages');
-for (const [file, canonical] of [['index.html','https://kyawhtetcreative-studio.github.io/may-kalay/'],['health-library.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-library.html'],['medicine-guide.html','https://kyawhtetcreative-studio.github.io/may-kalay/medicine-guide.html'],['doctor-consultation.html','https://kyawhtetcreative-studio.github.io/may-kalay/doctor-consultation.html'],['hospital-directory.html','https://kyawhtetcreative-studio.github.io/may-kalay/hospital-directory.html'],['health-tools.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-tools.html'],['privacy-policy.html','https://kyawhtetcreative-studio.github.io/may-kalay/privacy-policy.html']]) {
+for (const [file, canonical] of [['baby-play-guide.html','https://kyawhtetcreative-studio.github.io/may-kalay/baby-play-guide.html'],['maternal-wellbeing.html','https://kyawhtetcreative-studio.github.io/may-kalay/maternal-wellbeing.html'],['emergency-warning.html','https://kyawhtetcreative-studio.github.io/may-kalay/emergency-warning.html'],['index.html','https://kyawhtetcreative-studio.github.io/may-kalay/'],['health-library.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-library.html'],['medicine-guide.html','https://kyawhtetcreative-studio.github.io/may-kalay/medicine-guide.html'],['doctor-consultation.html','https://kyawhtetcreative-studio.github.io/may-kalay/doctor-consultation.html'],['hospital-directory.html','https://kyawhtetcreative-studio.github.io/may-kalay/hospital-directory.html'],['health-tools.html','https://kyawhtetcreative-studio.github.io/may-kalay/health-tools.html'],['privacy-policy.html','https://kyawhtetcreative-studio.github.io/may-kalay/privacy-policy.html']]) {
   const page = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   if (!page.includes('<link rel="canonical" href="'+canonical+'">') || !page.includes('property="og:title"')) errors.push('Missing canonical or Open Graph metadata: '+file);
 }
 if (!html.includes('application/ld+json') || !html.includes('schema.org')) errors.push('Homepage structured data is missing');
+
+const emergencyPage = fs.existsSync('emergency-warning.html') ? fs.readFileSync('emergency-warning.html', 'utf8') : '';
+if (!emergencyPage.includes('အရေးပေါ်သတိပေးလက္ခဏာများ') || !emergencyPage.includes('ကိုယ်ဝန်ဆောင်စဉ်') || !emergencyPage.includes('မီးဖွားပြီးနောက်') || !emergencyPage.includes('မွေးကင်းစ')) errors.push('Emergency warning guide must cover pregnancy, postpartum and newborn danger signs');
+if (!readerHtml.includes('href="emergency-warning.html"')) errors.push('Homepage must link to the emergency warning guide');
+if (!sw.includes("'./emergency-warning.html'")) errors.push('Emergency warning guide must be precached for offline use');
+if (!emergencyPage.includes('<link rel="canonical" href="https://kyawhtetcreative-studio.github.io/may-kalay/emergency-warning.html">') || !emergencyPage.includes('property="og:title"')) errors.push('Emergency guide must include canonical and Open Graph metadata');
+if (!fs.readFileSync('.github/workflows/android-apk.yml', 'utf8').includes('emergency-warning.html')) errors.push('Emergency guide must be packaged in Android APK');
+if (!fs.readFileSync('sitemap.xml', 'utf8').includes('https://kyawhtetcreative-studio.github.io/may-kalay/emergency-warning.html')) errors.push('Emergency guide must be listed in sitemap');
+const playGuide = fs.existsSync('baby-play-guide.html') ? fs.readFileSync('baby-play-guide.html', 'utf8') : '';
+if (!playGuide.includes('မွေးစ – ၃ လ') || !playGuide.includes('၄ – ၆ လ') || !playGuide.includes('၇ – ၉ လ') || !playGuide.includes('၁၀ – ၁၂ လ')) errors.push('Baby play guide must cover all four first-year age bands');
+if (!readerHtml.includes('href="baby-play-guide.html"')) errors.push('Homepage must link to the baby play guide');
+if (!sw.includes("'./baby-play-guide.html'")) errors.push('Baby play guide must be precached for offline use');
+if (!fs.readFileSync('.github/workflows/android-apk.yml', 'utf8').includes('baby-play-guide.html')) errors.push('Baby play guide must be packaged in Android APK');
+if (!fs.readFileSync('sitemap.xml', 'utf8').includes('https://kyawhtetcreative-studio.github.io/may-kalay/baby-play-guide.html')) errors.push('Baby play guide must be listed in sitemap');
+const wellbeingPage = fs.existsSync('maternal-wellbeing.html') ? fs.readFileSync('maternal-wellbeing.html', 'utf8') : '';
+if (!wellbeingPage.includes('မိခင်၏ စိတ်ပိုင်းဆိုင်ရာ ကျန်းမာရေး') || !wellbeingPage.includes('မိသားစုဝင်များက ဘယ်လိုကူညီနိုင်သလဲ') || !wellbeingPage.includes('အရေးပေါ်အကူအညီ ချက်ချင်းရယူရန်') || !wellbeingPage.includes('ပုံမှန်ကျန်းမာရေးချိန်းဆိုမှုတိုင်းတွင် စိတ်ခံစားမှုကိုလည်း ပြောပြပါ')) errors.push('Maternal wellbeing guide must cover emotional health, family support, routine check-ins and urgent help');
+if (!wellbeingPage.includes('9789240057142') || !wellbeingPage.includes('publications/b/59332')) errors.push('Maternal wellbeing guide must cite current WHO perinatal mental health and maternal health guidance');
+if (!readerHtml.includes('href="maternal-wellbeing.html"')) errors.push('Homepage must link to the maternal wellbeing guide');
+if (!sw.includes("'./maternal-wellbeing.html'")) errors.push('Maternal wellbeing guide must be precached for offline use');
+if (!androidWorkflow.includes('maternal-wellbeing.html')) errors.push('Maternal wellbeing guide must be packaged in Android APK');
+if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/maternal-wellbeing.html')) errors.push('Maternal wellbeing guide must be listed in sitemap');
+if (!wellbeingPage.includes('WHO') || !wellbeingPage.includes('kyawhtetcreative-studio.github.io/may-kalay/maternal-wellbeing.html')) errors.push('Maternal wellbeing guide must include source attribution and canonical URL');
 
 if (errors.length) {
   console.error('May Kalay validation failed:');
