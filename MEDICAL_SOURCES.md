@@ -338,3 +338,13 @@ Myanmar Health Cluster's March 2026 bulletin reported skin-infection concerns, i
 - WHO Myanmar public-health situation analysis (9 March 2026): https://www.who.int/southeastasia/internal-publications-detail/mmrphsa00109032026
 
 The five entries contain public education, prevention, warning signs and care-seeking guidance only. They do not add medicine names, doses, prescriptions or treatment regimens. Snakebite content explicitly warns against cutting, sucking, tight binding, ice and unverified substances, and emphasizes urgent hospital assessment. Qualified Myanmar clinician and public-health review remains outstanding.
+
+
+## Further vaccine-preventable and skin-infection topics (11 December 2026)
+
+Three additional guides bring the curated library to 43 entries:
+- Pertussis (whooping cough) — respiratory hygiene, protecting newborns, vaccine-record review and urgent infant breathing warning signs: https://www.who.int/health-topics/pertussis and https://www.cdc.gov.au/diseases/whooping-cough-pertussis
+- Tetanus — wound-contamination prevention, maternal/newborn hygiene, vaccine-record review and urgent muscle-spasm warning signs: https://www.who.int/news-room/fact-sheets/detail/tetanus
+- Impetigo — hand and linen hygiene, reducing contact transmission, recognizing characteristic sores and care-seeking signs: https://www.health.nsw.gov.au/Infectious/factsheets/Pages/impetigo.aspx and WHO's common skin disease classification: https://cdn.who.int/media/docs/default-source/ntds/skin-ntds/common-skin-diseases-for-managemen-or-referral-at-primary-health-care-level.pdf
+
+Vaccine guidance is limited to checking the current Myanmar schedule with a qualified health worker; no age-specific schedule or product is prescribed. These entries do not contain medicine names, doses, prescriptions or treatment regimens. Myanmar clinical/public-health review remains outstanding.
