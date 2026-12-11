@@ -162,6 +162,37 @@ if (!androidWorkflow.includes('maternal-wellbeing.html')) errors.push('Maternal 
 if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/maternal-wellbeing.html')) errors.push('Maternal wellbeing guide must be listed in sitemap');
 if (!wellbeingPage.includes('WHO') || !wellbeingPage.includes('kyawhtetcreative-studio.github.io/may-kalay/maternal-wellbeing.html')) errors.push('Maternal wellbeing guide must include source attribution and canonical URL');
 
+
+const diseasePage = fs.existsSync('disease-prevention.html') ? fs.readFileSync('disease-prevention.html', 'utf8') : '';
+const diseaseData = fs.existsSync('disease-prevention.js') ? fs.readFileSync('disease-prevention.js', 'utf8') : '';
+const diseaseEntries = (diseaseData.match(/category:/g) || []).length;
+if (diseaseEntries < 43) errors.push(`Disease prevention library must contain at least 43 disease topics, found ${diseaseEntries}`);
+for (const topic of ['ကိုယ်အလေးချိန်ပိုခြင်းနှင့် အဝလွန်ခြင်း','ဝက်ရူးပြန်ရောဂါနှင့် တက်ခြင်း','မျက်စိနှင့် အမြင်အာရုံပြဿနာများ','နားနှင့် အကြားအာရုံပြဿနာများ','အပူဒဏ်နှင့် အပူလွန်ကဲခြင်း','အစားအစာမှတစ်ဆင့် ကူးစက်သောရောဂါများ','ကာလဝမ်းရောဂါ (Cholera)','တိုက်ဖွိုက်အဖျား (Typhoid)','ချီကွန်ဂွန်ညာ (Chikungunya)','ဂျပန်ဦးနှောက်ရောင်ရောဂါ (Japanese encephalitis)','လက်ပ်တိုစပိုင်ရိုးစစ် (Leptospirosis)','အနာကြီးရောဂါ (Leprosy / Hansen disease)','ခြင်မှကူးစက်သော ဆင်ခြေထောက်ရောဂါ (Lymphatic filariasis)','ပိုလီယို (Poliomyelitis)','ကမျဉ်းနီကောင်ကိုက်ရာမှ ကူးစက်သော Scrub typhus','လိရှ်မေးနီးယားရောဂါ (Leishmaniasis)','အဆုတ်ရောင်ရောဂါ (Pneumonia)','ဆုံဆို့နာ (Diphtheria)','ဝဲယားနာ (Scabies)','အရေပြားမှိုရောဂါ (Ringworm / Tinea)','မြွေကိုက်ခံရခြင်း (Snakebite)','ကြက်ညှာချောင်းဆိုး (Pertussis)','မေးခိုင်ရောဂါ (Tetanus)','အရေပြားပြည်ဖုကူးစက်ရောဂါ (Impetigo)']) {
+  if (!diseaseData.includes(topic)) errors.push('Disease library is missing topic: '+topic);
+}
+for (const term of ['ဆောင်ရန် / ကာကွယ်ရန်','ရှောင်ရန်','သတိပြုရန် လက္ခဏာများ','ဘယ်အချိန် ကျန်းမာရေးအကူအညီယူမလဲ']) {
+  if (!diseasePage.includes(term)) errors.push('Disease guide is missing section: '+term);
+}
+if (!diseasePage.includes('disease-prevention.js') || !diseasePage.includes('DISEASE_GUIDES')) errors.push('Disease guide data module is not connected');
+if (!readerHtml.includes('href="disease-prevention.html"')) errors.push('Homepage must link to the disease prevention guide');
+if (!fs.readFileSync('health-library.html','utf8').includes('href="disease-prevention.html"')) errors.push('Health library must link to the disease prevention guide');
+if (!sw.includes("'./disease-prevention.html'") || !sw.includes("'./disease-prevention.js'")) errors.push('Disease guide page and data must be precached for offline use');
+if (!androidWorkflow.includes('disease-prevention.html') || !androidWorkflow.includes('disease-prevention.js')) errors.push('Disease guide must be packaged in Android APK');
+if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/disease-prevention.html')) errors.push('Disease guide must be listed in sitemap');
+if (!diseasePage.includes('အရေးပေါ်ကျန်းမာရေးအကူအညီယူပါ') || !diseasePage.includes('ဤစာမျက်နှာသည် အများပြည်သူအတွက် ပညာပေးအချက်အလက်သာဖြစ်သည်')) errors.push('Disease guide must show safety and emergency disclaimers');
+
+const lifestylePage = fs.existsSync('lifestyle-guide.html') ? fs.readFileSync('lifestyle-guide.html', 'utf8') : '';
+const lifestyleScript = fs.existsSync('lifestyle-guide.js') ? fs.readFileSync('lifestyle-guide.js', 'utf8') : '';
+if (!lifestylePage.includes('ကျန်းမာသော နေထိုင်မှုပုံစံ') || !lifestylePage.includes('ယနေ့ လုပ်ဆောင်ချက်များ')) errors.push('Lifestyle guide is missing its main title or daily checklist');
+if (!lifestyleScript.includes('may-kalay-lifestyle-checklist-v1') || !lifestyleScript.includes('localStorage')) errors.push('Lifestyle checklist must use its own local-only storage key');
+if (!lifestyleScript.includes('habits.length') || !lifestylePage.includes('အရေးကြီးသော သတိပြုရန်')) errors.push('Lifestyle guide must include checklist progress and safety disclaimer');
+if (!html.includes('href="lifestyle-guide.html"')) errors.push('Homepage must link to the lifestyle guide');
+if (!fs.readFileSync('health-library.html','utf8').includes('href="lifestyle-guide.html"')) errors.push('Health library must link to the lifestyle guide');
+if (!sw.includes("'./lifestyle-guide.html'") || !sw.includes("'./lifestyle-guide.js'")) errors.push('Lifestyle guide and script must be precached for offline use');
+if (!androidWorkflow.includes('lifestyle-guide.html') || !androidWorkflow.includes('lifestyle-guide.js')) errors.push('Lifestyle guide must be packaged in Android APK');
+if (!sitemapXml.includes('https://kyawhtetcreative-studio.github.io/may-kalay/lifestyle-guide.html')) errors.push('Lifestyle guide must be listed in sitemap');
+if (!lifestylePage.includes('WHO — Self-care') || !lifestylePage.includes('WHO Myanmar')) errors.push('Lifestyle guide must cite WHO and WHO Myanmar sources');
+
 if (errors.length) {
   console.error('May Kalay validation failed:');
   for (const error of errors) console.error(`- ${error}`);

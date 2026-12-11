@@ -240,3 +240,111 @@ Additional sources:
 - WHO, WHO recommendations on maternal health (2nd edition, 2025): https://www.who.int/publications/b/59332
 - WHO, Guide for integration of perinatal mental health in maternal and child health services (2022): https://www.who.int/publications/i/item/9789240057142
 - WHO, recommendations on screening for postpartum depression and anxiety: https://www.ncbi.nlm.nih.gov/books/NBK615641/table/part1.tab135/
+
+
+## Disease prevention and do/avoid library (11 December 2026)
+
+A new offline page, `disease-prevention.html`, adds 19 concise topic guides organized by communicable disease, noncommunicable disease and other health conditions. Topics include hypertension, cardiovascular disease, stroke, diabetes, chronic respiratory disease, dengue, malaria, diarrhoeal disease/cholera, tuberculosis, influenza/COVID-19, hepatitis, HIV/STIs, rabies, measles, kidney/urinary health, anaemia, mental health, cancer and oral health. Each entry separates prevention/actions, things to avoid, possible warning signs and when to seek health care. This is a selective public-education library, not an exhaustive disease catalogue, diagnostic tool, individualized screening schedule or treatment guide.
+
+The page is searchable, filterable by category, printable, and included in the offline service-worker cache and Android package. No medication names, doses, prescriptions or treatment methods are included. Symptom lists are not diagnostic; emergency symptoms require urgent in-person assessment.
+
+Primary references:
+- WHO Myanmar, Health topics: https://www.who.int/myanmar/health-topics
+- WHO Myanmar, Communicable disease surveillance country report (published 7 August 2026): https://www.who.int/publications/i/item/9789290222552
+- WHO, Noncommunicable diseases (updated 8 December 2026): https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases
+- WHO, Cardiovascular diseases: https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)
+- WHO, Hypertension: https://www.who.int/news-room/fact-sheets/detail/hypertension
+- WHO, Stroke: https://www.who.int/news-room/fact-sheets/detail/stroke
+- WHO, Diabetes: https://www.who.int/news-room/fact-sheets/detail/diabetes
+- WHO, Dengue and severe dengue: https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+- WHO, Malaria: https://www.who.int/news-room/fact-sheets/detail/malaria
+- WHO, Diarrhoeal disease: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
+- WHO, Cholera: https://www.who.int/news-room/fact-sheets/detail/cholera
+- WHO, Tuberculosis: https://www.who.int/news-room/fact-sheets/detail/tuberculosis
+- WHO, HIV/AIDS: https://www.who.int/news-room/fact-sheets/detail/hiv-aids
+- WHO, Rabies: https://www.who.int/news-room/fact-sheets/detail/rabies
+- WHO, Measles: https://www.who.int/news-room/fact-sheets/detail/measles
+- WHO, Cancer: https://www.who.int/news-room/fact-sheets/detail/cancer
+- WHO, Oral health: https://www.who.int/news-room/fact-sheets/detail/oral-health
+- WHO, Mental health: https://www.who.int/health-topics/mental-health
+
+Editorial limitations: Disease risks, local outbreaks, screening policies, vaccination schedules and referral pathways change over time and differ by age, pregnancy, disability, geography and medical history. The Myanmar-specific sources are used for topic relevance, but all individual entries still require review by qualified Myanmar clinicians and public-health professionals before being treated as locally approved guidance. The guide should be periodically updated against current Ministry of Health and WHO Myanmar material.
+
+
+## Additional prevention topics added (11 December 2026)
+
+The disease library now contains 33 topic entries, adding:
+- Obesity and overweight — WHO fact sheet (7 October 2026): https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight/
+- Epilepsy and seizure safety — WHO fact sheet: https://www.who.int/news-room/fact-sheets/detail/epilepsy/
+- Eye and vision health — WHO fact sheet (10 February 2026): https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment/
+- Ear and hearing health — WHO fact sheet (3 March 2026): https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss
+- Heat illness and heatstroke warning signs — WHO fact sheet (31 July 2026): https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health
+- Foodborne illness and food safety — WHO fact sheet: https://www.who.int/news-room/fact-sheets/detail/food-safety
+
+The seizure topic contains only basic scene-safety first aid (protect from nearby hazards, do not restrain, do not put objects or liquids in the mouth, and identify emergency referral signs). It does not teach diagnosis or treatment. The heat topic avoids a universal water-volume target and explicitly notes that people with clinician-directed fluid restrictions must follow their individual advice. The obesity topic uses non-stigmatizing language. All topics remain educational, not diagnostic or treatment guidance, and require local clinical review.
+
+
+## Healthy lifestyle and daily self-care guide (11 December 2026)
+
+The separate `lifestyle-guide.html` page provides general, non-prescriptive education on balanced diet, movement, sleep, mental well-being, tobacco/vape smoke avoidance, hygiene and food safety, sensory health, and everyday safety. The daily habit checklist stores only the user's ticked habits for the current date in a separate browser-local key; it does not collect diagnoses, symptoms, medicines or health records. No medication names, doses, prescriptions or treatment methods are included.
+
+Primary references:
+- WHO, Self-care for health and well-being (3 June 2026): https://www.who.int/news-room/fact-sheets/detail/self-care-health-interventions
+- WHO, Healthy diet (26 January 2026): https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+- WHO, Physical activity (4 November 2026): https://www.who.int/en/news-room/fact-sheets/detail/physical-activity
+- WHO Myanmar, Health topics: https://www.who.int/myanmar/health-topics
+
+These are population-level health-promotion resources, not individual treatment instructions. Activity, nutrition, sleep, vaccination and screening decisions must be adapted to age, disability, pregnancy, chronic conditions, local availability and current Myanmar guidance. Myanmar clinical/public-health review remains outstanding.
+
+
+## Additional Myanmar-relevant disease topics (11 December 2026)
+
+Eight additional guides were added after reviewing WHO Myanmar's communicable-disease surveillance country report (7 August 2026), WHO Myanmar activities and disease-specific WHO references. The new entries are:
+- Cholera — safe water, sanitation, hand hygiene, food safety and urgent dehydration warning signs: https://www.who.int/news-room/fact-sheets/detail/cholera
+- Typhoid — safe drinking water, sanitation, food hygiene and locally advised immunization: https://www.who.int/news-room/fact-sheets/detail/typhoid/
+- Chikungunya — daytime mosquito-bite prevention and standing-water reduction: https://www.who.int/news-room/fact-sheets/detail/chikungunya
+- Japanese encephalitis — mosquito-bite prevention and discussion of local immunization guidance: https://www.who.int/news-room/fact-sheets/detail/japanese-encephalitis
+- Leptospirosis — avoiding floodwater/contaminated mud, protecting cuts and prompt assessment after exposure: https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html
+- Leprosy (Hansen disease) — recognizing sensory loss and skin/nerve changes, early assessment and stigma reduction: https://www.who.int/news-room/fact-sheets/detail/leprosy
+- Lymphatic filariasis — mosquito-bite prevention, swelling awareness and non-stigmatizing care: https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis/
+- Poliomyelitis — routine immunization completion, hygiene and urgent recognition of sudden limb weakness: https://www.who.int/news-room/fact-sheets/detail/poliomyelitis and WHO Myanmar's local-language prevention note: https://cdn.who.int/media/docs/default-source/searo/myanmar/preventing-polio-%28english%29.pdf
+
+The new topics contain only prevention, things to avoid, possible warning signs and care-seeking advice. They do not include medicine names, doses, prescriptions or treatment methods. Vaccine references are intentionally framed as a prompt to check the current Myanmar schedule with a qualified health worker; no age-specific schedule or vaccine product is prescribed here. Leptospirosis guidance is limited to avoiding contaminated water/mud and reducing exposure; it does not include prophylaxis or medication advice. The disease library now contains 33 curated topics and is not claimed to cover every disease.
+
+Myanmar clinical and public-health review remains outstanding. Surveillance relevance does not mean an outbreak is currently occurring in every location; outbreak status must be checked against dated official updates.
+
+
+## Additional vector-borne and neglected tropical disease topics (11 December 2026)
+
+Two further guides bring the curated library to 35 topics:
+- Scrub typhus — prevention of chigger exposure, protective clothing in brush/field environments, warning signs and early assessment. Myanmar-language Ministry of Health (NUG) information and CDC prevention guidance were used; no medication or treatment details are included: https://moh.nugmyanmar.org/my/scrub-typhus/ and https://www.cdc.gov/typhus/about/scrub.html
+- Leishmaniasis — sandfly-bite prevention, persistent skin lesion awareness and referral signs: https://www.who.int/en/news-room/fact-sheets/detail/leishmaniasis and https://www.who.int/news-room/questions-and-answers/item/leishmaniasis
+
+These topics are included because WHO Myanmar's communicable-disease surveillance country report lists leishmaniasis and scrub typhus among diseases included in the national surveillance assessment: https://www.who.int/publications/i/item/9789290222552. This does not imply a current outbreak in every area. Local epidemiology and clinical referral information require Myanmar professional review.
+
+
+## Additional Myanmar-relevant infection and emergency topics (11 December 2026)
+
+Five guides extend the curated disease and urgent-condition library from 35 to 40 entries:
+- Pneumonia — respiratory hygiene, clean indoor air, locally advised immunization discussion and urgent breathing warning signs: https://www.who.int/health-topics/pneumonia/
+- Diphtheria — vaccine-record review against the current Myanmar schedule, respiratory hygiene and urgent throat/breathing warning signs: https://www.who.int/en/news-room/fact-sheets/detail/diphtheria
+- Scabies — close-contact prevention, personal-item and bedding hygiene, recognition of night-time itch and secondary skin infection: https://www.who.int/news-room/fact-sheets/detail/scabies and WHO's 2026 control guide: https://www.who.int/publications/i/item/9789240119505
+- Ringworm (tinea) — skin hygiene, avoiding shared towels/combs, prevention in communal wet areas and referral signs: https://www.who.int/news-room/fact-sheets/detail/ringworm-%28tinea%29
+- Snakebite envenoming — environmental and footwear prevention, urgent referral and warnings against harmful folk first-aid practices: https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming
+
+Myanmar Health Cluster's March 2026 bulletin reported skin-infection concerns, including scabies and fungal infections, in multiple townships; WHO's Myanmar surveillance report and 2026 health context support continued attention to respiratory infection prevention. These sources indicate public-health relevance, not a claim that every disease is currently spreading in every township:
+- Myanmar Health Cluster Bulletin, March 2026: https://myanmar.un.org/sites/default/files/2026-04/Myanmar%20Health%20Cluster%20Bulletin_March2026.pdf
+- WHO Myanmar communicable-disease surveillance country report (7 August 2026): https://www.who.int/southeastasia/publications/i/item/9789290222552
+- WHO Myanmar public-health situation analysis (9 March 2026): https://www.who.int/southeastasia/internal-publications-detail/mmrphsa00109032026
+
+The five entries contain public education, prevention, warning signs and care-seeking guidance only. They do not add medicine names, doses, prescriptions or treatment regimens. Snakebite content explicitly warns against cutting, sucking, tight binding, ice and unverified substances, and emphasizes urgent hospital assessment. Qualified Myanmar clinician and public-health review remains outstanding.
+
+
+## Further vaccine-preventable and skin-infection topics (11 December 2026)
+
+Three additional guides bring the curated library to 43 entries:
+- Pertussis (whooping cough) — respiratory hygiene, protecting newborns, vaccine-record review and urgent infant breathing warning signs: https://www.who.int/health-topics/pertussis and https://www.cdc.gov.au/diseases/whooping-cough-pertussis
+- Tetanus — wound-contamination prevention, maternal/newborn hygiene, vaccine-record review and urgent muscle-spasm warning signs: https://www.who.int/news-room/fact-sheets/detail/tetanus
+- Impetigo — hand and linen hygiene, reducing contact transmission, recognizing characteristic sores and care-seeking signs: https://www.health.nsw.gov.au/Infectious/factsheets/Pages/impetigo.aspx and WHO's common skin disease classification: https://cdn.who.int/media/docs/default-source/ntds/skin-ntds/common-skin-diseases-for-managemen-or-referral-at-primary-health-care-level.pdf
+
+Vaccine guidance is limited to checking the current Myanmar schedule with a qualified health worker; no age-specific schedule or product is prescribed. These entries do not contain medicine names, doses, prescriptions or treatment regimens. Myanmar clinical/public-health review remains outstanding.
