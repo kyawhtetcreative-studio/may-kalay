@@ -321,3 +321,20 @@ Two further guides bring the curated library to 35 topics:
 - Leishmaniasis — sandfly-bite prevention, persistent skin lesion awareness and referral signs: https://www.who.int/en/news-room/fact-sheets/detail/leishmaniasis and https://www.who.int/news-room/questions-and-answers/item/leishmaniasis
 
 These topics are included because WHO Myanmar's communicable-disease surveillance country report lists leishmaniasis and scrub typhus among diseases included in the national surveillance assessment: https://www.who.int/publications/i/item/9789290222552. This does not imply a current outbreak in every area. Local epidemiology and clinical referral information require Myanmar professional review.
+
+
+## Additional Myanmar-relevant infection and emergency topics (11 December 2026)
+
+Five guides extend the curated disease and urgent-condition library from 35 to 40 entries:
+- Pneumonia — respiratory hygiene, clean indoor air, locally advised immunization discussion and urgent breathing warning signs: https://www.who.int/health-topics/pneumonia/
+- Diphtheria — vaccine-record review against the current Myanmar schedule, respiratory hygiene and urgent throat/breathing warning signs: https://www.who.int/en/news-room/fact-sheets/detail/diphtheria
+- Scabies — close-contact prevention, personal-item and bedding hygiene, recognition of night-time itch and secondary skin infection: https://www.who.int/news-room/fact-sheets/detail/scabies and WHO's 2026 control guide: https://www.who.int/publications/i/item/9789240119505
+- Ringworm (tinea) — skin hygiene, avoiding shared towels/combs, prevention in communal wet areas and referral signs: https://www.who.int/news-room/fact-sheets/detail/ringworm-%28tinea%29
+- Snakebite envenoming — environmental and footwear prevention, urgent referral and warnings against harmful folk first-aid practices: https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming
+
+Myanmar Health Cluster's March 2026 bulletin reported skin-infection concerns, including scabies and fungal infections, in multiple townships; WHO's Myanmar surveillance report and 2026 health context support continued attention to respiratory infection prevention. These sources indicate public-health relevance, not a claim that every disease is currently spreading in every township:
+- Myanmar Health Cluster Bulletin, March 2026: https://myanmar.un.org/sites/default/files/2026-04/Myanmar%20Health%20Cluster%20Bulletin_March2026.pdf
+- WHO Myanmar communicable-disease surveillance country report (7 August 2026): https://www.who.int/southeastasia/publications/i/item/9789290222552
+- WHO Myanmar public-health situation analysis (9 March 2026): https://www.who.int/southeastasia/internal-publications-detail/mmrphsa00109032026
+
+The five entries contain public education, prevention, warning signs and care-seeking guidance only. They do not add medicine names, doses, prescriptions or treatment regimens. Snakebite content explicitly warns against cutting, sucking, tight binding, ice and unverified substances, and emphasizes urgent hospital assessment. Qualified Myanmar clinician and public-health review remains outstanding.
