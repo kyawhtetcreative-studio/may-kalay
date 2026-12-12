@@ -271,3 +271,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #89a7
  #articleContent[data-reader-theme="dark"],#articleContent[data-reader-theme="sepia"]{background:white!important;color:black!important}
  #articleContent[data-reader-theme="dark"] *{color:black!important;background:white!important}
 }
+
+
+/* Keep the reading view focused: hide landing-page panels while an article is open. */
+.main.reader-mode > :not(#reader){display:none!important}
