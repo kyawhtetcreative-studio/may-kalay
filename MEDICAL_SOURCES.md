@@ -1,6 +1,6 @@
 ﻿# May Kalay — Medical Sources and Review Status
 
-Last source review: 10 December 2026
+Last reference-list update: 12 December 2026 (this is a source-index update, not a clinical review of app content)
 
 ## Important review status
 
@@ -348,3 +348,21 @@ Three additional guides bring the curated library to 43 entries:
 - Impetigo — hand and linen hygiene, reducing contact transmission, recognizing characteristic sores and care-seeking signs: https://www.health.nsw.gov.au/Infectious/factsheets/Pages/impetigo.aspx and WHO's common skin disease classification: https://cdn.who.int/media/docs/default-source/ntds/skin-ntds/common-skin-diseases-for-managemen-or-referral-at-primary-health-care-level.pdf
 
 Vaccine guidance is limited to checking the current Myanmar schedule with a qualified health worker; no age-specific schedule or product is prescribed. These entries do not contain medicine names, doses, prescriptions or treatment regimens. Myanmar clinical/public-health review remains outstanding.
+
+## Reference-list update (12 December 2026)
+
+The following WHO publications were checked and added as higher-level, consolidated references for future chapter-by-chapter clinical review. Their publication does **not** mean the app has been clinically reviewed, and they do not establish Myanmar-specific protocols by themselves:
+
+- WHO, *WHO recommendations on maternal health: guidelines approved by the WHO Guidelines Review Committee*, 2nd edition (2025): https://www.ncbi.nlm.nih.gov/books/NBK615644/
+  - Consolidated recommendations covering antenatal care, intrapartum care and caesarean section, postnatal care, breastfeeding, prevention of maternal complications, and management of complications during pregnancy, childbirth and the postnatal period. Use this to cross-check relevant chapters; local protocols and clinician judgement remain necessary.
+- WHO, *Toolkit for adaptation of the WHO recommendations for a positive pregnancy and postnatal experience* (9 May 2025): https://www.who.int/publications/i/item/9789240105164
+  - Supports country-specific adaptation of WHO antenatal and postnatal recommendations. It reinforces that international guidance must be adapted to the local health system rather than presented as Myanmar policy without confirmation.
+- WHO, *Comparative analysis of the national immunization programmes in select ASEAN and SAARC countries* (2025): https://iris.who.int/bitstream/handle/10665/380387/9789290620785-eng.pdf?sequence=1
+  - The Myanmar schedule table is explicitly dated October 2024. It is a historical reference only and must not be displayed as the confirmed current 2026 schedule.
+
+### Findings and limits of this update
+
+- The source search did not establish an authoritative, publicly accessible 2026 Myanmar routine childhood immunization schedule. Keep the existing instruction to follow the child's current vaccination card and confirm with a local health facility; do not add a guessed schedule.
+- The Myanmar National Strategic Plan for SRMNCAH (2021-2025) is a previous planning-period document, not evidence of current 2026 clinical protocols.
+- This update changes references and editorial status wording only. It does not alter health advice, medicine information, emergency thresholds, vaccine timings, user records, chapters, images or app functionality.
+- Required before clinical publication: qualified Myanmar obstetric, midwifery, paediatric, nutrition, pharmacy and mental-health professionals must review the relevant content, document scope/date/credentials with permission, and identify any corrections. This review has not yet occurred.
