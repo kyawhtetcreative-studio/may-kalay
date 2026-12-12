@@ -1,4 +1,4 @@
-﻿# May Kalay — Medical Sources and Review Status
+# May Kalay — Medical Sources and Review Status
 
 Last reference-list update: 12 December 2026 (this is a source-index update, not a clinical review of app content)
 
@@ -22,6 +22,9 @@ Do not use this book to diagnose illness, prescribe medicines, change prescribed
   - Consult current national guidance and qualified clinicians for local implementation.
 
 ## Myanmar immunization schedule caution
+Current global reference (not a Myanmar national schedule):
+- WHO, *Table 2: Summary of WHO Position Papers - Recommended Routine Immunizations for Children* (updated December 2025): https://cdn.who.int/media/docs/default-source/immunization/immunization_schedules/immunization-summary-table-2.pdf
+  - This is a global summary of WHO vaccine position-paper recommendations and schedule options. It is **not** a country-specific Myanmar EPI schedule, does not confirm local vaccine availability, and must not be used to create or infer a Myanmar child's dose dates. Continue to follow the child's current vaccination card and confirm any missed or catch-up doses with a qualified local health worker.
 
 Some chapter material refers to a WHO Myanmar immunization schedule snapshot from 2023/October 2024. This is **historical reference material, not confirmation of the current 2026 national schedule**. Vaccine availability, timing and catch-up recommendations can change. Parents and caregivers must follow the child's current vaccination card and confirm the applicable schedule with a local health centre or qualified health worker. Do not delay or omit a vaccine based on this educational app.
 
