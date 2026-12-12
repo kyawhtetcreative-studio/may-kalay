@@ -72,7 +72,7 @@
     current=i;
     readingState.last=i;persist(READING_KEY,readingState);renderPersonalReading();
     const c=BOOK[i];
-    home.classList.add('hidden');area.classList.add('hidden');reader.classList.remove('hidden');
+    home.classList.add('hidden');area.classList.add('hidden');home.parentElement.classList.add('reader-mode');reader.classList.remove('hidden');
     const sections=c.sections;
     const outline=sections.length?'<nav class="chapter-outline" aria-label="အခန်းတွင်း မာတိကာ"><details><summary>ဤအခန်း၏ မာတိကာကို ကြည့်ရန် ('+toMM(sections.length)+' ပိုင်း)</summary><ol>'+sections.map((s,j)=>'<li><a href="#chapter-'+(i+1)+'-section-'+(j+1)+'">'+escapeHTML(s.title)+'</a></li>').join('')+'</ol></details></nav>':'';
     $('#articleContent').innerHTML='<div class="article-head"><span class="num">အခန်း '+toMM(i+1)+'</span><h1>'+escapeHTML(c.title)+'</h1><p>'+escapeHTML(c.summary||'')+'</p></div>'+outline+'<img class="article-illustration" src="'+escapeHTML(c.image||'assets/mother-baby.svg')+'" alt="'+escapeHTML(c.imageAlt||'မိခင်နှင့်ကလေး ကျန်းမာရေးပညာပေးပုံ')+'">'+(c.intro?'<section class="article-section"><p>'+escapeHTML(c.intro)+'</p></section>':'')+sections.map((s,sectionIndex)=>'<section class="article-section" id="chapter-'+(i+1)+'-section-'+(sectionIndex+1)+'"><h2>'+escapeHTML(s.title)+'</h2>'+s.body.map(t=>t.startsWith('!')?'<div class="callout '+(t.startsWith('!!')?'warning':'')+'">'+escapeHTML(t.replace(/^!!?/,'').trim())+'</div>':'<p>'+escapeHTML(t)+'</p>').join('')+(s.list.length?'<ul>'+s.list.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul>':'')+'</section>').join('')+'<section class="medical-note"><strong>ကျန်းမာရေးသတိပြုရန် — ဆေးဘက်ဆိုင်ရာ စိစစ်မှုအခြေအနေ</strong><p>ဤအကြောင်းအရာသည် အထွေထွေပညာပေးမူကြမ်းသာဖြစ်ပြီး မြန်မာနိုင်ငံရှိ သက်ဆိုင်ရာ ဆေးဘက်ကျွမ်းကျင်သူများ၏ အခန်းလိုက် စိစစ်အတည်ပြုမှု မပြီးသေးပါ။ တစ်ဦးချင်းရောဂါရှာဖွေခြင်း၊ ဆေးညွှန်းခြင်း သို့မဟုတ် ကုသမှုမဟုတ်ပါ။ ကိုယ်ဝန်၊ မိခင်နှင့်ကလေး၏ အခြေအနေအလိုက် ကျန်းမာရေးဝန်ထမ်း၏ အကြံဉာဏ်ကို ရယူပါ။ အရေးပေါ်လက္ခဏာရှိပါက မစောင့်ဘဲ အနီးဆုံး အရေးပေါ်ကုသမှုရယူပါ။</p><p><a href="https://github.com/kyawhtetcreative-studio/may-kalay/blob/main/MEDICAL_SOURCES.md" target="_blank" rel="noopener noreferrer">ကိုးကားရင်းမြစ်နှင့် ဆေးဘက်ဆိုင်ရာ စိစစ်မှုအခြေအနေ</a></p></section>'+(c.references?.length?'<section class="article-section references"><h2>ကိုးကားရင်းမြစ်များနှင့် ထပ်မံဖတ်ရှုရန်</h2><ol>'+c.references.map(([label,url])=>'<li><a href="'+escapeHTML(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(label)+'</a></li>').join('')+'</ol></section>':'')+'<div class="article-footer"><span>Kyaw Htet</span><span>kyawhtetcreative@gmail.com</span></div>';
@@ -90,7 +90,7 @@
     window.scrollTo(0,0);$('#sidebar').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');
   }
   function back(){
-    current=-1;reader.classList.add('hidden');home.classList.remove('hidden');area.classList.remove('hidden');
+    current=-1;reader.classList.add('hidden');home.parentElement.classList.remove('reader-mode');home.classList.remove('hidden');area.classList.remove('hidden');
     if(window.location.hash!=='#home')window.location.hash='home';
     nav.querySelectorAll('.chapter-link').forEach(a=>{a.classList.remove('active');a.removeAttribute('aria-current')});
     window.scrollTo(0,0);
