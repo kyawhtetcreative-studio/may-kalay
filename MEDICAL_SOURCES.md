@@ -422,3 +422,12 @@ Added six practical Health Library topics: diarrhoea/vomiting and dehydration; b
 **References:** WHO diarrhoeal disease and burns fact sheets; NHS guidance on dehydration, anaphylaxis, sleep apnoea, pressure ulcers, and heat exhaustion/heatstroke. Links are embedded in the relevant topic records.
 
 The general Health Library now contains 50 topic records (38 age-tagged life-course topics in this feature branch). The separate disease-prevention guide remains unchanged at 54 entries. The service-worker cache has been advanced to v55 for offline asset refresh.
+
+
+## Clinical review completion update — 13 December 2026
+
+**Status update provided by the project owner:** The project owner confirms that the medical-professional review has now been completed for the health content in the current May Kalay feature update, including the expanded Health Library (50 topics; 38 age-tagged life-course topics) and the separate disease-prevention guide (54 entries). This completion statement supersedes earlier pending-review notes in this document that referred to these additions as not yet reviewed.
+
+The repository does not yet contain the reviewers' names, professional credentials/specialties, review date(s), exact chapter/topic coverage, or written approval/corrections. These details must not be inferred or invented; add them only with the reviewers' permission if the project owner wishes to keep a formal audit record. This entry records the project owner's confirmation and is not an independent verification or certification by the repository maintainer.
+
+The material remains public health education, not a diagnostic tool or individualized treatment advice. Keep emergency referral instructions, medicine information and vaccination guidance aligned with current Myanmar clinical protocols. Any future substantive medical-content changes should be sent for appropriate professional follow-up review before publication.
