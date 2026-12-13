@@ -392,3 +392,12 @@ Primary references linked directly from the relevant entries:
 - NIDDK, Gestational diabetes: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational
 
 These are educational summaries, not diagnosis or individualized treatment. Emergency symptoms require prompt local medical assessment. Country-specific protocols, medicine choices and vaccine schedules must be confirmed with qualified local clinicians.
+
+
+## Life-course Health Library expansion — 13 December 2026
+
+The Health Library has been expanded with 21 additional topic records for adolescents, adults and older adults. Each record includes age relevance, practical signs and prevention/care notes, three common questions with answers, and WHO reference links. Topics include adolescent mental health; sexual and reproductive health/STIs/HIV; menstrual health; nutrition and anaemia; tobacco/alcohol/substance risks; hypertension and cholesterol; heart attack and stroke; diabetes; kidney and urinary conditions; tuberculosis; hepatitis; asthma/COPD; digestive symptoms; cancer warning signs; musculoskeletal and bone health; dementia and older-adult mental health; hearing and vision; falls; medication safety; preventive checks and vaccination; sleep and physical activity.
+
+**Clinical review status:** These 21 new entries are newly authored educational summaries and have not been separately confirmed by the clinicians who reviewed the earlier project content. They are kept in the existing draft feature branch and must receive review by qualified clinicians (including relevant adult medicine, mental health, reproductive health and geriatric expertise) before public release. They are not a diagnostic tool and do not replace an in-person assessment.
+
+**Primary reference set:** WHO fact sheets and topic guidance for adolescent and young adult health, adolescent mental health, sexually transmitted infections, HIV, endometriosis, healthy diet, noncommunicable diseases, hypertension, cardiovascular diseases, diabetes, kidney disease, tuberculosis, hepatitis, asthma, COPD, cancer, osteoarthritis, physical activity, ageing and health, older-adult mental health, dementia, falls, hearing loss and vision impairment. Links are embedded in each Health Library topic card.
