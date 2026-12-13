@@ -412,3 +412,13 @@ Added 11 more Health Library topics: thyroid disorders/goitre; menopause and per
 **Additional references:** WHO fact sheets/guidance for dengue, malaria, epilepsy, headache disorders, oral health, common skin diseases and menstrual health; NHS guidance for thyroid disorders, menopause/perimenopause, prostate enlargement and gout. Direct links are embedded in each corresponding Health Library card.
 
 The Health Library now contains 44 general-health topic records in total, including 32 age-tagged life-course topics added in the current feature branch. The disease-prevention guide remains a separate section.
+
+## Additional practical safety topics — 13 December 2026
+
+Added six practical Health Library topics: diarrhoea/vomiting and dehydration; burns and first aid; severe allergic reaction (anaphylaxis); sleep apnoea; pressure ulcers/bed sores; and heat exhaustion/heatstroke. Each includes age relevance, warning signs, prevention/first-aid guidance, three FAQs and direct official references.
+
+**Clinical review status:** These six new entries are newly authored educational summaries and have not been separately reviewed or approved by the clinicians who reviewed earlier project content. Keep the feature PR in draft pending qualified clinical review. First-aid and emergency advice should be checked against current Myanmar ambulance/emergency pathways and local clinical protocols before release.
+
+**References:** WHO diarrhoeal disease and burns fact sheets; NHS guidance on dehydration, anaphylaxis, sleep apnoea, pressure ulcers, and heat exhaustion/heatstroke. Links are embedded in the relevant topic records.
+
+The general Health Library now contains 50 topic records (38 age-tagged life-course topics in this feature branch). The separate disease-prevention guide remains unchanged at 54 entries. The service-worker cache has been advanced to v55 for offline asset refresh.
