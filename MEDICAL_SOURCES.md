@@ -401,3 +401,14 @@ The Health Library has been expanded with 21 additional topic records for adoles
 **Clinical review status:** These 21 new entries are newly authored educational summaries and have not been separately confirmed by the clinicians who reviewed the earlier project content. They are kept in the existing draft feature branch and must receive review by qualified clinicians (including relevant adult medicine, mental health, reproductive health and geriatric expertise) before public release. They are not a diagnostic tool and do not replace an in-person assessment.
 
 **Primary reference set:** WHO fact sheets and topic guidance for adolescent and young adult health, adolescent mental health, sexually transmitted infections, HIV, endometriosis, healthy diet, noncommunicable diseases, hypertension, cardiovascular diseases, diabetes, kidney disease, tuberculosis, hepatitis, asthma, COPD, cancer, osteoarthritis, physical activity, ageing and health, older-adult mental health, dementia, falls, hearing loss and vision impairment. Links are embedded in each Health Library topic card.
+
+
+## Additional general-health topics — 13 December 2026
+
+Added 11 more Health Library topics: thyroid disorders/goitre; menopause and perimenopause; prostate enlargement and urinary symptoms; oral and dental health; common skin conditions (eczema, fungal infection and scabies); dengue; malaria; epilepsy and seizure first aid; headache and migraine; cataract/glaucoma and vision health; gout. Each topic has age relevance, practical warning signs, prevention/care guidance, three FAQs and linked references.
+
+**Clinical review status:** These 11 topics are new educational summaries and have not been separately reviewed/approved by the clinicians who reviewed earlier project material. Keep the feature PR in draft until qualified clinicians review the full set of new adult and older-adult material. Dengue, malaria, seizure first aid and emergency eye symptoms require particular local clinical review and alignment with current Myanmar protocols.
+
+**Additional references:** WHO fact sheets/guidance for dengue, malaria, epilepsy, headache disorders, oral health, common skin diseases and menstrual health; NHS guidance for thyroid disorders, menopause/perimenopause, prostate enlargement and gout. Direct links are embedded in each corresponding Health Library card.
+
+The Health Library now contains 44 general-health topic records in total, including 32 age-tagged life-course topics added in the current feature branch. The disease-prevention guide remains a separate section.
