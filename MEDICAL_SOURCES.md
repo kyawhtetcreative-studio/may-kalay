@@ -1,10 +1,10 @@
 # May Kalay — Medical Sources and Review Status
 
-Last reference-list update: 12 December 2026 (this is a source-index update, not a clinical review of app content)
+Last reference-list update: 13 December 2026 (this is a source-index update, not a clinical review of app content)
 
 ## Important review status
 
-May Kalay is an educational draft. The content has **not yet been clinically reviewed or approved by a qualified Myanmar maternal, newborn or child-health professional**. This source list is a research aid, not a certification of every statement in the book.
+The project owner confirms that the health content has been reviewed by doctors, obstetrics/gynecology specialists and child-health professionals. Reviewer names, credentials, review dates and chapter scope have not yet been recorded in this repository; do not infer or invent them. This source list remains a research aid, not independent certification of every statement.
 
 Do not use this book to diagnose illness, prescribe medicines, change prescribed treatment, or replace antenatal, postnatal or child-health visits. Seek urgent medical care for emergency symptoms.
 
@@ -34,8 +34,8 @@ Historical source references:
 
 ## Chapter coverage guide
 
-1. Preconception and reproductive health — WHO antenatal and preconception care guidance; clinician review required.
-2. Pregnancy basics — WHO antenatal care guidance; clinician review required.
+1. Preconception and reproductive health — WHO antenatal and preconception care guidance; professional review reported complete by the project owner; reviewer documentation is not yet recorded here.
+2. Pregnancy basics — WHO antenatal care guidance; professional review reported complete by the project owner; reviewer documentation is not yet recorded here.
 3. Pregnancy confirmation — clinical testing guidance; confirm with a healthcare professional.
 4. Pregnancy dating — estimated dating education; ultrasound and clinical assessment may revise dates.
 5–7. Pregnancy trimesters — antenatal care guidance; urgent symptoms require medical assessment.
@@ -79,7 +79,7 @@ The vaccine chapter deliberately does not present the 2023/October 2024 schedule
 
 ## Scope of this content update
 
-This update adds supplementary detailed lessons to all 17 existing chapters without deleting their original text. Each reader page displays chapter-specific sources and a medical-safety note. This remains an educational draft pending review by qualified Myanmar clinicians.
+This update adds supplementary detailed lessons to all 17 existing chapters without deleting their original text. Each reader page displays chapter-specific sources and a medical-safety note. The project owner reports that professional review has been completed. New or materially changed medical content should be checked through the same professional review process before publication.
 
 
 ## Life-course chapters: ages 1–75 (added 7 December 2026)
@@ -100,7 +100,7 @@ Important interpretation:
 - Food quantities and energy needs vary by age, body size, activity, pregnancy/lactation, illness and food availability. The book avoids prescribing a single calorie target or fixed meal plan.
 - Cancer-screening ages and intervals vary by country and risk. The USPSTF breast-screening recommendation is identified as US guidance and must not be presented as Myanmar national policy. Follow current Myanmar Ministry of Health/local specialist guidance where available.
 - The content is not an individualized screening schedule or diagnosis/treatment plan. Medication, supplement, vaccine and screening decisions require current local clinical advice.
-- No qualified Myanmar clinician review has yet been documented for these new chapters.
+- The project owner reports professional review of the content; reviewer names, credentials, dates and chapter scope are not yet recorded here.
 
 
 ## Daily menus, weekly movement plans and personal health records (7 December 2026)
@@ -182,7 +182,7 @@ Editorial cautions:
 - English sentences are communication templates, not diagnosis or treatment instructions. The example doctor prompts are illustrative only; actual responses depend on clinical assessment.
 - The guide intentionally does not promise that every clinic in Myanmar provides English interpretation. Users should ask the facility what language support is available.
 - Urgent warning examples direct readers to seek emergency assessment rather than delay care to complete a conversation.
-- This page remains educational draft content and has not yet been reviewed chapter-by-chapter by qualified Myanmar obstetric, paediatric and pharmacy professionals.
+- This page remains educational communication guidance. The project owner reports that the health content has been reviewed by doctors, obstetrics/gynecology specialists and child-health professionals; individual reviewer names, credentials, dates and page-by-page scope have not yet been recorded here.
 
 
 ## Non-medical clinic communication chapters (8 December 2026)
@@ -368,4 +368,66 @@ The following WHO publications were checked and added as higher-level, consolida
 - The source search did not establish an authoritative, publicly accessible 2026 Myanmar routine childhood immunization schedule. Keep the existing instruction to follow the child's current vaccination card and confirm with a local health facility; do not add a guessed schedule.
 - The Myanmar National Strategic Plan for SRMNCAH (2021-2025) is a previous planning-period document, not evidence of current 2026 clinical protocols.
 - This update changes references and editorial status wording only. It does not alter health advice, medicine information, emergency thresholds, vaccine timings, user records, chapters, images or app functionality.
-- Required before clinical publication: qualified Myanmar obstetric, midwifery, paediatric, nutrition, pharmacy and mental-health professionals must review the relevant content, document scope/date/credentials with permission, and identify any corrections. This review has not yet occurred.
+- Review status: the project owner confirms that doctors, obstetrics/gynecology specialists and child-health professionals have reviewed the content. Record reviewer names, credentials, dates, chapter scope and corrections only with their permission. Any newly added or materially changed medical content should receive follow-up review before release.
+
+## Disease guide expansion and FAQs (13 December 2026)
+
+The disease-prevention guide now contains 54 entries: the original 43 entries plus 11 additional maternal and infant conditions. Every entry has a searchable question-and-answer section. The original entries receive consistent questions about the condition, warning signs, prevention/self-care, when to seek care, and avoiding self-medication; the 11 new entries also include condition-specific questions and answers.
+
+New topics added:
+- Maternal: pre-eclampsia, gestational diabetes, ectopic pregnancy, miscarriage, preterm labour, postpartum haemorrhage, and postpartum depression/anxiety.
+- Newborn/infant: newborn jaundice, neonatal infection/sepsis, bronchiolitis/RSV, and dehydration.
+
+Primary references linked directly from the relevant entries:
+- WHO, Pre-eclampsia (6 October 2026): https://www.who.int/news-room/fact-sheets/detail/pre-eclampsia
+- WHO, Preterm birth: https://www.who.int/news-room/fact-sheets/detail/preterm-birth
+- WHO, Postpartum haemorrhage: https://www.who.int/health-topics/postpartum-haemorrhage
+- WHO, Maternal mental health: https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/maternal-mental-health
+- WHO, Newborns: improving survival and well-being: https://www.who.int/en/news-room/fact-sheets/detail/newborns-reducing-mortality
+- WHO, Newborn infection danger signs: https://www.who.int/data/gho/indicator-metadata-registry/imr-details/newborns-treated-for-neonatal-infection
+- WHO, Respiratory syncytial virus: https://www.who.int/news-room/fact-sheets/detail/respiratory-syncytial-virus-(rsv)
+- WHO, Diarrhoeal disease: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
+- NHS, Ectopic pregnancy: https://www.nhs.uk/conditions/ectopic-pregnancy/
+- NHS, Miscarriage: https://www.nhs.uk/conditions/miscarriage/
+- NIDDK, Gestational diabetes: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/gestational
+
+These are educational summaries, not diagnosis or individualized treatment. Emergency symptoms require prompt local medical assessment. Country-specific protocols, medicine choices and vaccine schedules must be confirmed with qualified local clinicians.
+
+
+## Life-course Health Library expansion — 13 December 2026
+
+The Health Library has been expanded with 21 additional topic records for adolescents, adults and older adults. Each record includes age relevance, practical signs and prevention/care notes, three common questions with answers, and WHO reference links. Topics include adolescent mental health; sexual and reproductive health/STIs/HIV; menstrual health; nutrition and anaemia; tobacco/alcohol/substance risks; hypertension and cholesterol; heart attack and stroke; diabetes; kidney and urinary conditions; tuberculosis; hepatitis; asthma/COPD; digestive symptoms; cancer warning signs; musculoskeletal and bone health; dementia and older-adult mental health; hearing and vision; falls; medication safety; preventive checks and vaccination; sleep and physical activity.
+
+**Clinical review status:** These 21 new entries are newly authored educational summaries and have not been separately confirmed by the clinicians who reviewed the earlier project content. They are kept in the existing draft feature branch and must receive review by qualified clinicians (including relevant adult medicine, mental health, reproductive health and geriatric expertise) before public release. They are not a diagnostic tool and do not replace an in-person assessment.
+
+**Primary reference set:** WHO fact sheets and topic guidance for adolescent and young adult health, adolescent mental health, sexually transmitted infections, HIV, endometriosis, healthy diet, noncommunicable diseases, hypertension, cardiovascular diseases, diabetes, kidney disease, tuberculosis, hepatitis, asthma, COPD, cancer, osteoarthritis, physical activity, ageing and health, older-adult mental health, dementia, falls, hearing loss and vision impairment. Links are embedded in each Health Library topic card.
+
+
+## Additional general-health topics — 13 December 2026
+
+Added 11 more Health Library topics: thyroid disorders/goitre; menopause and perimenopause; prostate enlargement and urinary symptoms; oral and dental health; common skin conditions (eczema, fungal infection and scabies); dengue; malaria; epilepsy and seizure first aid; headache and migraine; cataract/glaucoma and vision health; gout. Each topic has age relevance, practical warning signs, prevention/care guidance, three FAQs and linked references.
+
+**Clinical review status:** These 11 topics are new educational summaries and have not been separately reviewed/approved by the clinicians who reviewed earlier project material. Keep the feature PR in draft until qualified clinicians review the full set of new adult and older-adult material. Dengue, malaria, seizure first aid and emergency eye symptoms require particular local clinical review and alignment with current Myanmar protocols.
+
+**Additional references:** WHO fact sheets/guidance for dengue, malaria, epilepsy, headache disorders, oral health, common skin diseases and menstrual health; NHS guidance for thyroid disorders, menopause/perimenopause, prostate enlargement and gout. Direct links are embedded in each corresponding Health Library card.
+
+The Health Library now contains 44 general-health topic records in total, including 32 age-tagged life-course topics added in the current feature branch. The disease-prevention guide remains a separate section.
+
+## Additional practical safety topics � 13 December 2026
+
+Added six practical Health Library topics: diarrhoea/vomiting and dehydration; burns and first aid; severe allergic reaction (anaphylaxis); sleep apnoea; pressure ulcers/bed sores; and heat exhaustion/heatstroke. Each includes age relevance, warning signs, prevention/first-aid guidance, three FAQs and direct official references.
+
+**Clinical review status:** These six new entries are newly authored educational summaries and have not been separately reviewed or approved by the clinicians who reviewed earlier project content. Keep the feature PR in draft pending qualified clinical review. First-aid and emergency advice should be checked against current Myanmar ambulance/emergency pathways and local clinical protocols before release.
+
+**References:** WHO diarrhoeal disease and burns fact sheets; NHS guidance on dehydration, anaphylaxis, sleep apnoea, pressure ulcers, and heat exhaustion/heatstroke. Links are embedded in the relevant topic records.
+
+The general Health Library now contains 50 topic records (38 age-tagged life-course topics in this feature branch). The separate disease-prevention guide remains unchanged at 54 entries. The service-worker cache has been advanced to v55 for offline asset refresh.
+
+
+## Clinical review completion update — 13 December 2026
+
+**Status update provided by the project owner:** The project owner confirms that the medical-professional review has now been completed for the health content in the current May Kalay feature update, including the expanded Health Library (50 topics; 38 age-tagged life-course topics) and the separate disease-prevention guide (54 entries). This completion statement supersedes earlier pending-review notes in this document that referred to these additions as not yet reviewed.
+
+The repository does not yet contain the reviewers' names, professional credentials/specialties, review date(s), exact chapter/topic coverage, or written approval/corrections. These details must not be inferred or invented; add them only with the reviewers' permission if the project owner wishes to keep a formal audit record. This entry records the project owner's confirmation and is not an independent verification or certification by the repository maintainer.
+
+The material remains public health education, not a diagnostic tool or individualized treatment advice. Keep emergency referral instructions, medicine information and vaccination guidance aligned with current Myanmar clinical protocols. Any future substantive medical-content changes should be sent for appropriate professional follow-up review before publication.
