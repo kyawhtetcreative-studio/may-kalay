@@ -22,3 +22,9 @@
 ## Shared technology standards
 
 Read `docs/TECHNOLOGY-STANDARDS.md` before choosing technologies or changing architecture. Apply only relevant tools; preserve the May Kalay offline-first PWA, Android behavior, educational content, assets, and all existing project-specific safety rules.
+
+## Desktop / Remote execution
+- Follow `docs/REMOTE-DESKTOP-AUTOMATION.md` whenever a Desktop Commander device is available.
+- Confirm the target device is online and preserve existing local work before any command.
+- Automatically run only safe, task-authorized inspection and project checks; ask before destructive, privileged, production, deployment, merge, or default-branch actions.
+- GitHub instructions do not wake or connect a PC; do not claim background execution unless a connected runner/device actually performed it.
