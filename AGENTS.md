@@ -18,3 +18,7 @@
 - Run existing tests, validation, and production build scripts.
 - Report files changed, offline implications, tests, and any content-review limitations.
 - Do not merge to main or deploy. Open a pull request for review.
+
+## Shared technology standards
+
+Read `docs/TECHNOLOGY-STANDARDS.md` before choosing technologies or changing architecture. Apply only relevant tools; preserve the May Kalay offline-first PWA, Android behavior, educational content, assets, and all existing project-specific safety rules.
